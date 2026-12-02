@@ -34,15 +34,19 @@ Available skills:
 
 ```bash
 npx skills add Antune-L/skillzer/skills/apelles-ui-polish
+npx skills add Antune-L/skillzer/skills/ariadne-verification
 npx skills add Antune-L/skillzer/skills/argus-review
 npx skills add Antune-L/skillzer/skills/athena-analysis
 npx skills add Antune-L/skillzer/skills/audit-agents-skills
 npx skills add Antune-L/skillzer/skills/code-review
 npx skills add Antune-L/skillzer/skills/coding-convention
+npx skills add Antune-L/skillzer/skills/hephaestus-correct
 npx skills add Antune-L/skillzer/skills/minos-pr-feedback
+npx skills add Antune-L/skillzer/skills/mnemosyne-recall
 npx skills add Antune-L/skillzer/skills/mockup-fidelity-review
 npx skills add Antune-L/skillzer/skills/prd
 npx skills add Antune-L/skillzer/skills/regression-check
+npx skills add Antune-L/skillzer/skills/talos-autopilot
 npx skills add Antune-L/skillzer/skills/ts-search-first
 ```
 
@@ -62,6 +66,7 @@ See [`CLAUDE.md`](./CLAUDE.md) for more on writing effective skills and project 
 
 ## References
 
+- **ariadne-verification**, **hephaestus-correct**, **talos-autopilot** and **mnemosyne-recall** adapt patterns from Lauren Tan's [Pstack](https://github.com/cursor/plugins/tree/main/pstack) (`create-verification-skill`, `maintain-verification-skill`, `correct`, the autopilot playbooks and overnight guide, `recall`), with merge-gate ideas from [TStack](https://github.com/t3dotgg/tstack) `full-send` and `sol-loop`. Pstack is MIT licensed, Copyright (c) 2026 Lauren Tan; these skills are rewritten, not copied.
 - **prd** was enhanced by [Westerbay](https://github.com/Westerbay). Thank you for the contribution!
 - **audit-agents-skills** is built on top of [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) combined with best practices shared by [an Anthropic engineer](https://x.com/trq212/status/2033949937936085378).
 - **architecture-reviewer** is adapted from a [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) template (`examples/agents/`).
