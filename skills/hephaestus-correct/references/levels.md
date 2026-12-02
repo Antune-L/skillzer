@@ -25,7 +25,7 @@ Narrow the type so the bad state cannot be written: discriminated unions instead
 
 ## 4. Test
 
-A behavior test written from the requirement. Delete or fix tests that still pass when the behavior they claim to check breaks, and tests that fail when only internals change.
+Only when the user or the repo's rules ask for tests. A behavior test written from the requirement. Delete or fix tests that still pass when the behavior they claim to check breaks, and tests that fail when only internals change.
 
 ## 5. Prose
 

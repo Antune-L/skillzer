@@ -11,9 +11,9 @@ The agent labels the change; the mapping from label to gate is fixed before the 
 ## Before calling `gh pr merge`
 
 1. The verifier's verdict names the exact head sha it proved, and the evidence links.
-2. `gh pr view <pr> --json headRefOid -q .headRefOid` equals the verified sha, and `gh pr checks <pr>` is green (it reports the current head only).
+2. `gh pr view <pr> --json headRefOid -q .headRefOid` equals the verified sha, and `gh pr checks <pr>` is green. Read the head sha again just before merging: a push in between changes what the checks cover.
 3. Fetch the base: if it changed code the patch calls or depends on, rerun the patch's checks on the merge result first.
-4. Merge pinned to the sha: `gh pr merge <pr> --auto --squash --match-head-commit <sha>` (use the repo's merge method if it is not squash). `--auto` waits for required checks and reviews; it never bypasses them.
+4. Merge pinned to the sha: `gh pr merge <pr> --auto --squash --match-head-commit <sha>` (use the repo's merge method if it is not squash). `--auto` waits for required checks and reviews and never bypasses them; when the branch requires a merge queue, the PR joins the queue instead of merging.
 
 ## Trust metric
 
