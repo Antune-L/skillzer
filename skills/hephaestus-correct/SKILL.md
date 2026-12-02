@@ -12,7 +12,7 @@ Agents copy the nearest example, see only the files they open and take the short
 ## When NOT to use
 
 - A one-off mistake that has not repeated. Fix it and move on: a class needs two occurrences.
-- A bug in the product → `asclepios-bugfix`. A review of a diff → `argus-review`.
+- A bug in the product → fix it directly, or with `asclepios-bugfix` (optional companion skill, not in skillzer). A review of a diff → `argus-review`.
 - Mining past transcripts for interventions → `mnemosyne-recall` first; it hands its classes here.
 
 ## Modes
@@ -29,7 +29,7 @@ Agents copy the nearest example, see only the files they open and take the short
    1. **Architecture**: one owner per piece of state, one supported way per task, hidden internals so the wrong import fails, delete the old way and dead code an agent would copy.
    2. **Types**: make the bad state unrepresentable.
    3. **Lint or CI check** whose error message names the file, function or pattern to use instead. When the pattern is already widespread, fail only on new occurrences.
-   4. **Test** of behavior, deleting tests that pass when the behavior breaks.
+   4. **Test** of behavior, only when the user or the repo's rules ask for tests; otherwise report the gap and go to level 5.
    5. **Prose** in `AGENTS.md` last, only for judgment calls nothing can check, and only after a third occurrence.
 3. **Prove the check.** Reapply one real past mistake (revert or a minimal reproduction) and show the new check fails on it with the expected message, then passes on the fixed code. A check never seen failing is not delivered.
 4. **Run it where it binds.** The same command locally and in CI. A local hook alone can be skipped.

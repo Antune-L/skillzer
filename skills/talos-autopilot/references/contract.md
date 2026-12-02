@@ -8,7 +8,7 @@
 - Goal: <one sentence>
 - Finish condition: <predicate checked by command, e.g. `pnpm test parser` passes AND `git grep -c oldParse` = 0>
 - Items: <list, or "single task">
-- Isolation: <worktree per item off origin/main | cloud sandbox>
+- Isolation: <worktree per item off origin/<base> | cloud sandbox>
 - Mode: stack | full
 - Grant: commit and push own branches, open PRs[, merge one-click-undo items: <names>]
 - Not granted: anything else, including every irreversible action
@@ -20,7 +20,7 @@
 A good overnight hand-off is short:
 
 ```text
-talos stack: migrate every caller to the new parser, one PR per package, off origin/main.
+talos stack: migrate every caller to the new parser, one PR per package, off origin/<base>.
 done means zero old callers, parser fixtures pass, old API deleted.
 keep a decision log. don't ask me before committing. if truly stuck, stop and write up why.
 ```

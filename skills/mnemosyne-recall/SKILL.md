@@ -20,11 +20,11 @@ Past transcripts are the process materialized: every place the user had to step 
 
 - Auditing a skill's quality and friction → `audit-agents-skills` (its usage phase reads the same transcripts for one skill).
 - Fixing the classes found → `hephaestus-correct` for code constraints; this skill only finds and routes them.
-- The state is already in a state document or the carnet → read that first; transcripts complement it.
+- The state is already in a state document or a shared state store (such as an MCP notebook) → read that first; transcripts complement it.
 
 ## Where transcripts live
 
-Commands and formats: [references/transcripts.md](references/transcripts.md). Claude Code writes `~/.claude/projects/<cwd with every non-alphanumeric character replaced by ->/*.jsonl`; Codex writes `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` with the working directory in its first `session_meta` line. Scope to the current repository's sessions unless the user names others.
+Commands and formats: [references/transcripts.md](references/transcripts.md). Claude Code writes `~/.claude/projects/<cwd with every non-alphanumeric character replaced by ->/*.jsonl`; Codex writes `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, and older ones under `~/.codex/archived_sessions/`, with the working directory in their first `session_meta` line. Scope to the current repository's sessions unless the user names others.
 
 ## Procedure (`recall`)
 
