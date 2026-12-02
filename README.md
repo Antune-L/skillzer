@@ -20,6 +20,26 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 
 [Claude Code](https://code.claude.com/docs/en/memory#agentsmd) v2.1.277 or later can read AGENTS.md directly when no applicable CLAUDE.md or CLAUDE.local.md is present. When both exist, Claude normally reads CLAUDE.md; add `@AGENTS.md` outside a code fence in that file to include the shared instructions. The import also works in sessions where direct AGENTS.md support is unavailable.
 
+## Skills at a glance
+
+| Skill | What it does |
+| --- | --- |
+| `apelles-ui-polish` | Designs and polishes screens, components and animations. |
+| `argus-review` | Reviews a PR with parallel reviewers and returns a ranked verdict. |
+| `ariadne-verification` | Gives agents a script and a feature map to run the real app and prove a change. |
+| `athena-analysis` | Analyzes a ticket or spec and recommends a solution before coding. |
+| `audit-agents-skills` | Scores skills and agents against best practices. |
+| `code-review` | Flags principle violations, reinvented code and dead code in a diff. |
+| `coding-convention` | Applies naming, placement and React conventions. |
+| `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
+| `minos-pr-feedback` | Triages PR review comments, fixes the relevant ones and resolves threads. |
+| `mnemosyne-recall` | Rebuilds context from past sessions and finds repeated corrections. |
+| `mockup-fidelity-review` | Compares a rendered screen with its mockup. |
+| `prd` | Writes a PRD as JSON and renders it to HTML. |
+| `regression-check` | Finds the consumers of changed code and flags breakage. |
+| `talos-autopilot` | Runs agents unattended under a contract and merges only proven, reversible changes. |
+| `ts-search-first` | Searches for existing code before writing a new function or type. |
+
 ## Installation
 
 ### Via the `skills` CLI
