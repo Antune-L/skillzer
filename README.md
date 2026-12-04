@@ -27,16 +27,19 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `apelles-ui-polish` | Designs and polishes screens, components and animations. |
 | `argus-review` | Reviews a PR with parallel reviewers and returns a ranked verdict. |
 | `ariadne-verification` | Gives agents a script and a feature map to run the real app and prove a change. |
+| `asclepios-bugfix` | Takes one bug from a validated root cause to a draft PR in a worktree. |
 | `athena-analysis` | Analyzes a ticket or spec and recommends a solution before coding. |
 | `audit-agents-skills` | Scores skills and agents against best practices. |
 | `code-review` | Flags principle violations, reinvented code and dead code in a diff. |
 | `coding-convention` | Applies naming, placement and React conventions. |
+| `daedalus-setup-worktree` | Makes a git worktree runnable in isolation, with its own ports. |
 | `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
 | `minos-pr-feedback` | Triages PR review comments, fixes the relevant ones and resolves threads. |
 | `mnemosyne-recall` | Rebuilds context from past sessions and finds repeated corrections. |
 | `mockup-fidelity-review` | Compares a rendered screen with its mockup. |
 | `prd` | Writes a PRD as JSON and renders it to HTML. |
 | `regression-check` | Finds the consumers of changed code and flags breakage. |
+| `simplifier` | Simplifies recently modified code without changing its behavior. |
 | `talos-autopilot` | Runs agents unattended under a contract and merges only proven, reversible changes. |
 | `ts-search-first` | Searches for existing code before writing a new function or type. |
 
@@ -56,16 +59,19 @@ Available skills:
 npx skills add Antune-L/skillzer/skills/apelles-ui-polish
 npx skills add Antune-L/skillzer/skills/ariadne-verification
 npx skills add Antune-L/skillzer/skills/argus-review
+npx skills add Antune-L/skillzer/skills/asclepios-bugfix
 npx skills add Antune-L/skillzer/skills/athena-analysis
 npx skills add Antune-L/skillzer/skills/audit-agents-skills
 npx skills add Antune-L/skillzer/skills/code-review
 npx skills add Antune-L/skillzer/skills/coding-convention
+npx skills add Antune-L/skillzer/skills/daedalus-setup-worktree
 npx skills add Antune-L/skillzer/skills/hephaestus-correct
 npx skills add Antune-L/skillzer/skills/minos-pr-feedback
 npx skills add Antune-L/skillzer/skills/mnemosyne-recall
 npx skills add Antune-L/skillzer/skills/mockup-fidelity-review
 npx skills add Antune-L/skillzer/skills/prd
 npx skills add Antune-L/skillzer/skills/regression-check
+npx skills add Antune-L/skillzer/skills/simplifier
 npx skills add Antune-L/skillzer/skills/talos-autopilot
 npx skills add Antune-L/skillzer/skills/ts-search-first
 ```
@@ -88,14 +94,14 @@ See [`CLAUDE.md`](./CLAUDE.md) for more on writing effective skills and project 
 
 - **ariadne-verification**, **hephaestus-correct**, **talos-autopilot** and **mnemosyne-recall** adapt patterns from Lauren Tan's [Pstack](https://github.com/cursor/plugins/tree/main/pstack) (`create-verification-skill`, `maintain-verification-skill`, `correct`, the autopilot playbooks and overnight guide, `recall`), with merge-gate ideas from [TStack](https://github.com/t3dotgg/tstack) `full-send` and `sol-loop`. Pstack is MIT licensed, Copyright (c) 2026 Lauren Tan; these skills are rewritten, not copied.
 - **prd** was enhanced by [Westerbay](https://github.com/Westerbay). Thank you for the contribution!
-- **audit-agents-skills** is built on top of [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) combined with best practices shared by [an Anthropic engineer](https://x.com/trq212/status/2033949937936085378).
+- **audit-agents-skills** is built on top of [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) combined with best practices shared by [an Anthropic engineer](https://x.com/trq212/status/2033949937936085378), summarized in our own words in `SKILLS-BEST-PRACTICES.md`.
+- **simplifier** is adapted from Anthropic's `code-simplifier` agent in [claude-plugins-official](https://github.com/anthropics/claude-plugins-official). That folder alone is under the Apache License 2.0; see its `LICENSE` and `NOTICE.md`.
 - **architecture-reviewer** is adapted from a [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) template (`examples/agents/`).
 
 ## Other recommended skills
 
 Skills we use but that aren't included in this repo — install them separately:
 
-- **simplifier** (Claude official) — simplifies and refines code for clarity and maintainability while preserving functionality. Run it after every coding session.
 - **autofix-pr** (Claude official) — automatically fixes common issues in pull requests. Run it before merging.
 - **systematic-debugging** (Claude official) — structured root cause analysis with defense-in-depth strategies. Use when a bug resists the first fix attempt.
 - **[vercel-react-best-practices](https://github.com/nichochar/vercel-react-best-practices)** — 47 performance rules for React/Next.js (rendering, caching, bundle size, async patterns).
@@ -110,5 +116,5 @@ Skills we use but that aren't included in this repo — install them separately:
 - **Get notified when Claude finishes** — set up a [hook](https://docs.anthropic.com/en/docs/claude-code/hooks) on task completion, or use CMUX which has notifications built-in
 - **Leverage MCP servers** — extend Claude Code with Model Context Protocol servers:
   - [Context7](https://context7.com/) — fetch up-to-date library/framework documentation on the fly
-  - [Playwright MCP](https://github.com/microsoft/playwright-mcp) — browser automation for live testing and debugging (see [setup below](#playwright-mcp-setup))
+  - [Playwright MCP](https://github.com/microsoft/playwright-mcp) — browser automation for live testing and debugging
   - [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) — interact with Chrome DevTools directly from Claude
