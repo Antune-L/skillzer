@@ -146,15 +146,6 @@ overloaded days, extreme amounts and labels. Fictional data, never the user's.
 
 ## Gotchas
 
-- **`min-width: auto` on flex and grid children.** A `nowrap` child widens its parent past the
-  screen. Use `min-width: 0` on the child and `minmax(0, 1fr)` on the track; `overflow-x:
-  hidden` on the parent only hides it.
-- **`justify-content: center` on a scrolling column cuts the top.** Use `safe center`.
-- **Fit-to-viewport and fill-the-large-screen are one decision.** Constraining height to avoid
-  page scroll, then stretching to fill, produces the hole reported on the next screen size.
-- **Radius on each segment of a stacked bar** shows separate pills. Radius goes on the wrapper.
-- **Pointer-to-data conversion that ignores SVG margins** shifts the readout by one point. Use
-  the SVG's own screen matrix.
 - **Measuring a popover while its scale animation runs** gives a wrong size and position.
 - **A standalone HTML mockup has no component library**, so pickers and layers get reinvented
   in a weaker form that the app then inherits. Give them the behaviour of the real component.
@@ -165,16 +156,10 @@ overloaded days, extreme amounts and labels. Fictional data, never the user's.
   element; `offAxis` only looks at rows under 96 px tall and under-reports when a bar has two
   marks or when most marks are shifted. A resized headless Chrome window keeps a layout width near 500 px
   minimum; viewport emulation (Playwright `setViewportSize`, DevTools device mode) gives exact
-  phone widths. Read the `viewport` field before concluding about phone widths. Inspect
-  `slowOrLinearMotion` in context. A deliberate, interruptible transition can be valid.
+  phone widths. Read the `viewport` field before concluding about phone widths.
 - **A browser MCP may refuse `file://` pages.** Serve the mockup locally, or run the audit
   from a local Playwright script: read the file and evaluate `'(' + source + ')()'`.
 - **A later rule of equal specificity silently resets a spacing** (a header `gap` back to
   2 px). Read the computed value on the render, not the first declaration found.
-- **Inline SVG sits on the text baseline**, a few pixels off its neighbours' centre. Make the
-  SVG `display: block` and centre it in its wrapper with grid.
-- **Fullscreen mobile windows can mask invalid desktop geometry.** When mobile CSS overrides
-  the window position and size, defer desktop geometry until entering desktop mode. Verify the
-  same open window across the breakpoint, including keyboard focus on overlays.
 - **Auditing a file another agent is still editing** gives stale results. Check after the
   last write.

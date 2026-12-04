@@ -48,10 +48,6 @@ Commands and formats: [references/transcripts.md](references/transcripts.md). Cl
 
 ## Gotchas
 
-- **A name grep finds mentions, not events.** Skill listings and injected instructions appear in every transcript; filter on message type and role before counting.
 - **Transcripts contain secrets and private data.** Never copy tokens, emails, keys or customer data into a brief, a rule or a skill; quote the minimum needed.
-- **Old decisions can be stale.** Always reconcile with the current code and state document; report a disagreement instead of resurrecting an abandoned decision.
 - **Codex logs injected context as user messages.** Use the prefix filter in the reference and spot-check: otherwise `AGENTS.md` text and permission notes count as user corrections.
-- **Read across projects only when asked**: other repositories' sessions may hold other clients' data.
-- **Harvest proposes, it does not edit**: a rule written from one angry message over-fits. Two sessions minimum, and the user approves each change.
-- **A lesson in a prompt is a hope; the same lesson as structure holds.** Prefer the code or tool route over a new line of prose whenever one exists.
+- Report a disagreement instead of resurrecting an abandoned decision.

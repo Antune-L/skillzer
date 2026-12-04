@@ -122,3 +122,7 @@ Output a structured report:
 - Reference `coding-convention` skill for naming consistency when renames are involved
 - After this skill flags issues, run typecheck/lint/tests on flagged files
 - This skill is proactive (pre-commit); `systematic-debugging` is reactive (post-bug)
+
+## Gotchas
+
+- When a submission contract accepts new formats, verify that the response accepts every newly stored value and that historical records still parse. Exercise the create-and-read round trip with a value accepted only by the new rules.

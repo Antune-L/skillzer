@@ -72,12 +72,10 @@ For concrete before/after examples, see [`references/examples.md`](references/ex
 
 ## Gotchas
 
-- Reviewing a colleague's branch: always `git fetch origin <branch>` first — local refs may be stale.
 - `git merge-base` fails on orphan branches with no common ancestor — fall back to asking the user for the base commit.
 - Large diffs (50+ files): prioritize files with logic changes over config/style-only changes to stay within context budget.
 - A dependency in `package.json` that the codebase never imports is a strong reinvention signal — grep the package name; zero hits often means the team added it then wrote custom code instead.
 - Session scope (`git diff`) misses untracked files. If new files are likely, run `git status` and add them to the review set manually.
-- Do not flag a single-use helper as DRY — DRY applies at 2+ actual duplications.
 
 ## Composability
 

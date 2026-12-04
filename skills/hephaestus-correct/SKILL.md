@@ -12,7 +12,7 @@ Agents copy the nearest example, see only the files they open and take the short
 ## When NOT to use
 
 - A one-off mistake that has not repeated. Fix it and move on: a class needs two occurrences.
-- A bug in the product → fix it directly, or with `asclepios-bugfix` (optional companion skill, not in skillzer). A review of a diff → `argus-review`.
+- A bug in the product → fix it directly, or with `asclepios-bugfix`. A review of a diff → `argus-review`.
 - Mining past transcripts for interventions → `mnemosyne-recall` first; it hands its classes here.
 
 ## Modes
@@ -47,10 +47,7 @@ Per class: evidence (two or more citations), level chosen and why the higher lev
 
 ## Gotchas
 
-- **Prose is the default failure.** Agents reach for a new `AGENTS.md` line because it is easy. If a check is possible, the prose line is not the fix; if it was already in `AGENTS.md` and the mistake repeated, that is proof prose did not hold.
-- **The error message is the fix's interface.** "Forbidden import" sends the next agent to a workaround; "import `useCurrentUser` from `@app/auth` instead" sends it to the right code. Always name the replacement.
+- **Prose is the default failure.** If it was already in `AGENTS.md` and the mistake repeated, that is proof prose did not hold.
 - **Exceptions are explicit.** A suppression sits on the offending line with a reason, an expiry date and a human's approval. A blanket disable is a deleted check. Never add an unjustified `eslint-disable`/`oxlint-disable`.
 - **Comments that justify a workaround are evidence, not documentation.** A comment explaining why the quick fix was fine is where the class starts spreading; remove it with the fix.
-- **Do not ship an unproven check.** A lint rule that never fired on a real past mistake may match nothing; prove it on the actual case.
-- **Scan mode never edits product code.** Fixing hit by hit loses the pattern the ledger exists to reveal.
-- **Repository conventions win** on naming, file placement and tooling: reuse the existing linter and CI before adding a new tool.
+- **Repository conventions win** on naming, file placement and tooling: reuse the existing CI before adding a new tool.

@@ -62,9 +62,9 @@ stylistic lib idioms.
 - **Drizzle**: prefer the relational `db.query.*.findMany({ with })` API over hand-assembled
   joins when relations are defined; **Prisma**: beware implicit `findUnique` null — handle the
   null path.
-- **Migration hygiene — never hand-write what the generator owns** (real incident: project-b
-  #155/#166/#176/#190 hand-written SQL-only migrations desynced Drizzle snapshots and broke
-  replay from an empty DB; repaired in #196/#198). The mechanical pre-pass seeds the structural
+- **Migration hygiene — never hand-write what the generator owns** (real incident: four
+  project B PRs hand-wrote SQL-only migrations that desynced Drizzle snapshots and broke
+  replay from an empty DB; repaired in two later PRs). The mechanical pre-pass seeds the structural
   signals (see `mechanical-checks.md` §ORM migration hygiene); this reviewer judges them:
   - **Drizzle**: every new migration comes from `drizzle-kit generate` — `migration.sql` and its
     snapshot state (per-dir `snapshot.json` or `meta/_journal.json` entry) commit together. An

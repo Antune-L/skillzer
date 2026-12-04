@@ -2,7 +2,7 @@
 
 Optional last-mile step. Argus is read-only by default; `--post` (or "poste les findings sur la PR") publishes them as **inline review comments** via `gh`. This is the step the user otherwise does by hand on nearly every review.
 
-**Posting publishes to GitHub — outward-facing. Resolve the target PR# yourself and announce it** ("posting to PR #113") — an explicit number in the prompt wins; otherwise auto-resolve from the branch (§Resolve target). Ask the user **only** when no open PR exists or several candidates match — making the user re-run with the number is the friction this skill exists to remove.
+**Posting publishes to GitHub — outward-facing. Resolve the target PR# yourself and announce it** ("posting to PR #<N>") — an explicit number in the prompt wins; otherwise auto-resolve from the branch (§Resolve target). Ask the user **only** when no open PR exists or several candidates match — making the user re-run with the number is the friction this skill exists to remove.
 
 **Review event maps to the verdict** (§Review event): `REQUEST_CHANGES` when the verdict is `blocking` or `needs-attention` (any critical or warning), `COMMENT` for a nits-only `pass`, and **`APPROVE` when there is genuinely zero feedback** (clean `pass`, no findings of any severity — the user wants the merge green-lit in that case).
 
@@ -10,9 +10,9 @@ Optional last-mile step. Argus is read-only by default; `--post` (or "poste les 
 
 Every string argus posts is **English**: the review body, its header, the verdict word, the counts table, severity words, relocation/snap notes, and every inline comment — regardless of the repo's language, the PR's language, the language of `CLAUDE.md` / `AGENTS.md`, or the language a reviewer replied in. A French reviewer reply is translated by the parent before posting, never forwarded.
 
-- Quotes use straight double quotes or backticks. `« »` appear **only** inside a verbatim quote of a French codebase or UI string, itself in backticks (`` `« Périmé »` ``).
-- Domain nouns use the **code identifier**, not its French form: `league` (not "the ligue"), `president` (not "a Président").
-- **Mechanical pre-post check (blocking):** for the review `body` and every `comments[].body`, strip backtick spans and quoted spans, then reject the payload if the remainder contains an accented character (`[àâäçéèêëîïôöùûüœÀ-Ý]`) or ≥3 French stop-words (`le la les des une du et est pas dans pour avec sur ne que qui sont être cette`). Rewrite in English and re-check before posting — never ship the payload that failed (incidents.md §Sept 2026 audit).
+- Quotes use straight double quotes or backticks. `« »` appear **only** inside a verbatim quote of a French codebase or UI string, itself in backticks (`` `« Expiré »` ``).
+- Domain nouns use the **code identifier**, not its French form: `invoice` (not "the facture"), `supplier` (not "a fournisseur").
+- **Mechanical pre-post check (blocking):** for the review `body` and every `comments[].body`, strip backtick spans and quoted spans, then reject the payload if the remainder contains an accented character (`[àâäçéèêëîïôöùûüœÀ-Ý]`) or ≥3 French stop-words (`le la les des une du et est pas dans pour avec sur ne que qui sont être cette`). Rewrite in English and re-check before posting — never ship the payload that failed.
 
 ## The one mechanism: a single PR *review* with inline comments
 
@@ -29,8 +29,8 @@ The review `body` is a **concise summary only** — verdict + counts table + any
 - ❌ `gh pr comment` / `gh api .../issues/<PR#>/comments` — posts a single conversation-tab blob, not inline. This is the exact "one big comment, not visual" failure the user rejected.
 - ❌ Dumping the full rendered report (`report-format.md` output) into the review `body`. The body is a summary; the findings live inline.
 - ❌ Posting inline **and also** a full-report issue comment. One review, inline. Nothing else.
-- ❌ Posting comments **one by one** — each standalone `POST .../pulls/<PR>/comments` mints its own empty single-comment review in the timeline. Build the full `comments[]` array and submit **one** review request (real incident: project-b #183 — 9 empty single-comment reviews, 13 timeline entries for one run). Sole exception: §File-level anchors.
-- ❌ Submitting **placeholder / probe / "in progress" reviews** — never create a review to test permissions, reserve a spot, or stream progress; those entries are permanent timeline pollution (real incidents: project-a #325 — three "Argus review — in progress…" placeholders before the real review; project-a #326 — two "(permission probe — ignore)" reviews left visible; project-b #183 — two "permission-check artifact" reviews). If a PENDING review was created by accident, delete it (`gh api -X DELETE repos/<o>/<r>/pulls/<PR>/reviews/<id>`) before the run ends; a submitted one cannot be deleted — which is why it must never be submitted.
+- ❌ Posting comments **one by one** — each standalone `POST .../pulls/<PR>/comments` mints its own empty single-comment review in the timeline. Build the full `comments[]` array and submit **one** review request (real incident on project B: 9 empty single-comment reviews, 13 timeline entries for one run). Sole exception: §File-level anchors.
+- ❌ Submitting **placeholder / probe / "in progress" reviews** — never create a review to test permissions, reserve a spot, or stream progress; those entries are permanent timeline pollution (real incidents: on project A, three "Argus review — in progress…" placeholders before the real review, and on another PR two "(permission probe — ignore)" reviews left visible; on project B, two "permission-check artifact" reviews). If a PENDING review was created by accident, delete it (`gh api -X DELETE repos/<o>/<r>/pulls/<PR>/reviews/<id>`) before the run ends; a submitted one cannot be deleted — which is why it must never be submitted.
 
 A `pass` with **zero** findings does **not** use `gh pr comment` — submit an `APPROVE` review via the reviews API with a one-line summary body and an empty `comments[]` (§Review event). `gh pr comment` is the documented last resort only if *not a single finding* could be anchored inline (rare — say so explicitly in the report).
 
@@ -52,14 +52,14 @@ The submitted review's `event` mirrors the Argus verdict so the PR's review stat
 | `pass`                                       | nits only          | `COMMENT`          | Commented         |
 | `pass`                                       | **zero findings**  | `APPROVE`          | Approved          |
 
-- **Derive the event from the FINAL posted set, never the pre-posting report.** After dedupe drops and line-validation, recount severities across the kept findings (`comments[]` + file-level anchors + body bullets) and map that recount to the event. A warning deduped into an existing thread no longer raises the event (real incidents: project-b #185 — the sole warning was folded into gemini's thread, only nits were posted, yet the review went `REQUEST_CHANGES`; project-a #310 and project-b #181/#177/#176 — warnings posted under `COMMENT`).
+- **Derive the event from the FINAL posted set, never the pre-posting report.** After semantic dedupe and line-validation, recount severities across the kept findings (`comments[]` + file-level anchors + body bullets) and map that recount to the event. A warning already represented by an existing thread no longer raises the event (real incidents: on project B the sole warning was folded into gemini's thread, only nits were posted, yet the review went `REQUEST_CHANGES`; on several PRs of both projects warnings were posted under `COMMENT`).
 - **`APPROVE` only on a genuinely empty review** — no critical, no warning, **no nits**. The user wants a clean PR green-lit. If even one nit was posted, that is feedback → `COMMENT`, not `APPROVE`.
 - The user opts into both ends — Request changes once findings are uploaded, Approve when there is nothing to flag. Do not silently downgrade a blocking/needs-attention review to `COMMENT`, and do not withhold the approve on a clean pass.
 - A `REQUEST_CHANGES` review can later be dismissed by the human if they disagree; that is expected and fine.
 - An `APPROVE` review carries no inline comments (there are none) — submit it with just the summary body via the reviews API (§Build the review payload), not `gh pr comment`.
 - **The event is computed, never narrated.** It comes from the FINAL posted `comments[]` of this one review request. Sentences describing the event are banned in the body — never "posted as a comment, not an approval or change request", never "Review event is COMMENT only", never any explanation of why the state is what it is. The state *is* the statement.
-- **Never submit a second review to change the state**, and never submit a review with an empty `body` AND empty `comments[]` — an empty placeholder used to flip the PR into `CHANGES_REQUESTED`/`APPROVED` afterwards is timeline pollution and is banned (real incidents: project-a #714/#715 empty `CHANGES_REQUESTED`, #710 empty `APPROVED`). One run = one timeline entry.
-- **`APPROVE` always carries a one-line body** (verdict + coverage), never an empty one. Praise bodies ("Good job !") and meta-narration bodies ("Revue reformulée — …", "findings from the previous summary reposted below") are banned entirely (real incident: project-a #715 — 3 timeline entries for one run).
+- **Never submit a second review to change the state**, and never submit a review with an empty `body` AND empty `comments[]` — an empty placeholder used to flip the PR into `CHANGES_REQUESTED`/`APPROVED` afterwards is timeline pollution and is banned (real incidents on project A: two empty `CHANGES_REQUESTED`, one empty `APPROVED`). One run = one timeline entry.
+- **`APPROVE` always carries a one-line body** (verdict + coverage), never an empty one. Praise bodies ("Good job !") and meta-narration bodies ("Revue reformulée — …", "findings from the previous summary reposted below") are banned entirely (real incident on project A: 3 timeline entries for one run).
 - **`APPROVE` sets the review state only — never merge.** Do not run `gh pr merge` (nor `--auto`, nor enable auto-merge). The skill approves; the human merges. If branch protection requires the approval to unblock the merge, that is the human's action afterward, not Argus's.
 
 ## Resolve target
@@ -98,7 +98,7 @@ For each kept finding:
 
 ## File-level anchors for off-diff findings
 
-Body-folded findings get no thread, so nobody can reply to or resolve them (real gap: project-b #182 — 2 warnings folded into the body, untrackable). For a finding whose line is off-diff but whose **file is part of the diff**, post a file-level review comment right after the review is submitted:
+Body-folded findings get no thread, so nobody can reply to or resolve them (real gap on project B: 2 warnings folded into the body, untrackable). For a finding whose line is off-diff but whose **file is part of the diff**, post a file-level review comment right after the review is submitted:
 
 ```bash
 gh api "repos/$OWNER_REPO/pulls/$PR/comments" --method POST \
@@ -118,21 +118,21 @@ Map each anchored finding to a comment object: `path`, `line`, `side: "RIGHT"`, 
 {
   "commit_id": "<HEAD_SHA>",
   "event": "REQUEST_CHANGES",
-  "body": "## Argus — <verdict> · <confidence>\n\n<counts table>\n\n**Coverage:** apps/server 14 files · 6 findings — apps/web 12 files · 0 findings\n\n**Off-diff / file-level findings**\n- `path` — <evidence>. <fix>",
+  "body": "## Argus — <verdict> · <confidence>\n\n<counts table>\n\n**Coverage:** apps/server 14 files · 0 findings — apps/web 12 files · 3 findings\n\n**Off-diff / file-level findings**\n- `path` — <evidence>. <fix>",
   "comments": [
-    { "path": "apps/web/src/features/reviews/reviews-section.tsx", "line": 13, "side": "RIGHT",
-      "body": "**[critical] regression** — `[...reviews, ...reviews]` double-counts every review; the `(… avis)` counter is inflated. Use `reviews` directly." },
-    { "path": "apps/web/src/features/article/article-details-formatters.ts", "line": 42, "side": "RIGHT",
-      "body": "**[critical] conventions** — `as` cast is banned by `AGENTS.md:41` (\"No type casting\"). Annotate the return type or use a type guard." },
-    { "path": "apps/web/src/features/article/article-card.tsx", "line": 18, "side": "RIGHT",
+    { "path": "apps/web/src/features/ratings/ratings-section.tsx", "line": 13, "side": "RIGHT",
+      "body": "**[critical] regression** — `[...ratings, ...ratings]` double-counts every rating; the `(… ratings)` counter is inflated. Use `ratings` directly." },
+    { "path": "apps/web/src/features/loans/loan-details-formatters.ts", "line": 42, "side": "RIGHT",
+      "body": "**[nit] conventions** — `as` cast is banned by `AGENTS.md:41` (\"No type casting\"). Annotate the return type or use a type guard." },
+    { "path": "apps/web/src/features/loans/loan-card.tsx", "line": 18, "side": "RIGHT",
       "body": "**[nit] quality** — extract the repeated `border-muted` class to a shared style; cosmetic, non-blocking." }
   ]
 }
 ```
 
-- **Comment body convention:** `**[severity] section** — <evidence>. <recommendation>`. Evidence + fix only; no preamble, English only (§Language). Severity words are **exactly** `critical`, `warning`, `nit` — never `major`/`minor`/`MINOR`, never uppercase variants, and there is **no "low confidence" tier**: a low-confidence finding is either evidenced or dropped. **Never expose the internal fan-out** — no "the logic reviewer rated this critical", no confidence levels, no `<sub>Raised independently by …</sub>` footers; the finding stands on its evidence alone.
-- **Hard word caps:** a `nit` comment ≤ 60 words, a `warning`/`critical` comment ≤ 120 words (one evidence sentence + one fix sentence is the target); the body ≤ ~150 words. A comment that needs 200 words is not a `nit`. If a body would be truncated, **fail the post and rewrite** — never ship a sentence cut mid-word (real drift: project-a #715, 179 words average, 329 max, one comment truncated mid-word).
-- **Unverified gaps are not findings.** Reviewer `notes[]` entries — "screenshot `<url>` not rendered", "could not verify X" — never appear in `comments[]` nor in the counts table (real incidents: project-b #183/#184 counted "fidelity unverified" as nits). Render them as one short `Unverified: …` line in the body.
+- **Comment body convention:** `**[severity] section** — <evidence>. <recommendation>` when `recommendation` is non-empty; otherwise post `**[severity] section** — <evidence>.` with no generic investigation request or dangling fix sentence. Evidence plus the verified fix, when available; no preamble, English only (§Language). Severity words are **exactly** `critical`, `warning`, `nit` — never `major`/`minor`/`MINOR`, never uppercase variants, and there is **no "low confidence" tier**: a low-confidence finding is either evidenced or dropped. **Never expose the internal fan-out** — no "the logic reviewer rated this critical", no confidence levels, no `<sub>Raised independently by …</sub>` footers; the finding stands on its evidence alone.
+- **Hard word caps:** a `nit` comment ≤ 60 words, a `warning`/`critical` comment ≤ 120 words (one evidence sentence + one fix sentence is the target); the body ≤ ~150 words. A comment that needs 200 words is not a `nit`. If a body would be truncated, **fail the post and rewrite** — never ship a sentence cut mid-word (real drift on project A: 179 words average, 329 max, one comment truncated mid-word).
+- **Unverified gaps and questions are not findings.** Reviewer `notes[]` entries — "screenshot `<url>` not rendered", "could not verify X", or unresolved questions — never appear in `comments[]` nor in the counts table (real incidents on project B: "fidelity unverified" counted as nits). Render gaps as one short `Unverified: …` line and useful questions as the `Open questions:` line.
 
 ### Review body — exhaustive contents
 
@@ -141,16 +141,16 @@ The posted body is, in this order and **nothing else**:
 1. the verdict line (`## Argus — <verdict> · <confidence>`);
 2. the counts table;
 3. at most one `Unverified: …` line;
-4. the **coverage line** — per top-level dir of the diff, file count + finding count, scoped from the file list, never from the PR title. **Mandatory**, including on a one-finding review: a review that touched only a JSDoc block and said nothing about the 3 locale files in the same diff is a coverage bug (real incident: project-a #710);
+4. the **coverage line** — per top-level dir of the diff, file count + finding count, scoped from the file list, never from the PR title. **Mandatory**, including on a one-finding review: a review that touched only a JSDoc block and said nothing about the 3 locale files in the same diff is a coverage bug (real incident on project A);
 5. off-diff / file-level bullets, when any;
 6. on a re-run, the opener `N previous findings resolved · M still open · K withdrawn`;
 7. at most one `Open questions:` line (max 2 questions).
 
-No prose walkthrough, no per-finding commentary, no meta-narration (real drift: project-a #310/#311).
+No prose walkthrough, no per-finding commentary, no meta-narration (real drift on project A).
 
 ### Deny-list — mechanical check on the body and every comment
 
-Reject and rewrite the payload if any of these appears (case-insensitive): `reviewer`, `reviewers`, `verifier`, `adversarial`, `confidence:`, `dropped`, `demoted`, `raised independently`, `flagged independently`, `verified clean`, `holds up`, `checks out`, `what was verified`, `in this session`, or an internal finding id (`logic-2`, `ARCH-2`, `<section>.<category>.<slug>`). These leak the internal fan-out and the internal report into a public review (real incidents: project-a #462 "What was verified as safe", #707 a `| Claim | Why it died |` table of dropped warnings, #700/#702/#698/#442 "6/6 reviewers ok" / "Demoted to a nit by verification" / "bun typecheck passes… 105 pass / 0 fail"). Test-run and typecheck claims are also banned — argus does not run the suite.
+Reject and rewrite the payload if any of these appears (case-insensitive): `reviewer`, `reviewers`, `verifier`, `adversarial`, `confidence:`, `dropped`, `demoted`, `raised independently`, `flagged independently`, `verified clean`, `holds up`, `checks out`, `what was verified`, `in this session`, or an internal finding id (`logic-2`, `ARCH-2`, `<section>.<category>.<slug>`). These leak the internal fan-out and the internal report into a public review (real incidents: "What was verified as safe", a `| Claim | Why it died |` table of dropped warnings, "6/6 reviewers ok" / "Demoted to a nit by verification" / "bun typecheck passes… 105 pass / 0 fail"). Test-run and typecheck claims are also banned — argus does not run the suite.
 
 ## Dedupe against ALL existing threads — humans and bots, not just argus re-runs
 
@@ -163,13 +163,13 @@ gh api "repos/$OWNER_REPO/issues/$PR/comments" --paginate --jq '.[] | "\(.user.l
 
 Then for each finding:
 
-1. **Same `path:line` already commented (any author)** → skip.
-2. **Same topic on the same file already raised by anyone** (semantic match, not just line-exact — e.g. a human already flagged the hardcoded FR labels) → do NOT repost it as a fresh finding. Either skip it, or if argus adds material evidence (extra occurrences, a concrete fix), **reply referencing the existing thread** ("extends @user's point above: …") instead of opening a duplicate.
+1. **Same `path:line` already commented (any author)** → treat it as a duplicate candidate, then compare the root cause, harmful consequence, and corrective action. Skip only when all three match; keep independently actionable defects separate.
+2. **Same issue already raised by anyone** → do not repost it when root cause, consequence, and correction match, even if the title or anchor differs. If Argus adds material evidence for that same cause, reply in the existing thread ("extends @user's point above: …"). If the consequence or corrective action is independently actionable, keep a separate finding. Line proximity and lexical overlap never decide this automatically.
 
-Reposting a point a human already made — especially the PR's own reviewer — reads as "the bot didn't read the thread" and tanks trust in the whole batch (real incident: project-b #112, argus duplicated the user's own earlier comment → "pk tu répètes, ta pas lu ou quoi ?"). Building on an existing thread with credit (project-b #103, gemini overlap acknowledged in the finding) is the correct pattern.
+Reposting a point a human already made — especially the PR's own reviewer — reads as "the bot didn't read the thread" and tanks trust in the whole batch (real incident on project B: argus duplicated the user's own earlier comment → "pk tu répètes, ta pas lu ou quoi ?"). Building on an existing thread with credit (a project B review, gemini overlap acknowledged in the finding) is the correct pattern.
 
-3. **A finding a human already refuted is never re-posted.** On a re-run, read the human replies on your own prior threads: a rejected finding stays rejected unless you have new evidence that answers the rejection, and it is then a reply *in that thread*, not a new one (real incidents: project-a #712 round 2 ignored 3 rejections from round 1 posted 48 min earlier; the TODO/FIXME rule refuted on #711 at 14:16 was re-posted on #719 at 14:34).
-4. **Commenting on another reviewer's claim is itself an assertion.** Endorsing, ranking ("higher-priority"), or refuting a human's or bot's finding in the review body requires the same evidence bar as an own finding — open the schema, check the docs first. Real incident: project-a #317, the body promoted gemini's `licensee.user` null-safety claim to "higher-priority" while the Prisma relation is `required`; the author had to refute argus's endorsement. Refuting with a doc citation is high-value (project-a #311, TanStack default columns); an unverified endorsement is a co-signed FP — when unverified, say nothing about it.
+3. **A precisely refuted finding is never re-posted.** On a re-run, read the human replies on prior threads and verify them against the exact scenario and expected behavior. A disagreement with the suggested fix or a statement that the change is intentional does not withdraw a demonstrated harmful consequence. New evidence that answers a refutation belongs in the existing thread, not a new one (real incidents on project A: a second round ignored 3 rejections from the first, posted under an hour earlier; the TODO/FIXME rule refuted on one PR was re-posted on another less than twenty minutes later).
+4. **Commenting on another reviewer's claim is itself an assertion.** Endorsing, ranking ("higher-priority"), or refuting a human's or bot's finding in the review body requires the same evidence bar as an own finding — open the schema, check the docs first. Real incident on project A: the body promoted gemini's `owner.account` null-safety claim to "higher-priority" while the Prisma relation is `required`; the author had to refute argus's endorsement. Refuting with a doc citation is high-value (e.g. TanStack Table default columns); an unverified endorsement is a co-signed FP — when unverified, say nothing about it.
 
 ## Post
 
@@ -180,7 +180,7 @@ gh api "repos/$OWNER_REPO/pulls/$PR/reviews" --method POST --input "$ARGUS_TMP/r
 
 Confirm `inline` > 0 (unless the only findings were genuinely off-diff). If it is 0 while findings exist, the lines did not anchor — re-check line-validation before falling back to the body.
 
-**Count-consistency check (mandatory):** the counts table in the review `body` must equal *posted inline comments + file-level anchors + off-diff bullets actually listed in the body*, after dedupe drops. Every finding the table advertises must exist as a trackable item — a table announcing 11 findings with 3 posted and 8 living only in body prose is a posting bug (real incident: project-b #188). A summary that announces "1 warning + 3 nits" while only 1 inline comment exists is a posting bug (real incident: project-a #233/#238) — recount after dedupe/line-validation and rebuild the body table from the final `comments[]` + off-diff list, never from the pre-posting report.
+**Count-consistency check (mandatory):** the counts table in the review `body` must equal *posted inline comments + file-level anchors + off-diff bullets actually listed in the body*, after semantic dedupe and anchoring. One consolidated cause may require several independently resolvable comments; the public table counts those posted items, while the local report can also state the unique-cause count. Every finding the table advertises must exist as a trackable item — a table announcing 11 findings with 3 posted and 8 living only in body prose is a posting bug (real incident on project B). A summary that announces "1 warning + 3 nits" while only 1 inline comment exists is a posting bug (real incident on project A) — rebuild the body table from the final `comments[]` + file-level anchors + off-diff list, then recompute the posted verdict and event.
 
 ## Failure handling
 
@@ -190,4 +190,4 @@ Confirm `inline` > 0 (unless the only findings were genuinely off-diff). If it i
 
 ## After posting
 
-Report back: PR#, number of **inline** comments posted (broken down by severity, nits included), number folded into the summary body (with why), the verdict, and the **review state submitted** (`REQUEST_CHANGES` or `COMMENT` — confirm against the `state` field returned by the `gh api … /reviews` call). Keep the local rendered report intact — posting is additive, not a replacement for the report.
+Report back: PR#, number of **inline** comments posted (broken down by severity, nits included), number folded into the summary body (with why), the verdict, and the **review state submitted** (`REQUEST_CHANGES`, `COMMENT`, or `APPROVE` — confirm against the `state` field returned by the `gh api … /reviews` call). Keep the local rendered report intact — posting is additive, not a replacement for the report.
