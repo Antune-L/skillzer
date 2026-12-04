@@ -158,19 +158,13 @@ implementation tools consume the JSON.
 
 ## Gotchas
 
-- JSON has no comments and rejects trailing commas. Keep rationale in document fields.
 - Empty optional arrays are valid, but every supported top-level field is required to prevent silent
   content loss between authoring and rendering.
 - Task dependencies must reference another task ID and cannot reference the same task.
 - In `renderPrd.py`, keep the global `[hidden]{display:none!important}` rule: any `display:flex` rule
   otherwise overrides the `hidden` attribute and leaks presentation controls into the brief.
-- Chrome wraps the non-summary children of `<details>` in one anonymous box, so `display:grid` on a
-  `details` puts them all in the first column. Use CSS multicol with `column-span:all` on the
-  summary instead.
 - CSS cannot open `<details>` for printing; the `beforeprint` handler does it.
-- Long identifiers and paths need `overflow-wrap:anywhere`, otherwise the page scrolls sideways on
-  mobile.
-- Text is escaped during rendering. Put literal product wording in JSON; never pre-escape HTML.
+- Text is escaped during rendering.
 - The brief order is the DOM order, so the slide order can only differ from it through the explicit
   `slideOrder` list in `PRD_CONFIG`: every slide carries a `data-slide-key` and the script sorts the
   slides by that list. A new slide without a key sorts to the front; add its key to `slide_order()`.

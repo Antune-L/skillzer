@@ -50,8 +50,8 @@ Ship drift and harness fixes as one draft PR on a dedicated branch, unless the u
 
 ## Gotchas
 
-- **Ready means usable, not "port open".** A database health check can pass while seeds still run; wait for a state an action can use.
-- **Never weaken a journey to make it pass.** If seed data lacks a precondition, the journey fails and the reason goes in the feature's Gotchas.
+- A database health check can pass while seeds still run.
+- **Never weaken a journey to make it pass.**
 - **Drive the real user path.** Internal setters, test-only endpoints and mocks prove the harness, not the feature. Mock only behind a production boundary that already isolates the external system.
 - **Dry-run modes lie.** Verify what a "test mode" skips by observing (network, files, emails captured locally) instead of trusting its name. Never send a real email or message from a verification run.
 - **Kill what you started, by PID or container name, never by process name**: other agents and the user may run the same app.

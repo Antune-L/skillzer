@@ -28,10 +28,12 @@ When the page is a row of a database (the fetch shows a parent `collection://` d
    - cards sharing the same epic, parent, sprint, or tag,
    - cards whose title contains the key domain terms of the problem (`string_contains`).
    Use `mode: "rows"` with a structured filter when available; SQL mode is subject to plan limits.
+   When the quota is exhausted, fall back in order: rows mode, then `notion-fetch` on a database
+   view URL, then `notion-search` on the domain terms. Record the fallback and any coverage loss.
 3. For each related card, fetch it (and its comments only if it looks directly related). Record why
    it is related: duplicate, dependency, previous attempt, conflicting requirement, follow-up.
 
-## Atelier kanban (kanban MCP)
+## Board connector (kanban MCP)
 
 1. `mcp__kanban__list_projects` to find the project, then `mcp__kanban__list_tickets` filtered by
    `project` (paginate with `offset`, check every column including `done`, `merged`, `failed`,
@@ -63,7 +65,10 @@ When the page is a row of a database (the fetch shows a parent `collection://` d
   nested repositories; record relevant service/package roots and their applicable instructions.
 - Record each root's branch, short revision, and relevant working-tree changes so agents inspect the
   same state. Worktrees and generated files are separate evidence, not automatically the active code.
-  Do not fetch or switch branches for analysis; disclose a missing root or version.
+  The orchestrator may run one `git fetch` per root during intake so a stale checkout does not hide
+  merged work; then compare the analyzed revision with the remote target branch and record both
+  SHAs. Never pull, checkout, or switch branches; subagents do not fetch. Disclose a missing root
+  or version.
 - If a `graphify-out/` graph exists, mention it in the dossier. Check its revision/coverage before
   relying on it; a missing graph result does not establish absence from current files.
 - Before code conclusions, follow [`exploration.md`](exploration.md). Dossier sources and proposed

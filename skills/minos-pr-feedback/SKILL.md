@@ -31,7 +31,7 @@ PR=$(gh pr view --json number -q .number)            # current branch → its op
 # named branch instead of current:  gh pr view <branch> --json number -q .number
 ```
 
-- An explicit number in the prompt always wins (even a fuzzy "PR 67 j'imagine" — verify it matches the branch, correct it if not).
+- An explicit number in the prompt always wins (even a fuzzy "PR <N> j'imagine" — verify it matches the branch, correct it if not).
 - No PR for the branch → tell the user. Never invent a number.
 
 ## Procedure
@@ -53,14 +53,6 @@ Full `gh` commands and the triage rubric: [`references/procedure.md`](references
 
 ## Gotchas
 
-- **Three comment APIs, not one.** Inline comments, review summaries, and conversation comments are separate endpoints. "J'ai des retours" can land in any of them — fetch all three or miss feedback.
-- **PR# is derivable — never ask.** Resolve from the branch; the user routinely doesn't know it ("67 j'imagine"). Verify a user-given number against the branch.
-- **Bots are nitty.** `gemini-code-assist` / `coderabbitai` mix a few real findings into many nits and style preferences. Triage on merits; the user wants "ce qui est pertinent", not all of it.
-- **Skip resolved/outdated threads.** Re-fixing a resolved comment is noise. Thread resolution is GraphQL-only (`reviewThreads.isResolved`) — the REST inline endpoint does not expose it, so the GraphQL query in `procedure.md` §2 is mandatory, not optional. Outdated = `position: null`/`isOutdated`.
-- **No silent open threads.** Every triaged inline thread must end the run with a minos reply — including `ask` threads (replied, left unresolved). A thread left open with no reply is indistinguishable from an untriaged one, which defeats the "global view" the resolution step exists for.
-- **Orchestrated runs may forbid replies — the caller wins.** Kanban/pipeline tickets that invoke minos often say "ne poste AUCUN nouveau commentaire; seule la minimisation est autorisée". That explicit instruction overrides the reply+resolve default: close threads with the caller's mechanism (e.g. GraphQL `minimizeComment`) and put the per-thread verdicts in the run report instead.
-- **Close threads, don't publish findings.** Minos replies one factual line per triaged inline thread and resolves it — that is thread hygiene, not a review. Publishing our own review findings on a PR remains `argus-review --post`. Resolve AFTER the push (the reply cites the commit sha); only inline review threads are resolvable — review summaries and issue comments have no resolve concept, leave them alone.
-- **Apply respects project conventions.** Fixes are real code — reuse existing components/patterns, no `as` casts, minimal diff, check regressions (same standards as any code change).
-- **Hedged behavioral findings + no PR description = `ask`, never auto-fix.** A "consider gating…"-style warning that changes runtime behavior is a design question; with an empty PR body there is no intent to validate it against. Verify any claimed regression against the pre-PR version of the exact call site before applying — an invariant cited from a sibling code path may never have applied to the changed one (fftir #327: auto-applied, rolled back as slop).
-- **Heavy commit hooks ≠ stuck commit — never `--no-verify`.** Some repos (e.g. fftir-thot's lefthook) run `pnpm i --frozen-lockfile` + full-monorepo turbo lint/format/check-types on pre-commit: several minutes, longer than the default 2-min Bash timeout. Run `git commit` with `timeout: 600000` (or `run_in_background`) and wait. Do NOT kill lefthook/turbo processes, do NOT fall back to `--no-verify` (it also skips commitlint and transcrypt). If the hook genuinely fails, report the failure instead.
-- **Commit only the files minos touched, push only on the PR's head branch.** Never `git add -A` (the working tree may hold unrelated changes); never push a broken tree (checks gate the commit) or a branch that isn't the PR head (flag instead). Risky fixes still get flagged in the report even though they're pushed.
+- **Thread resolution is GraphQL-only** (`reviewThreads.isResolved`) — the REST inline endpoint does not expose it, so the GraphQL query in `procedure.md` §2 is mandatory, not optional.
+- **Apply respects project conventions:** no `as` casts.
+- **Heavy commit hooks ≠ stuck commit — never `--no-verify`.** Some repos (e.g. project A's lefthook) run `pnpm i --frozen-lockfile` + full-monorepo turbo lint/format/check-types on pre-commit: several minutes, longer than the default 2-min Bash timeout. Run `git commit` with `timeout: 600000` (or `run_in_background`) and wait. Do NOT kill lefthook/turbo processes, do NOT fall back to `--no-verify` (it also skips commitlint and transcrypt). If the hook genuinely fails, report the failure instead.

@@ -14,6 +14,12 @@ Graph: <graphify-out path or "none">
 ## User request
 <verbatim message from the user>
 
+## Interpretation
+Understood: <concrete object and goal, in the user's terms>
+Items in scope: <one line per card/requirement>
+Out of scope: <...>
+Known user preferences and prior decisions: <stack, language, decisions already made>
+
 ## Sources
 ### <source 1 title> — <url> — <reachable | unreachable: reason>
 Summary: <faithful summary>
@@ -36,7 +42,8 @@ Relevant comments:
 
 ```text
 Work read-only to establish current repository facts before any solution is chosen. Do not edit
-the repository, switch branches, fetch, or trigger application/provider operations.
+the repository, switch branches, fetch, or trigger application/provider operations. Do not spawn
+subagents.
 
 Inputs:
 - Dossier: <ATHENA_TMP>/dossier.md
@@ -66,7 +73,7 @@ Return:
 
 ```text
 You are a senior engineer analyzing a problem before any implementation. Work read-only: do not
-edit, create, or delete any file in the repo.
+edit, create, or delete any file in the repo. Do not spawn subagents.
 
 Inputs:
 - Dossier: <ATHENA_TMP>/dossier.md (read it fully, open every image listed)
@@ -88,10 +95,13 @@ Return exactly these sections:
 3. Current state in the code: findings with file:line
 4. Proposed solution: approach, justified required/conditional/optional changes, what is reused
 5. Alternatives considered and why rejected
-6. Risks: regressions, consumers, data, permissions, performance
-7. Feasibility per requirement: feasible (with condition if any) | not feasible (with reason)
-8. Open questions that block or change the solution
-9. Confidence: high | medium | low, with why
+6. Risks: regressions and cascade effects (consumers, shared code paths, pre-existing data),
+   permissions, performance
+7. Feasibility per requirement: feasible (with condition if any) | to build or decide (what, who) |
+   not feasible (with evidence)
+8. Real-case check: how the solution behaves on 2-3 real instances from the sources or code
+9. Open questions that block or change the solution, after searching the sources for the answer
+10. Confidence: high | medium | low, with why
 ```
 
 ## Adversarial reviewer prompt
@@ -99,7 +109,8 @@ Return exactly these sections:
 ```text
 You are an adversarial reviewer. A draft analysis and solution were produced for the problem below.
 Your job is to find what is wrong, missing, or weaker than it could be. Do not rubber-stamp: an
-empty objection list requires a justification of what you checked. Work read-only.
+empty objection list requires a justification of what you checked. Work read-only. Do not spawn
+subagents.
 
 Before-search inputs:
 - Dossier: <ATHENA_TMP>/dossier.md
@@ -142,21 +153,32 @@ beats the draft.
 
 **Solution recommandée** — <approach; required/conditional/optional changes with reasons; reuse>
 
+**Régressions et effets de cascade** — <consumer or data: impact, how to check>
+
 **Alternatives rejetées** — <one line each + reason>
 
 **Revue adversariale** — <accepted objections and how they changed the solution; rejected ones in one line>
 
+**Constats hors demande** — <issue: why it matters> (omit if none)
+
 **Risques** — <list>
 
-**Questions ouvertes** — <max 2, each with a recommended default>
+**Questions ouvertes** — <max 2, plain decision wording, each with a recommended default>
 
-**Faisabilité**
+**Messages à envoyer** — <recipient: ready-to-paste message> (omit if none)
+
+**Faisabilité** <per item when several cards>
 
 ✅ Faisable
 - <point> — <condition if any>
 
+🟡 À construire ou à décider
+- <point> — <work or decision needed, who decides>
+
 ❌ Pas faisable
-- <point> — <blocking reason>
+- <point> — <evidence of impossibility>
+
+**Exécution** — <size, actual calls by role and model/effort, report path>
 ```
 
 Write the report in the user's language.

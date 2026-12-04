@@ -12,7 +12,7 @@ Unattended work fails in two ways: it runs on "work on this for 4 hours" and pro
 ## When NOT to use
 
 - A milestone of features ending in one PR the user merges → `jalon` (optional companion skill, not in skillzer).
-- One bug to a draft PR → `asclepios-bugfix` (optional companion skill, not in skillzer). Reviewer comments on a PR → `minos-pr-feedback`.
+- One bug to a draft PR → `asclepios-bugfix`. Reviewer comments on a PR → `minos-pr-feedback`.
 - The repo has no way for an agent to run the app → `ariadne-verification` first. Autopilot without runtime proof only produces unchecked work faster.
 
 ## Readiness (check before starting, say which fail)
@@ -64,12 +64,9 @@ Write in the user's language, short: per item the state (merged, verified and wa
 
 ## Gotchas
 
-- **Green CI is not proof of behavior.** It proves the checks that exist; the live journey proves the feature.
-- **The author never verifies its own work**, and never approves its own PR.
-- **`--auto` needs the repository setting "Allow auto-merge"**, and it does not wait for your verifier: once required checks and reviews pass, GitHub merges (or adds the PR to the merge queue when the branch requires one). Check the setting before the run, and never call it before the verifier's verdict.
-- **`jalon` does not drive talos**: a milestone keeps its own conductor and final PR. Use talos for independent items outside a milestone.
+- **`--auto` needs the repository setting "Allow auto-merge"**. Check the setting before the run.
 - **Never touch the default branch directly**, never force-push a branch the run did not create (use `--force-with-lease` pinned to the last pushed sha on its own branch).
-- **Irreversible actions are never pre-authorizable here**: production deploys, migrations on shared data, real emails or messages, secrets, deletions outside the repo. They stop the item.
 - **"Je vais dormir" is a session override, not a blank cheque**: it removes questions about reversible choices, not the grant limits.
-- **A plateau means pivot, not stop**: after a discarded change, try a different hypothesis; after the same failure twice, escalate instead of retrying.
-- **Review by sampling after landing**: in `full` mode, the morning report lists merged commits so the user can sample them; a repeated shortcut across items goes to `hephaestus-correct`, not to a longer prompt.
+- **The author never verifies its own work**, and never approves its own PR.
+- After a discarded change, try a different hypothesis.
+- In `full` mode, the morning report lists merged commits so the user can sample them.

@@ -77,15 +77,10 @@ Per mockup/route, the subagent returns:
 
 ## Gotchas
 
-- **Same-session evaluation defeats the purpose.** Grading in the session that wrote the UI reproduces the self-approval bias. Always spawn a fresh subagent, unless the invoker already is a fresh context that did not write the code (Workflow step 3).
-- **Not a pixel diff.** Design-system tokens, deliberate a11y fixes, and approximate mockups produce legitimate small diffs. Report them with severity; never FAIL on a 2px gap.
-- **Viewport mismatch = noise.** Screenshotting at a different width than the mockup makes a correct page look broken. Match the mockup's width before comparing.
-- **Mockups are static and single-state.** They do not show hover/focus, loading/empty/error, responsive behavior, or interactions. Judge those under Craft/Functionality against best practice, not "matches the mockup."
-- **Default leniency.** The evaluator tends to find a real defect, then rationalize approving anyway. Keep the skeptical framing in the spawn prompt; a zero-finding report on a non-trivial screen means the review was shallow, not that the screen is perfect.
 - **Motion is hard to judge from screenshots.** Flag animation/transition feel as a manual-check item rather than scoring it confidently.
-- **Other documents do not override the mockup.** A spec/NotebookLM/PRD answer that contradicts the mockup's visuals does not make the implementation "faithful" — the user has had to repeat "la maquette a la priorité". Grade against the mockup; cite the conflicting document in the finding so the user can arbitrate.
-- **A Figma node-id can be a leaf cell, not the screen.** Fetching it yields one table cell or chip and the comparison silently runs against a fragment. If the fetched node looks partial (no page chrome, single element), fetch the parent frame before interpreting anything.
-- **Claims about the mockup require having viewed it.** Asserting a state/label conflict from memory or prior context — without re-loading the mockup — has produced invented conflicts the user had to debunk ("regarde d'abord la maquette pour confirmer").
+- A zero-finding report on a non-trivial screen means the review was shallow, not that the screen is perfect.
+- If the fetched Figma node looks partial (no page chrome, single element), fetch the parent frame before interpreting anything.
+- Asserting a state/label conflict without re-loading the mockup has produced invented conflicts.
 
 ## Reference
 

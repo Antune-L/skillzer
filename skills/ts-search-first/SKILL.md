@@ -40,6 +40,6 @@ Claude defaults to generating fresh implementations even when existing code is a
 
 ## Gotchas
 
-- When creating a new oRPC contract/schema, also search for **reusable utility schemas** (pagination, search, sort, userId filters) — not just routes. Missing these leads to duplicated schemas discovered only at review time.
+- When creating a new contract or schema, also search for **reusable utility schemas** (pagination, search, sort, userId filters) — not just routes. Missing these leads to duplicated schemas discovered only at review time.
 - Search for aliased re-exports — exact name matches miss code that re-exports under a different name.
 - In monorepos, search all workspace packages, not just `src/`. Duplicate utilities across packages are common.

@@ -163,8 +163,8 @@ Adapt patterns to the repo's actual rules (read `CLAUDE.md`/`AGENTS.md`/`docs` f
 ## ORM migration hygiene — ONLY IF `drizzle` or `prisma` in the stack manifest
 
 Hand-written migrations bypass the ORM's generator and desync its snapshot/journal state (real
-incident: sofrapa #155/#166/#176/#190 shipped SQL-only Drizzle migrations without snapshots →
-history no longer replayable from an empty DB, repaired in #196/#198).
+incident: four project B PRs shipped SQL-only Drizzle migrations without snapshots →
+history no longer replayable from an empty DB, repaired in two later PRs).
 
 **Run this on the RAW `git diff --name-status` output, never on `files.txt` or the stripped
 patch** — the ignore list above strips `**/snapshot.json`, so a missing/present snapshot is
@@ -204,8 +204,8 @@ fi
 ```
 
 Corroboration heuristic (never a finding on its own): drizzle-kit names migration dirs with a
-random codename (`20260701102242_unique_lila_cheney`); a descriptive slug on a round timestamp
-(`20260701120000_add_order_item_status_history`) suggests hand-authoring — mention it as
+random codename (`0007_swift_falcon`); a descriptive slug, often on a round timestamp
+(`0008_add_status_index`), suggests hand-authoring — mention it as
 supporting evidence when signal 1 fires.
 
 Seed the hits to the **conventions** reviewer like the banned-pattern hits; the **quality**
@@ -235,9 +235,9 @@ Pass the verified-candidate hits into the conventions dispatch prompt under the 
 
 ```
 Mechanical pre-pass candidates to verify first, then extend:
-- apps/web/src/features/article/article-details-formatters.ts:42 — `as` cast (no-unsafe-type-assertion disabled at L40 — red flag)
-- apps/web/src/features/basket/basket-recap.tsx:26 — hardcoded 'fr-FR' in Intl.NumberFormat
-- apps/web/src/features/basket/payment-selector.tsx:18 — className via [...].join(' ') instead of cn()
+- apps/web/src/features/loans/loan-details-formatters.ts:42 — `as` cast (no-unsafe-type-assertion disabled at L40 — red flag)
+- apps/web/src/features/shelf/shelf-recap.tsx:26 — hardcoded 'fr-FR' in Intl.NumberFormat
+- apps/web/src/features/shelf/branch-selector.tsx:18 — className via [...].join(' ') instead of cn()
 - ...
 ```
 
@@ -258,15 +258,15 @@ Pass the survivors into the **quality** dispatch under the envelope's "File-size
 
 ```
 File-size seed (total lines post-diff, pre-computed by the parent — apply §quality item 9):
-- apps/api/src/services/order.service.ts — 1240 lines total (diff adds 85)
-- apps/web/src/features/basket/basket-recap.tsx — 430 lines total (diff adds 120)
+- apps/api/src/services/loan.service.ts — 1240 lines total (diff adds 85)
+- apps/web/src/features/shelf/shelf-recap.tsx — 430 lines total (diff adds 120)
 ```
 
 No file ≥400 lines → pass `none` (the reviewer then emits no oversized-file finding). The reviewer owns the judgment call (split axis, cohesion, severity); the parent only owns the counting. Test files (`*.spec.*`, `*.test.*`, `__tests__/`, `e2e/`) still appear in the seed for the ≥400 diff-grown tier, but the reviewer never flags them under the ≥~1000-lines tier (dimensions.md §quality item 9 exemption).
 
 ## New-symbol seed → quality reviewer (reuse detection)
 
-Reuse misses are the largest measured recall gap (July 2026 retro: ~30 verified missed-reuse cases vs ~6 detected across 20 PRs — detection only fired on near-verbatim copies; structural duplicates of `useSeedOnDialogOpen`, `claimDue`, `assertSameSet`, `LoadingState`, `useAppForm` all shipped unflagged). The reviewer prose rule ("grep the wider repo") does not fire reliably — make it deterministic like the file-size seed:
+Reuse misses are the largest measured recall gap (July 2026 retro: ~30 verified missed-reuse cases vs ~6 detected across 20 PRs — detection only fired on near-verbatim copies; structural duplicates of `useFreshDraft`, `leaseNextBatch`, `ensureSetEquality`, `LoadingState`, `FormScaffold` all shipped unflagged). The reviewer prose rule ("grep the wider repo") does not fire reliably — make it deterministic like the file-size seed:
 
 ```bash
 # 1. Extract newly ADDED top-level symbols from the patch (functions, hooks, components, classes, exported consts/types)
@@ -289,7 +289,7 @@ Pass survivors into the **quality** dispatch under the envelope's "New-symbol se
 
 ```
 New-symbol seed (added symbols with a possible pre-existing equivalent — apply §quality item 1/4; verify each, never assume):
-- normalizeSearch → packages/utils/src/normalize-search-text.ts (normalizeSearchText)
+- normalizeTitle → packages/utils/src/normalize-title-text.ts (normalizeTitleText)
 - useMediaQuery → apps/web/src/hooks/shadcn/use-mobile.ts (useIsMobile)
 - none
 ```
@@ -298,7 +298,7 @@ Name-match is a weak signal both ways: the seed catches same-name/similar-name c
 
 ## Removed-line seed → regression reviewer
 
-Reviewers systematically read added lines and miss removed invariants (July 2026 retro: removed `onFileReject` prop silently changed form semantics; a removed legacy `status: VALID` fallback flipped a whole licensee population; an upsert/stale-delete pair lost its `withTransaction`; a removed 422 guard exposed an unbounded fan-out). Extract the load-bearing `-` lines mechanically:
+Reviewers systematically read added lines and miss removed invariants (July 2026 retro: removed `rejectionPolicy` prop silently changed form semantics; a removed legacy `status: ACTIVE` fallback flipped a whole population of records; an upsert/stale-delete pair lost its `withTransaction`; a removed 422 guard exposed an unbounded fan-out). Extract the load-bearing `-` lines mechanically:
 
 ```bash
 # Removed lines that carry behavior: props/params dropped, guards, transactions, early returns, error handling, exports
