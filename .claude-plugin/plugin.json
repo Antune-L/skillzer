@@ -1,0 +1,8 @@
+{
+  "name": "skillzer",
+  "version": "0.1.0",
+  "description": "Workflow skills for coding agents: analysis, bug fix to draft PR, review, verification and unattended runs.",
+  "author": { "name": "Antune-L" },
+  "repository": "https://github.com/Antune-L/skillzer",
+  "license": "CC-BY-SA-4.0"
+}
