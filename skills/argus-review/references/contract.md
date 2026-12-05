@@ -34,7 +34,7 @@ Return exactly this JSON shape (no prose, no fences):
   "notes": [],
   "errors": []
 }
-Rules: summary counts == findings split by severity, exactly. Omit line/end_line for file-level findings. Each finding describes one independently actionable defect. Questions and unsupported uncertainties belong in notes, outside findings and counts. No findings → status "ok", coverage "complete", zeros, empty arrays.
+Rules: summary counts == findings split by severity, exactly. Omit line/end_line for file-level findings. Each finding describes one independently actionable defect. Questions and unsupported uncertainties belong in notes, outside findings and counts. No findings and every file in your scope read → status "ok", coverage "complete", zeros, empty arrays. No findings but files unread → status "partial", coverage "partial", errors naming them. coverage "complete" means you read every file in your scope.
 ```
 
 ## Full schema (orchestrator validation reference)
@@ -78,7 +78,7 @@ Rules: summary counts == findings split by severity, exactly. Omit line/end_line
 - Always emit the JSON, even on failure.
 - Never omit required fields — use empty string / empty array.
 - `summary` counts equal the findings array split by severity, exactly.
-- No findings → `status: "ok"`, `coverage: "complete"`, zeros, empty arrays.
+- No findings → `status: "ok"`, `coverage: "complete"`, zeros, empty arrays — only when the reviewer read every file in its scope. `coverage: "complete"` is allowed only then; with no finding but files unread → `status: "partial"` + `coverage: "partial"` + `errors[]` naming them.
 - Partial review → `status: "partial"` + `coverage: "partial"` + `errors[]` explaining why.
 - Hard failure → `status: "error"` + `coverage: "not-run"` + `errors[]` with cause.
 - `severity` is exactly one of `critical` / `warning` / `nit`, lowercase. `major`, `minor`, `MINOR`, `[warning]/[nit]` prefixes inside `title`, and any "low confidence" tier are invalid — a low-confidence finding is evidenced or dropped (`confidence: "low"` is metadata for the orchestrator, never a severity).
