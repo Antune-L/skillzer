@@ -1,0 +1,14 @@
+{
+  "name": "skillzer",
+  "description": "Skills from the skillzer repository, installable as one plugin.",
+  "owner": {
+    "name": "Antune-L"
+  },
+  "plugins": [
+    {
+      "name": "skillzer",
+      "source": "./",
+      "description": "Workflow skills for coding agents: analysis, bug fix to draft PR, review, verification and unattended runs."
+    }
+  ]
+}
