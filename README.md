@@ -34,6 +34,7 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `coding-convention` | Applies naming, placement and React conventions. |
 | `daedalus-setup-worktree` | Makes a git worktree runnable in isolation, with its own ports. |
 | `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
+| `hermes-feature` | Builds one feature with design before code, reuse first and a fixed finish order. |
 | `minos-pr-feedback` | Triages PR review comments, fixes the relevant ones and resolves threads. |
 | `mnemosyne-recall` | Rebuilds context from past sessions and finds repeated corrections. |
 | `mockup-fidelity-review` | Compares a rendered screen with its mockup. |
@@ -66,6 +67,7 @@ npx skills add Antune-L/skillzer/skills/code-review
 npx skills add Antune-L/skillzer/skills/coding-convention
 npx skills add Antune-L/skillzer/skills/daedalus-setup-worktree
 npx skills add Antune-L/skillzer/skills/hephaestus-correct
+npx skills add Antune-L/skillzer/skills/hermes-feature
 npx skills add Antune-L/skillzer/skills/minos-pr-feedback
 npx skills add Antune-L/skillzer/skills/mnemosyne-recall
 npx skills add Antune-L/skillzer/skills/mockup-fidelity-review
