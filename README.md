@@ -8,6 +8,7 @@ Collection of reusable Markdown instructions for Codex, [Claude Code](https://co
 skillzer/
 ├── skills/             # Reusable SKILL.md instructions for compatible assistants
 ├── agents/             # Claude Code agent definitions (.claude/agents)
+├── codex-agents/       # The same agents as Codex role files (~/.codex/agents)
 ├── scheduled-tasks/    # Claude Code scheduled task definitions
 ├── example/            # Ready-to-copy CLAUDE.md template + docs/ structure
 ├── AGENTS.md           # Shared guide: writing effective agent instructions
@@ -83,6 +84,8 @@ npx skills add Antune-L/skillzer/skills/ts-search-first
 Copy a skill directory, including its `SKILL.md` and supporting files, to the location your assistant reads. [Codex](https://learn.chatgpt.com/docs/build-skills) reads personal skills from `~/.agents/skills/` and repository skills from `.agents/skills/`. [Claude Code](https://code.claude.com/docs/en/skills) reads personal skills from `~/.claude/skills/` and repository skills from `.claude/skills/`. Check the documentation for other assistants before choosing a destination.
 
 The `agents/`, `scheduled-tasks/`, and `CLAUDE.md` examples use Claude Code conventions; they are not portable skill definitions.
+
+For Codex, `codex-agents/` holds the two agents as role files: copy them to `~/.codex/agents/`. Each file carries the same instructions as `agents/<name>.md`; change both together.
 
 ## Creating your own skills
 
