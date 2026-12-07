@@ -33,6 +33,7 @@ screenshot the agent could have taken. Check them on the rendered page, never by
 | Values of a list or legend do not share an edge | Each row is its own flex line | One grid for the whole list with shared columns (`grid-template-columns: auto minmax(0, 1fr) auto auto`, rows with `display: contents` or `subgrid`). |
 | Icon buttons in a header sit at different heights | Mixed box sizes, line heights or icon sizes | Same box size for every icon button, `display: grid; place-items: center`, one icon size and weight. Verify by comparing the centre of each bounding box. |
 | Navigation icons sit slightly above or below the logo | Inline SVG inside a span sits on the text baseline; only icon buttons were compared with each other | `display: block` on the SVG, `display: grid; place-items: center` on its wrapper. Compare the centre of every item of the bar with the logo's centre, within 1 px, at each breakpoint where the bar changes layout. |
+| An icon sits off-centre in a small fixed-size button | Browser default padding on `<button>` (about 6 px each side) shrinks the content box | `padding: 0` on fixed-size icon buttons. Compare the icon's centre with the button's centre. |
 | Two buttons look glued together | Gap of 2 to 4 px, often reset by a later rule | At least 8 px between separate controls (12 px on desktop), or join them on purpose into one group with a shared border. Read the computed `gap`. |
 | A tab or segment label touches its edge or its neighbour | Equal-width segments (`flex: 1; min-width: 0`) with one longer label | Size segments from their content (`minmax(max-content, 1fr)`), keep 8 px or more of inner padding, let the control scroll or wrap when it no longer fits. Check every tab set of the product, not only the first view's. |
 | Two blocks that belong together look unrelated, or the reverse | Equal gaps everywhere | Gap between groups at least twice the gap inside a group; container padding at least the gap between its children. |
@@ -51,6 +52,8 @@ screenshot the agent could have taken. Check them on the rendered page, never by
 | Centred content gets cut at the top when it overflows | `justify-content: center` on a scrolling flex column | `justify-content: safe center`. |
 | A wide table breaks the page on a phone | Table forced into the page width, or the page scrolls sideways | Page content reflows down to 320 CSS px. A table or map that needs both axes scrolls inside its own container, with cell text allowed to wrap. |
 | Layout shifts when a scrollbar appears | Scrollbar takes width | `scrollbar-gutter: stable` on the scroller. |
+| Grey default scrollbars on a restyled surface | Scrollbars left to the browser | `scrollbar-color` and `scrollbar-width` from the theme tokens. Headless screenshots hide overlay scrollbars, so read the computed style. |
+| A banner image sits between blank bands | `object-fit: contain` in a fixed-ratio frame with its own background | Frame background from the surface token, or `object-fit: cover` with a chosen focal point when cropping is acceptable. |
 
 ## Hover and pointer
 
