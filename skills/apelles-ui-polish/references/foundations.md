@@ -88,9 +88,12 @@ data is stale when recency matters. Check the long case with many items, long la
 
 ## Signatures of generated UI to avoid
 
-Unless the brief or the existing brand asks for them:
+Unless the existing brand uses them. A mood or palette in the brief asks for colours, not for
+these devices:
 
-- Purple-to-blue gradients, gradient text, coloured glows, radial halos behind sections.
+- Purple-to-blue gradients, gradient text, gradient title bars, coloured glows, radial halos
+  behind sections, decorative sparkles.
+- Illustrations or scenes drawn by hand in SVG; motifs copied from the reference images.
 - Everything centred; the same radius and shadow on every block; three identical cards in a row.
 - A thick coloured border on one side of a card; an icon in a rounded tile above every heading.
 - Tiny uppercase letter-spaced labels above headings; numbered section labels.

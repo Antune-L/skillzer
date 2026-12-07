@@ -1,6 +1,6 @@
 ---
 name: apelles-ui-polish
-description: Use when visually designing, redesigning, polishing or animating a product screen or component (app, dashboard, form), or making an HTML mockup of it - "refonte visuelle", "améliore le visuel / les animations", "rends ça moins générique / moins slop", "maquette html", "apelles". Not for landing pages (design-taste-frontend), mockup comparisons (mockup-fidelity-review) or purely functional fixes.
+description: Use when visually designing, redesigning, polishing or animating a product screen or component (app, dashboard, form), or making an HTML mockup of it - "refonte visuelle", "améliore le visuel / les animations", "rends ça moins générique / moins slop", "maquette html", "apelles". Not for landing pages, mockup comparisons (mockup-fidelity-review) or purely functional fixes.
 ---
 
 # Apelles UI Polish
@@ -8,7 +8,8 @@ description: Use when visually designing, redesigning, polishing or animating a 
 Design for the task and the product's existing identity. Apply these defaults where they fit the
 screen and respect the user's explicit choices.
 
-- Read [foundations](references/foundations.md) for task design, hierarchy, spacing, states and forms.
+- Read [foundations](references/foundations.md) for task design, hierarchy, spacing, states,
+  forms and the signatures of generated UI to avoid.
 - Read [patterns](references/patterns.md) to choose a component for a task.
 - Read [details](references/details.md) for rendering defects and their likely causes.
 - Read [motion](references/motion.md) when designing or changing transitions.
@@ -32,6 +33,25 @@ and keyboard focus should survive the task.
   decorative ones included. A signature element with its own fixed colours is a defect.
 - Restyle the existing component instead of writing a simpler sibling. A new picker next to an
   existing picker is a regression in consistency and usually in capability.
+- A restyle also covers what the browser draws and the media already on screen: scrollbars,
+  text selection, focus ring, default button padding, and image frames on the new surfaces.
+
+## A new art direction stays out of generated-UI clichés
+
+- A mood or palette in the brief (neon, a game, a reference ad) asks for those colours, not for
+  gradient text, gradient title bars, coloured glows, halos or decorative sparkles. Check the
+  mockup against the signatures list in [foundations](references/foundations.md) before
+  delivering it.
+- Reference images give mood, colour and composition, not motifs to copy.
+- Never draw an illustration, a scene or an icon by hand in SVG. Use the project's icon set,
+  assets under a licence the user approves, or a plain background.
+- Put the expressive effect in one chosen place, not on every surface.
+- The first mockup of a new direction makes its riskiest axes switchable, such as the background
+  and the display font. When the user rejects an element as generic or ugly, answer with two or
+  three variants side by side in each theme, not a single fix.
+- While iterating, apply a reversible change that follows from the user's last choice (the same
+  colour role on every instance) and say how to revert it. Never ask a question whose default is
+  to change nothing, and do not repeat a question the user left unanswered.
 
 ## The component follows the user's task
 
@@ -122,8 +142,7 @@ are announced.
 Try a realistic task that includes leaving and resuming. During a transition, reverse halfway,
 select another item and return. Where requests can overlap, make the first response arrive
 last. Verify the destination, selection, input, scroll position and keyboard focus. Repeat with
-reduced motion and keyboard alone. When evaluating usability with a participant, give the task
-without naming the controls and record unassisted completion, hesitation, backtracking and errors.
+reduced motion and keyboard alone.
 
 One view checked is not a screen checked. The same checks apply to every page, every tab set,
 every open layer (dialog, panel, picker) and every selectable palette, at phone and desktop
@@ -138,7 +157,8 @@ category capped at 25 examples: `clippedText`, `spilledText`, `offscreen`, `nest
 `slowOrLinearMotion`, `crampedSiblings` (adjacent controls under 8 px apart), `offAxis`
 (marks of one bar off its centre line). Use the output as leads for rendered checks. Judge
 hierarchy, whitespace, visual continuity and task completion by observing the screen and
-interacting with it. Inspect flagged examples and fix or explain any that remain.
+interacting with it. Inspect flagged examples and fix or explain any that remain. Run it again
+after each visual change, not only on the first render.
 
 A mockup or demo is only testable with enough varied, connected sample data to exercise each
 interaction: several periods and years, comparisons, aggregates ("Other"), empty and
