@@ -20,6 +20,8 @@ feedback. An important, infrequent outcome can carry a more expressive accent.
 Check entry and exit across each family of layers. Anchor a popover's expansion at its
 trigger. Bring a side panel in from its edge. A chart plays its entrance once and keeps
 its place when a sibling updates. Pair an error or success cue with a specific message.
+A looping hover effect runs continuously and only its opacity follows `:hover`, so leaving the
+element fades it out instead of snapping it back to its start.
 
 ## Set the rhythm
 
