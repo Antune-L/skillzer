@@ -33,25 +33,26 @@ and keyboard focus should survive the task.
   decorative ones included. A signature element with its own fixed colours is a defect.
 - Restyle the existing component instead of writing a simpler sibling. A new picker next to an
   existing picker is a regression in consistency and usually in capability.
-- A restyle also covers what the browser draws and the media already on screen: scrollbars,
-  text selection, focus ring, default button padding, and image frames on the new surfaces.
+- A restyle also covers what the browser draws (scrollbars, selection, focus ring, button
+  padding) and the image frames on screen; see [details](references/details.md).
 
 ## A new art direction stays out of generated-UI clichés
 
-- A mood or palette in the brief (neon, a game, a reference ad) asks for those colours, not for
-  gradient text, gradient title bars, coloured glows, halos or decorative sparkles. Check the
-  mockup against the signatures list in [foundations](references/foundations.md) before
-  delivering it.
-- Reference images give mood, colour and composition, not motifs to copy.
+- A mood or palette in the brief asks for colours, not for the signatures listed in
+  [foundations](references/foundations.md) (gradient text, glows, sparkles). Check the mockup
+  against that list before delivering it.
 - Never draw an illustration, a scene or an icon by hand in SVG. Use the project's icon set,
   assets under a licence the user approves, or a plain background.
-- Put the expressive effect in one chosen place, not on every surface.
+
+## While iterating
+
 - The first mockup of a new direction makes its riskiest axes switchable, such as the background
   and the display font. When the user rejects an element as generic or ugly, answer with two or
   three variants side by side in each theme, not a single fix.
-- While iterating, apply a reversible change that follows from the user's last choice (the same
-  colour role on every instance) and say how to revert it. Never ask a question whose default is
-  to change nothing, and do not repeat a question the user left unanswered.
+- Apply a reversible change that follows from the user's last choice (the same colour role on
+  every instance) and say how to revert it. Never ask a question whose default is to change nothing.
+- When the request names a part with several layers or states (a dock's background or its
+  selected item), say in one line which one you changed.
 
 ## The component follows the user's task
 
@@ -142,7 +143,8 @@ are announced.
 Try a realistic task that includes leaving and resuming. During a transition, reverse halfway,
 select another item and return. Where requests can overlap, make the first response arrive
 last. Verify the destination, selection, input, scroll position and keyboard focus. Repeat with
-reduced motion and keyboard alone.
+reduced motion and keyboard alone. When evaluating usability with a participant, give the task
+without naming the controls and record unassisted completion, hesitation, backtracking and errors.
 
 One view checked is not a screen checked. The same checks apply to every page, every tab set,
 every open layer (dialog, panel, picker) and every selectable palette, at phone and desktop

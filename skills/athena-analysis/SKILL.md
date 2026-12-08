@@ -29,8 +29,8 @@ a difficult ownership or contract question to a stronger available model; each e
 as a budgeted call. Use a general-purpose agent capable of reading complete non-sensitive source files.
 
 A model or effort named by the user ("opus med", "sol high") overrides the role default for the
-roles it targets (analysts and reviewers unless exploration is named; explorers never go below
-high effort): pass it through the tool's effort/reasoning parameter on every call, and say so
+roles it targets (analysts and reviewers unless exploration is named; a model named for
+"subagents" in general covers every role; explorers never go below high effort): pass it through the tool's effort/reasoning parameter on every call, and say so
 when the tool has no such parameter. Every subagent prompt forbids spawning further subagents;
 nested spawns escape the budget.
 
