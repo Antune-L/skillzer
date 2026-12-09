@@ -107,7 +107,9 @@ libs"), the items in scope (one per card/requirement), and what is out of scope.
 preferences (stack, language, prior decisions in this conversation) in the dossier. Then:
 
 - If another plausible reading would change the solution, or the dossier lacks something decisive
-  (which repo, persona, contradictory specs with no tie-breaker, inaccessible link), ask at most 2
+  (which repo, persona, contradictory specs with no tie-breaker, inaccessible link; for a
+  deliverable that runs unattended, such as a scheduled prompt: where it runs, fresh worktree or
+  persistent repo, and where its output goes, thread or file), ask at most 2
   questions, each with a recommended default, and wait.
 - Otherwise continue immediately in the same message, adding the budget line (size, calls +
   reserved, model/effort per role); the posted interpretation lets the user interrupt early.

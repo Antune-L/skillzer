@@ -160,7 +160,8 @@ category capped at 25 examples: `clippedText`, `spilledText`, `offscreen`, `nest
 (marks of one bar off its centre line). Use the output as leads for rendered checks. Judge
 hierarchy, whitespace, visual continuity and task completion by observing the screen and
 interacting with it. Inspect flagged examples and fix or explain any that remain. Run it again
-after each visual change, not only on the first render.
+after each visual change, not only on the first render. Screenshots cost far more tokens than
+its output: read one only for a view whose audit flagged something or whose code changed.
 
 A mockup or demo is only testable with enough varied, connected sample data to exercise each
 interaction: several periods and years, comparisons, aggregates ("Other"), empty and
@@ -183,5 +184,7 @@ overloaded days, extreme amounts and labels. Fictional data, never the user's.
   from a local Playwright script: read the file and evaluate `'(' + source + ')()'`.
 - **A later rule of equal specificity silently resets a spacing** (a header `gap` back to
   2 px). Read the computed value on the render, not the first declaration found.
+- **`document.fonts.check` is false for a font no text uses yet**, which looks like a missing
+  font. Call `document.fonts.load` first, then check.
 - **Auditing a file another agent is still editing** gives stale results. Check after the
   last write.
