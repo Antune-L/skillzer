@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/Antune-L/skillzer/compare/v1.1.0...v1.1.1) (2026-12-09)
+
+
+### Fixes
+
+* **skills:** ask where unattended deliverables run, cut apelles screenshot reads, add fonts.check gotcha ([556f8df](https://github.com/Antune-L/skillzer/commit/556f8df0023dbcb4fc974fcfd27efa625dfa430d))
+* **skills:** trim apelles guardrails and close gaps seen in Dec 7 sessions ([a430093](https://github.com/Antune-L/skillzer/commit/a430093b8ef88a2526b639b5b8ca7d9efedaf851))
+
 ## [1.1.0](https://github.com/Antune-L/skillzer/compare/v1.0.0...v1.1.0) (2026-12-07)
 
 ### Changes
