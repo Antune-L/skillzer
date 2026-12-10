@@ -12,7 +12,8 @@ dossier and tell the user which connector to authorize; never guess its content.
 3. Keep only **relevant** comments: decisions, scope changes, client or PO feedback, technical
    constraints, unanswered questions, bug reproductions. Drop acknowledgements ("ok", "merci",
    emoji), scheduling chatter, and duplicates. For each kept comment record the author, the date,
-   the anchored text (from the `discussion://` marker in the fetch output), resolved or not.
+   the anchored text (from the `discussion://` marker in the fetch output), resolved or not. Sort by
+   date: the latest decision wins over the page body; flag the conflict in the dossier.
 4. Linked content, one hop: page mentions, sub-pages, relation properties (parent epic, blocked
    by, related to), embedded files. Use `include_file_urls: true` or `notion-get-file-download-urls`
    for attachments such as mockups; download them into `$ATHENA_TMP/images/`.

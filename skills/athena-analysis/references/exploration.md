@@ -10,7 +10,7 @@ systems read-only; write findings only to the Athena scratch directory.
    of the ticket's suggested module. Establish nested repositories, read their instructions, and
    record revisions/local changes. Bound subsequent content inspection by discovered relevance;
    other explorers can start in suspected areas and expand along references.
-2. Turn the request into search families: exact names/extensions; business vocabulary and acronyms;
+2. Turn the request into search families: exact names/extensions (including misspelled directories); business vocabulary and acronyms;
    provider/protocol terms; payload fields; current and legacy identifiers discovered in code.
    Follow new terms and references when they reveal another likely owner. Do not assume a provider
    name appears in filenames or that one module owns both composition and delivery.

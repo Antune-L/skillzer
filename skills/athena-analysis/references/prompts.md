@@ -171,9 +171,9 @@ beats the draft.
 
 **Éléments liés** — <card/page: why it matters>
 
-**État actuel du code** — <file:line findings and artifacts; roots/revisions, coverage limits>
+**État actuel du code** — <file:line findings and artifacts; roots/revisions, coverage limits; static evidence vs runtime validation>
 
-**Solution recommandée** — <approach; required/conditional/optional changes with reasons; reuse>
+**Solution recommandée** — <approach and key steps, not a full implementation; required/conditional/optional changes with reasons; reuse>
 
 **Régressions et effets de cascade** — <consumer or data: impact, how to check>
 

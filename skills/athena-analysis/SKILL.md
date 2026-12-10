@@ -21,7 +21,8 @@ ship (`asclepios-bugfix`), or a two-way technical question (`paris-research`).
 ### 0. Models and budget
 
 Explorers use the newest Luna (Codex) or Sonnet (Claude) at effort high or above; analysts and
-reviewers use Sol or Opus. A model or effort named by the user overrides the role default. Every
+reviewers use Sol or Opus. Models used earlier in the conversation do not change these defaults; a
+model or effort named by the user overrides the role default. Every
 subagent prompt forbids spawning further subagents. Resolve real model IDs, overrides and the
 delegation tool with [`references/budget.md`](references/budget.md#models).
 
@@ -65,7 +66,7 @@ subagent depends on MCP access it may not have.
    cards). Go a second hop only when the first hop is clearly central to the problem.
 4. Write `$ATHENA_TMP/dossier.md` with the [dossier template](references/prompts.md#dossier-template):
    per source its URL, a faithful summary, verbatim quotes for requirements and decisions, and
-   relevant comments with author and date. Copy images to `$ATHENA_TMP/images/`, one line each.
+   relevant comments with author and date. Copy images to `$ATHENA_TMP/images/`, listing each path with one line on what it shows.
 5. Identify the target repo or collection of repos, following the Code section in
    [`references/sources.md`](references/sources.md#code). Record absolute roots, revisions, and
    relevant local changes in the dossier. Treat a module suggested by a ticket as a hypothesis,
@@ -81,8 +82,8 @@ preferences (stack, language, prior decisions in this conversation) in the dossi
 - If another plausible reading would change the solution, or the dossier lacks something decisive
   (which repo, persona, contradictory specs with no tie-breaker, inaccessible link; for a
   deliverable that runs unattended, such as a scheduled prompt: where it runs, fresh worktree or
-  persistent repo, and where its output goes, thread or file; it must be self-contained, so no
-  "read thread X first" and no step waiting for approval), ask at most 2
+  persistent repo, and where its output goes, thread or file; the deliverable itself must be
+  self-contained, with no "read thread X first" and no step waiting for approval), ask at most 2
   questions, each with a recommended default, and wait.
 - Otherwise continue immediately in the same message, adding the budget line of step 0.
 - Before asking, search the card, its comments, linked cards and PRs for the answer.
@@ -114,7 +115,8 @@ Analysts return the prompt's structured analysis and never see each other's outp
 
 The orchestrator (not a subagent) merges the analyses into `$ATHENA_TMP/draft.md`:
 
-1. Reconcile the problem statement; flag where analysts disagree and which source settles it.
+1. Reconcile the problem statement; flag where analysts disagree and which source settles it. A
+   mockup detail that contradicts the written ticket goes to open questions; neither silently wins.
 2. Verify every claim the solution rests on, including absence claims, search completeness, and
    proposed module ownership, against current files and exploration coverage. Apply the decision
    gates in [`references/exploration.md`](references/exploration.md#decision-gates). Keep unverified
@@ -138,7 +140,8 @@ order, not technical access isolation. Lenses and prompt in
 [`references/prompts.md`](references/prompts.md#adversarial-reviewer-prompt): spec fidelity, code
 reality, challenger (in a light run, the challenger also does the code-reality check).
 
-Each reviewer returns objections with severity (`critical` / `major` / `minor`), evidence, and a
+If all analysts converged on one solution, their angles were too close: brief the challenger
+harder. Each reviewer returns objections with severity (`critical` / `major` / `minor`), evidence, and a
 suggested fix.
 
 ### 5. Verdict
@@ -187,13 +190,3 @@ given outside a full run): one fresh explorer on the decisive facts and one fres
 conclusion, both read-only and without the conclusion in the before-search block. Output a table:
 claim, verdict (confirmed / wrong / unverified), evidence. Escalate to a full run when a decisive
 claim is wrong.
-
-## Gotchas
-
-- In Notion, the latest comment decision wins; `notion-get-comments` hides resolved and block-level comments by default.
-- **Convergent analysts are a weak signal.** If all analysts propose the same solution, the
-  angles were too close; the challenger reviewer becomes the most important one, so brief it harder.
-- Files may be in misspelled directories.
-- **Mockups are not specs.** Visual details in a mockup that contradict the written ticket go to
-  open questions; do not let either silently win.
-- "Libs de provider" was analyzed as the CLI binary instead of the project's dependencies, after 10 subagents.
