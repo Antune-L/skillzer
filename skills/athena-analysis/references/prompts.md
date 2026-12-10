@@ -82,7 +82,7 @@ Inputs:
 - Decision gates: <literal path to references/exploration.md, when code is involved>
 
 Your angle: <spec-first | code-first | risk-first | product-UX or data>
-<one paragraph describing the angle, copied from SKILL.md step 2>
+<the angle paragraph from "Analyst angles" below>
 
 Ground every claim in a source: dossier section, image path, or file:line in the repo. Read the
 code; never infer it from file names. Mark anything you could not verify as "unverified". Apply the
@@ -104,6 +104,18 @@ Return exactly these sections:
 10. Confidence: high | medium | low, with why
 ```
 
+### Analyst angles
+
+- **Spec-first**: what exactly is asked, according to docs, comments, and mockups; contradictions
+  between sources; acceptance criteria; edge cases the sources imply but do not state.
+- **Code-first**: establish the actual owner and behavior (`file:line`), existing mechanisms to
+  reuse, constraints (data model, permissions, API contracts), and minimal changes justified by
+  the exploration decision gates.
+- **Risk-first**: what could go wrong (regressions, consumers, migrations, permissions, performance,
+  pre-existing data), and which solution shape minimizes that risk.
+- **Product/UX or data** (when relevant): user flows and states from the mockups, or the data
+  model, migration, and backfill implications, whichever dominates the problem.
+
 ## Adversarial reviewer prompt
 
 ```text
@@ -118,7 +130,7 @@ Before-search inputs:
 - Decision gates: <literal path to references/exploration.md, when code is involved>
 
 Your lens: <spec fidelity | code reality | challenger>
-<one paragraph describing the lens, copied from SKILL.md step 4>
+<the lens paragraph from "Reviewer lenses" below>
 
 For code reality (and the light-run challenger), search independently from the request and raw
 sources for artifacts, existing paths, and owners before reading the after-search block. Then
@@ -139,6 +151,16 @@ For each objection return:
 Challenger lens only: also return your best alternative solution and the strongest argument that it
 beats the draft.
 ```
+
+### Reviewer lenses
+
+- **Spec fidelity**: does the draft cover every requirement, comment decision, and mockup detail?
+  Did it misread or invent anything?
+- **Code reality**: independently search for existing artifacts and alternative implementation
+  paths, then apply the exploration decision gates and re-verify decisive `file:line` claims,
+  hidden consumers and side effects. In a light run, the challenger also performs this code check.
+- **Challenger**: argue the draft is the wrong solution; propose a simpler or more robust
+  alternative and make the strongest case for it.
 
 ## Report template
 
@@ -182,3 +204,26 @@ beats the draft.
 ```
 
 Write the report in the user's language.
+
+Section rules:
+
+- **Régressions et effets de cascade**: whenever code or data changes; impacted consumers,
+  pre-existing data, other features sharing the code path, and how to check each.
+- **Constats hors demande**: issues found but not asked for; never mixed into the verdict.
+- **Questions ouvertes**: max 2, each with a recommended default, plain decision wording without
+  internal jargon, never re-asking a decision already made.
+- **Messages à envoyer**: only when a client, PO, or teammate must act; one short ready-to-paste
+  message per recipient.
+
+Feasibility verdict:
+
+- **✅ Feasible**: can be done now, with its condition when there is one ("if the API exposes X").
+- **🟡 To build or decide**: possible but needs new work not yet scoped, a missing validation, or a
+  decision (name who decides).
+- **❌ Not feasible**: impossible as asked, with the evidence (technical limit, contradicts another
+  requirement). "Not built yet" is never ❌.
+
+Base the classification on the post-review solution, not on the analysts' first opinion. Missing
+evidence is not a technical impossibility: it is 🟡 with the observed blocker, rather than claiming
+an artifact or behavior does not exist. For an open-ended or ideation request with no
+requirements, replace the verdict with a ranking (impact, effort, prerequisite) of the ideas.

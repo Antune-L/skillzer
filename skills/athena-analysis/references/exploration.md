@@ -91,7 +91,7 @@ task using the explorer-role model from step 0. Give it the specific question an
 not a conclusion to confirm. Gaps found in Wave 2 are addressed in the reserved re-review or reported.
 For independent counter-searches, omit previous search results until the agent has searched.
 
-Follow the budget in `SKILL.md`: follow-ups use spare calls before the reserved final re-review
+Follow the budget in `SKILL.md` step 0 and `budget.md`: follow-ups use spare calls before the reserved final re-review
 call. Stop after two unsuccessful attempts on the same question or earlier when those calls run
 out; retain the gap and available alternatives. A budget limit is not proof of completeness.
 Static code evidence is not runtime or deployed validation.
