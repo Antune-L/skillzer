@@ -31,7 +31,6 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `asclepios-bugfix` | Takes one bug from a validated root cause to a draft PR in a worktree. |
 | `athena-analysis` | Analyzes a ticket or spec and recommends a solution before coding. |
 | `audit-agents-skills` | Scores skills and agents against best practices. |
-| `code-review` | Flags principle violations, reinvented code and dead code in a diff. |
 | `coding-convention` | Applies naming, placement and React conventions. |
 | `daedalus-setup-worktree` | Makes a git worktree runnable in isolation, with its own ports. |
 | `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
@@ -64,7 +63,6 @@ npx skills add Antune-L/skillzer/skills/argus-review
 npx skills add Antune-L/skillzer/skills/asclepios-bugfix
 npx skills add Antune-L/skillzer/skills/athena-analysis
 npx skills add Antune-L/skillzer/skills/audit-agents-skills
-npx skills add Antune-L/skillzer/skills/code-review
 npx skills add Antune-L/skillzer/skills/coding-convention
 npx skills add Antune-L/skillzer/skills/daedalus-setup-worktree
 npx skills add Antune-L/skillzer/skills/hephaestus-correct
