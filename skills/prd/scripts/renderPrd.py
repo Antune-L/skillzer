@@ -525,6 +525,9 @@ DARK_TOKENS = """color-scheme:dark;
 
 # NOTE(ali): keep the global `[hidden]{display:none!important}` rule: any `display:flex` rule otherwise
 # overrides the `hidden` attribute and leaks presentation controls into the brief.
+# NOTE(ali): Chrome wraps the non-summary children of `<details>` in one box, so a grid on a slide
+# only works because each item has a single body element; lay out several children with multicol and
+# `column-span:all` on the summary, as `.group` does.
 # NOTE(ali): the `@media print` token block must also target `:root:not([data-theme="light"])`, otherwise
 # the dark system theme wins on specificity and prints light text on white paper.
 STYLE_TEMPLATE = """

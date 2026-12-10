@@ -176,8 +176,9 @@ claim_identity() {
 BASE_PORTS=( {{BASE_PORTS}} )   # e.g. 3001 5173 3333 8081 5432 6379 42069
 
 port_in_use() {  # best-effort liveness check; 0 = something is listening on $1
-  if command -v lsof >/dev/null 2>&1; then lsof -iTCP:"$1" -sTCP:LISTEN -nP >/dev/null 2>&1; return; fi
-  if command -v nc   >/dev/null 2>&1; then nc -z localhost "$1" >/dev/null 2>&1; return; fi
+  # NOTE(ali): lsof misses ports published by a root-owned docker-proxy (e.g. an orphan container), so nc also probes.
+  if command -v lsof >/dev/null 2>&1 && lsof -iTCP:"$1" -sTCP:LISTEN -nP >/dev/null 2>&1; then return 0; fi
+  if command -v nc   >/dev/null 2>&1 && nc -z localhost "$1" >/dev/null 2>&1; then return 0; fi
   return 1
 }
 reserved_ports() {  # FINAL host ports of the other worktrees (each persisted offset + every base)
