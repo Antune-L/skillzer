@@ -28,11 +28,11 @@ Put the generated skill where the repo's assistants read repository skills (`.cl
 
 1. **Interview the repo, not the user.** Surface (web, mobile, CLI, API), the documented dev command, ports, env variables, seed data, auth, existing harnesses (Playwright specs, scripts). Ask only what cannot be observed. If the checkout does not build or start, fix or report that first.
 2. **Generate `verify-<app>/SKILL.md`** with five sections, each filled from the repo, no placeholder left. Contract and wording: [references/generated-skill.md](references/generated-skill.md).
-   - **Launch** from an empty data directory to a *usable* state (migrations, seed), with readiness signal and teardown. Use per-worktree ports when the repo has them (optional companion skill: `daedalus-setup-worktree`).
+   - **Launch** from an empty data directory to a *usable* state (migrations, seed), with a readiness signal that holds only once seeds finish (a database health check can pass while they run) and teardown. Use per-worktree ports when the repo has them (optional companion skill: `daedalus-setup-worktree`).
    - **Doctor**: one read-only check that this instance is worth driving (process up, right build, port owned by this instance, sign-in valid).
-   - **Drive** with stable handles: role and accessible name, label, `data-testid` or purpose-named data attribute. Never generated classes, hashes or child indexes.
-   - **Evidence**: action and resulting state (before/after screenshots, a recording when the tool supports it), plus a read-only cross-check of side effects (row in the database, file written, email captured locally).
-   - **Cleanup**: stop only what this run started; evidence survives cleanup at a named path.
+   - **Drive** the real user path with stable handles: role and accessible name, label, `data-testid` or purpose-named data attribute. Never generated classes, hashes or child indexes. Internal setters, test-only endpoints and mocks prove the harness, not the feature; mock only behind a production boundary that already isolates the external system.
+   - **Evidence**: action and resulting state (before/after screenshots, a recording when the tool supports it), plus a read-only cross-check of side effects (row in the database, file written, email captured locally). Verify what a "test mode" skips by observing instead of trusting its name; never send a real email or message.
+   - **Cleanup**: stop only what this run started, by PID or container name, never by process name; evidence survives cleanup at a named path.
 3. **Script the mechanical part.** Sign-in, seeding, reaching a screen, collecting evidence become one executable helper the skill invokes. Without it every agent rebuilds the same tooling and throws it away. Judgment stays in the skill text.
 4. **Seed the feature map**: `features/README.md` index plus one file per user-facing feature, starting with the 3 to 5 most used. Template: [references/feature-map.md](references/feature-map.md).
 5. **Prove the generated skill**: run it end to end once (launch, doctor, drive one mapped feature, capture evidence, cleanup) and confirm the evidence still exists after cleanup. A generated skill never executed is a draft.
@@ -50,10 +50,4 @@ Ship drift and harness fixes as one draft PR on a dedicated branch, unless the u
 
 ## Gotchas
 
-- A database health check can pass while seeds still run.
-- **Never weaken a journey to make it pass.**
-- **Drive the real user path.** Internal setters, test-only endpoints and mocks prove the harness, not the feature. Mock only behind a production boundary that already isolates the external system.
-- **Dry-run modes lie.** Verify what a "test mode" skips by observing (network, files, emails captured locally) instead of trusting its name. Never send a real email or message from a verification run.
-- **Kill what you started, by PID or container name, never by process name**: other agents and the user may run the same app.
-- **Several agents on one machine**: refuse to double-drive a shared instance; isolate ports and data per worktree or per run.
 - **Engine choice matters**: a fast headless engine can prove layout but not every interaction; use the repo's browser verification guide, when it has one, before calling a visual check proven.

@@ -15,6 +15,9 @@ component that already implements it.
 4. A hand-written component, only when none of the above fits. It then owns keyboard support,
    focus management, dismissal and positioning. Say so in the report.
 
+A standalone HTML mockup has no component library: give its pickers and layers the behaviour
+of the real component, or the app inherits a weaker version.
+
 Adding a new library is a decision for the user: propose it, with the reason, before installing.
 
 ## Where does the content go

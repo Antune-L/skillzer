@@ -91,8 +91,8 @@ Per-reviewer methodology: [`references/dimensions.md`](references/dimensions.md)
 7. **Wait** for every reviewer and verifier, then resolve each challenged finding against its precise scenario and expected behavior. Keep demonstrated defects, remove refuted scenarios, and move unresolved uncertainties to `notes[]`; disagreement with a proposed fix does not refute the defect. Verifier failure after one retry → fail-open: keep findings, note "unverified".
 8. **Aggregate** — split composite findings, then consolidate per §Dedupe rules. Preserve reviewer provenance internally and compute both unique-cause and required-comment counts when they differ.
 9. **Recount the final consolidated findings, then compute verdict + confidence** (below).
-10. **Render** per [`references/report-format.md`](references/report-format.md).
-11. **If `--post`** — first **dedupe against existing PR threads, all authors** (humans + prior argus runs) per posting.md §Dedupe. After dedupe and anchoring, recount the posted items and recompute the posted verdict. Then post **one PR review with each finding anchored inline at `file:line`**, all severities included, and the short English body of posting.md §Review body — exhaustive contents (verdict + counts + mandatory coverage line). **Set the review `event` from that final posted verdict**: `REQUEST_CHANGES` on `blocking`/`needs-attention`, `APPROVE` only on a zero-finding `pass` where every reviewer is `ok` + `complete` and no warning or critical was folded into an unresolved thread (posting.md §Review event), `COMMENT` otherwise. Never post the report as a single comment blob. Announce the resolved PR#.
+10. **Render** per [`references/report-format.md`](references/report-format.md), recording the reviewed HEAD sha.
+11. **If `--post`** — if the branch tip has moved past the reviewed sha, name the unreviewed commits and offer a targeted re-run instead of posting against a stale tree. Then **dedupe against existing PR threads, all authors** (humans + prior argus runs) per posting.md §Dedupe. After dedupe and anchoring, recount the posted items and recompute the posted verdict. Then post **one PR review with each finding anchored inline at `file:line`**, all severities included, and the short English body of posting.md §Review body — exhaustive contents (verdict + counts + mandatory coverage line). **Set the review `event` from that final posted verdict**: `REQUEST_CHANGES` on `blocking`/`needs-attention`, `APPROVE` only on a zero-finding `pass` where every reviewer is `ok` + `complete` and no warning or critical was folded into an unresolved thread (posting.md §Review event), `COMMENT` otherwise. Never post the report as a single comment blob. Announce the resolved PR#.
 12. **Cleanup** — `rm -rf "$ARGUS_TMP"`, always, even on a failed/aborted review.
 
 The parent never re-reads files or re-reviews code. Trust the structured replies.
@@ -120,6 +120,7 @@ Matching titles, categories, files, or nearby lines only nominate a pair for sem
 ## Failure handling
 
 - Error reply → retry once, same prompt. Still failing → mark failure, list under "Subagent failures".
+- Reviewer can't read a path → retry once with the content inlined (fallback only).
 - Malformed/prose output → retry once with "emit the JSON object only". Still bad → coerce to `status: "error"`.
 - Counts mismatch (`summary` ≠ recount) → unreliable → mark failure.
 - Timeout on a huge diff → re-dispatch the failed reviewer only, narrower path scope, `coverage: partial`.
@@ -146,11 +147,5 @@ Down-weight to `nit`-or-skip — FP clusters from real review data:
 ## Gotchas
 
 - **A sandbox may deny compound assignments like `VAR=$(mktemp -d …)`.** If a scratch-dir command is denied once, fall back immediately to `mkdir -p /tmp/argus-<pr-number-or-branch>` instead of retrying mktemp variants.
-- If a reviewer can't read a path, retry once with the content inlined (fallback only).
-- Dispatches issued one per turn added ~100 s before the last reviewer even started.
-- Most runs dispatch 0–3 verifiers, not 6.
-- In the report, use `« »` only inside a verbatim quote; domain nouns use the code identifier (`invoice`, not "the facture").
-- **Lib-behavior claims need a doc citation** (context7 lookup, passage quoted) or become an open question outside findings; a separately demonstrated low-impact defect may remain a `nit`. Checks are version-aware: unsure whether an API is current → query context7 rather than flag from memory.
-- **The review is a snapshot — say so, and check for drift when posting.** Record the reviewed HEAD sha in the report; on `--post`, if the branch tip has moved past the reviewed sha, say which commits are unreviewed and offer a targeted re-run instead of silently posting against a stale tree (two of the July 2026 retro's escaped bugs landed in post-review commits merged minutes later).
 
 Everything a reviewer needs lives in `argus-review/references/` and the run's scratch dir, reachable by path from every dispatch. No external skills, no external contract files.
