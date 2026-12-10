@@ -24,13 +24,13 @@ Past transcripts are the process materialized: every place the user had to step 
 
 ## Where transcripts live
 
-Commands and formats: [references/transcripts.md](references/transcripts.md). Claude Code writes `~/.claude/projects/<cwd with every non-alphanumeric character replaced by ->/*.jsonl`; Codex writes `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, and older ones under `~/.codex/archived_sessions/`, with the working directory in their first `session_meta` line. Scope to the current repository's sessions unless the user names others.
+Commands and formats: [references/transcripts.md](references/transcripts.md). Claude Code writes `~/.claude/projects/<cwd with every non-alphanumeric character replaced by ->/*.jsonl`; Codex writes `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, and older ones under `~/.codex/archived_sessions/`, with the working directory in their first `session_meta` line. Scope to the current repository's sessions unless the user names others. Transcripts contain secrets and private data: never copy tokens, emails, keys or customer data into a brief, a rule or a skill; quote the minimum needed.
 
 ## Procedure (`recall`)
 
 1. List the repo's sessions from the last 30 days (or the period asked), newest first.
 2. Grep the user messages and final assistant messages for the topic; open only matching sessions, never whole files (they are large: use `jq` filters and `rg`).
-3. Cross-check against the current state: `git log` since the last matching session, open PRs, the state document. The repo wins over a transcript when they disagree.
+3. Cross-check against the current state: `git log` since the last matching session, open PRs, the state document. The repo wins over a transcript when they disagree: report the disagreement instead of resurrecting an abandoned decision.
 4. Reply with a brief: what was decided (with session date), what was done and verified, what failed and was abandoned (dead ends, so they are not retried), open questions, the next action. Cite the session file and date for each point.
 
 ## Procedure (`harvest`)
@@ -45,9 +45,3 @@ Commands and formats: [references/transcripts.md](references/transcripts.md). Cl
    - a preference about how to talk to the user → the user-level instruction file;
    - an approach retried after failing → a "never" entry in the repo's state document.
 5. Present the table, recommend the top three by frequency, and apply only what the user approves.
-
-## Gotchas
-
-- **Transcripts contain secrets and private data.** Never copy tokens, emails, keys or customer data into a brief, a rule or a skill; quote the minimum needed.
-- **Codex logs injected context as user messages.** Use the prefix filter in the reference and spot-check: otherwise `AGENTS.md` text and permission notes count as user corrections.
-- Report a disagreement instead of resurrecting an abandoned decision.

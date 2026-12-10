@@ -96,6 +96,8 @@ step 7 explains how to validate uncommitted setup files.
   the `dev` script nor the config (e.g. `@tanstack/devtools-vite`'s `devtools()` → event-bus on `42069`).
   Static detection often misses these — the step-7 two-worktree test is the backstop; offset via the
   plugin's own option (`devtools({ eventBusConfig: { port: <base+offset> } })`) and add that base to `BASE_PORTS`.
+  The default differs across versions (`4206` in 0.8.x): read the installed plugin. With no port
+  option, disable the plugin in the worktree (`enabled: false`).
 - **ORM** (Prisma/Drizzle/TypeORM) → note generate + migrate + seed commands. A fresh worktree
   gets a fresh DB and must be **migrated AND seeded** every time.
 - **Encrypted-env tooling** — two families (see `references/detection.md`): *file-based*
@@ -131,7 +133,7 @@ step 7 explains how to validate uncommitted setup files.
 - `Dockerfile`/`compose` present → **reuse + adapt** (inject `COMPOSE_PROJECT_NAME` + port
   offset; don't regenerate). **Strip any fixed `container_name:`** (and other hardcoded host-unique
   names) when adapting — `COMPOSE_PROJECT_NAME` does NOT override an explicit `container_name`, so two
-  worktrees would clash on the same container name.
+  worktrees would clash on the same container name. If a name must stay, suffix it with `$COMPOSE_PROJECT_NAME`.
 - No Docker present → generate the services compose for detected services; generate an app
   `Dockerfile` only when full app isolation is requested.
 
@@ -148,6 +150,8 @@ the detected specifics — do **not** leave placeholders in the output.
     else `upsert_env` `DATABASE_URL`/`REDIS_URL` with the offset ports. Offsetting a host port
     without this step does nothing — the app keeps dialing the base port. Swap only the port
     substring (sed) when the URL holds real credentials, rather than rebuilding the whole URL.
+    A key absent from the tracked `.env` but present in the copied `.env.local` must be read from
+    there or `die`: a silently skipped upsert leaves the main checkout's port.
   - **App-to-app URL rewrite** — also rewrite whatever points at a *sibling app's* port, not just
     DB/cache. Usually an env var (`VITE_*_API_URL` / `NEXT_PUBLIC_*_URL` at `localhost:3001`), but it can
     be **hardcoded in tracked source/config** (a `src/environment.ts` constant, a `vite.config` proxy
@@ -157,12 +161,13 @@ the detected specifics — do **not** leave placeholders in the output.
   - `COMPOSE_FILE` — the worktree compose path (or `""`). A configured path that is missing
     stops the script before any database step.
   - `prepare_db` — ORM **migrate + seed** against the isolated DB. It runs on every setup and
-    re-runs keep the data, so the seed must be repeatable (upsert or skip existing rows).
+    re-runs keep the data, so the seed must be repeatable (upsert or skip existing rows), else Prisma fails with `P2002`.
   - **Run hints** — how to launch EACH app bound to its offset port.
 - `assets/docker-compose.services.template.yml` → `<project>/docker-compose.worktree.yml`
   (only the services actually detected).
 - `assets/teardown-worktree.template.sh` → `<project>/teardown-worktree.sh`, with the same
-  `COMPOSE_FILE`. It reads `.wt-project`, so it never recomputes the project name.
+  `COMPOSE_FILE`. It reads `.wt-project`, so it never recomputes the project name; an external
+  teardown (orchestrator config) must too: `docker compose -p "$(sed -n 1p .wt-project)" -f <compose> down -v`.
   Once the branch is merged, `./teardown-worktree.sh --remove-merged` also runs
   `git worktree remove` and `git branch -d` from the main checkout; it refuses a dirty worktree,
   keeps a branch Git does not see as merged (squash or rebase merge) and never touches the remote.
@@ -207,7 +212,8 @@ as blocked or incomplete; static inspection alone does not satisfy this requirem
   containers/volumes.
 - For a no-service single-app project, omit only the inapplicable service and database checks;
   the subagent must still run both apps on different ports and verify HTTP responses.
-  The script HARD-ABORTS (`die`) in the MAIN checkout — it only runs from a linked worktree.
+  The script HARD-ABORTS (`die`) in the MAIN checkout — it only runs from a linked worktree; a
+  warning-only guard would let `pnpm install` churn the main lockfile.
 
 ### 8. Apply the commit decision & report
 - Follow the step-0 commit instruction. Report the runtime outcome, relevant validation and any blocker; provide verified launch commands only when useful to the user.

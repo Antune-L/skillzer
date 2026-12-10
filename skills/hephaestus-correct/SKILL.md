@@ -28,12 +28,12 @@ Agents copy the nearest example, see only the files they open and take the short
 2. **Pick the highest level that works** for each class, in this order. Details and examples: [references/levels.md](references/levels.md).
    1. **Architecture**: one owner per piece of state, one supported way per task, hidden internals so the wrong import fails, delete the old way and dead code an agent would copy.
    2. **Types**: make the bad state unrepresentable.
-   3. **Lint or CI check** whose error message names the file, function or pattern to use instead. When the pattern is already widespread, fail only on new occurrences.
+   3. **Lint or CI check** whose error message names the file, function or pattern to use instead. When the pattern is already widespread, fail only on new occurrences. A suppression sits on the offending line with a reason, an expiry date and a human's approval; a blanket disable is a deleted check.
    4. **Test** of behavior, only when the user or the repo's rules ask for tests; otherwise report the gap and go to level 5.
    5. **Prose** in `AGENTS.md` last, only for judgment calls nothing can check, and only after a third occurrence.
 3. **Prove the check.** Reapply one real past mistake (revert or a minimal reproduction) and show the new check fails on it with the expected message, then passes on the fixed code. A check never seen failing is not delivered.
 4. **Run it where it binds.** The same command locally and in CI. A local hook alone can be skipped.
-5. **Clean the existing occurrences** of the class, or record the remaining count when the ratchet (fail on new only) is chosen, so agents stop seeing the old pattern as the convention.
+5. **Clean the existing occurrences** of the class, or record the remaining count when the ratchet (fail on new only) is chosen, so agents stop seeing the old pattern as the convention. Remove the comments that justified the workaround along with it.
 6. **Update the rule table** in the repo's `AGENTS.md`: one row per rule with what enforces it. Format in [references/levels.md](references/levels.md#rule-table). Remove a row once its mistake can no longer happen.
 7. **One commit per class** on a dedicated branch (never the default branch), conventional message citing the evidence; open the PR as the repo's workflow expects.
 
@@ -44,10 +44,3 @@ Search for the patterns listed in the ledger header (or the one the user names) 
 ## Report
 
 Per class: evidence (two or more citations), level chosen and why the higher levels did not work, the proof run (command, failing output, passing output), occurrences cleaned or ratcheted, commit sha.
-
-## Gotchas
-
-- **Prose is the default failure.** If it was already in `AGENTS.md` and the mistake repeated, that is proof prose did not hold.
-- **Exceptions are explicit.** A suppression sits on the offending line with a reason, an expiry date and a human's approval. A blanket disable is a deleted check. Never add an unjustified `eslint-disable`/`oxlint-disable`.
-- **Comments that justify a workaround are evidence, not documentation.** A comment explaining why the quick fix was fine is where the class starts spreading; remove it with the fix.
-- **Repository conventions win** on naming, file placement and tooling: reuse the existing CI before adding a new tool.

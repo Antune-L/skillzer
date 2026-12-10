@@ -53,6 +53,4 @@ Full `gh` commands and the triage rubric: [`references/procedure.md`](references
 
 ## Gotchas
 
-- **Thread resolution is GraphQL-only** (`reviewThreads.isResolved`) — the REST inline endpoint does not expose it, so the GraphQL query in `procedure.md` §2 is mandatory, not optional.
-- **Apply respects project conventions:** no `as` casts.
 - **Heavy commit hooks ≠ stuck commit — never `--no-verify`.** Some repos (e.g. project A's lefthook) run `pnpm i --frozen-lockfile` + full-monorepo turbo lint/format/check-types on pre-commit: several minutes, longer than the default 2-min Bash timeout. Run `git commit` with `timeout: 600000` (or `run_in_background`) and wait. Do NOT kill lefthook/turbo processes, do NOT fall back to `--no-verify` (it also skips commitlint and transcrypt). If the hook genuinely fails, report the failure instead.

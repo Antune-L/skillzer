@@ -42,7 +42,7 @@ upsert_env() {
   if [ "$status" -gt 1 ]; then rm -f "$tmp"; die "cannot read ${file##*/}"; fi
   # Guarantee a trailing newline before appending: a last line without one (e.g. a
   # comment with no final \n) would glue the appended KEY=VALUE onto it and silently
-  # comment the var out. See the matching Gotcha.
+  # comment the var out.
   if [ -s "$tmp" ] && [ -n "$(tail -c1 "$tmp")" ]; then printf '\n' >> "$tmp"; fi
   printf '%s=%s\n' "$key" "$val" >> "$tmp"
   cat "$tmp" > "$file" || { rm -f "$tmp"; die "cannot write ${file##*/}"; }
