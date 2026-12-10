@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.2](https://github.com/Antune-L/skillzer/compare/v1.1.1...v1.1.2) (2026-12-10)
+
+
+### Fixes
+
+* **skills:** athena requires unattended prompts to be self-contained ([2a134c6](https://github.com/Antune-L/skillzer/commit/2a134c690d0a3c0e8be4109c1954003c01b08972))
+* **skills:** athena restores model and report details lost in trim, moves gotchas into steps ([f070ddb](https://github.com/Antune-L/skillzer/commit/f070ddb42b19c0e2464a3efc683d5c9f7311a41f))
+* **skills:** daedalus port check also probes with nc when lsof misses docker-proxy ports; note details layout in prd renderer ([78f130a](https://github.com/Antune-L/skillzer/commit/78f130a0a8bf390e8877e545e3f37e889e5d9a18))
+
+
+### Changes
+
+* **skills:** move behavior gotchas into steps, drop duplicates (apelles, argus, ariadne, asclepios) ([e5362ec](https://github.com/Antune-L/skillzer/commit/e5362ec2ccf16ec42f633fbfaaa450f9cd6ca6f6))
+* **skills:** move behavior gotchas into steps, drop duplicates (daedalus, hephaestus, minos, mnemosyne) ([9f7a469](https://github.com/Antune-L/skillzer/commit/9f7a4697aeb38187eeccb96a6588b66de7718c65))
+* **skills:** move behavior gotchas into steps, drop duplicates (mockup, prd, regression, talos, ts-search-first) ([ed71131](https://github.com/Antune-L/skillzer/commit/ed71131c0eb4c25afddd8ee940a7e789ceba71f8))
+* **skills:** trim athena-analysis under 200 lines by moving models, budget and report rules to references ([3acb828](https://github.com/Antune-L/skillzer/commit/3acb828495715447ea6f0f7390d31c3d4066f0cc))
+
 ## [1.1.1](https://github.com/Antune-L/skillzer/compare/v1.1.0...v1.1.1) (2026-12-09)
 
 
