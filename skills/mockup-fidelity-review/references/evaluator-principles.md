@@ -37,6 +37,8 @@ Does the rendered page match the design where the design specifies it? Check zon
 - Responsive behavior between breakpoints.
 - Accessibility: contrast ratios, focus visibility, hit-target size.
 - Polish: alignment, consistent spacing rhythm.
+- Motion: animation and transition feel cannot be judged from screenshots; list it as a manual-check
+  item rather than scoring it confidently.
 - **At-risk states** a default capture hides — exercise each one the change touches (or the invoker
   names), and compare the mockup's equivalent when it shows one:
   - system colour scheme, light and dark (a field can turn grey under a dark preference);

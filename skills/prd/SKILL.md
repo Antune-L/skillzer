@@ -107,13 +107,16 @@ The command validates the complete supported contract before writing
 `plans/<timestamp>-<slug>.prd.html`. It has no package installation step or network dependency. The
 optional positional argument sets another HTML output path. `--previous` compares the document with
 an earlier JSON by identifier: new and modified axes, requirements, tasks and questions carry a
-badge, removed ones are listed in a banner, and a « Seulement les changements » button appears. An
-earlier schema version is accepted and compared on the fields both versions share. Re-run the
+badge, removed ones are listed in a banner, and a « Seulement les changements » button appears. It
+hides only compared items, so an axis whose only change is a removed task looks unchanged and the
+removal shows in the banner alone. An earlier schema version is accepted and compared on the fields both versions share. Re-run the
 command after every JSON edit and fix every reported validation error.
 
 After a successful render the command prints warnings on stderr: word budgets, vague words and
 `must` requirements without a « Si… » / « If… » criterion. They never fail the render. Fix the named
-fields and re-render until the warnings are gone, or tell the user which ones remain and why.
+fields and re-render until the warnings are gone, or tell the user which ones remain and why. A
+PRD written before the EARS rule phrases edge cases as « Sans… » or « Un échec… » and triggers the
+« Si… » warning: rewrite the criterion rather than widening the pattern.
 
 The HTML opens as a brief: decisions expected, the need (title, summary, goals, then the sources
 when there are any), out of scope, the axes list, then one section per axis holding its summary,
@@ -155,32 +158,3 @@ fields for the pyramid check.
 Present the HTML path, the JSON source path, the review outcome and the unresolved questions,
 copied verbatim rather than referred to. Generated HTML is a build artifact; agents and
 implementation tools consume the JSON.
-
-## Gotchas
-
-- Empty optional arrays are valid, but every supported top-level field is required to prevent silent
-  content loss between authoring and rendering.
-- Task dependencies must reference another task ID and cannot reference the same task.
-- In `renderPrd.py`, keep the global `[hidden]{display:none!important}` rule: any `display:flex` rule
-  otherwise overrides the `hidden` attribute and leaks presentation controls into the brief.
-- CSS cannot open `<details>` for printing; the `beforeprint` handler does it.
-- Text is escaped during rendering.
-- The brief order is the DOM order, so the slide order can only differ from it through the explicit
-  `slideOrder` list in `PRD_CONFIG`: every slide carries a `data-slide-key` and the script sorts the
-  slides by that list. A new slide without a key sorts to the front; add its key to `slide_order()`.
-- The sources live inside the need block rather than in a block of their own: a section that is
-  neither a `slide` nor a `pres-group` would stay on screen during the whole presentation. The brief
-  list and the slide footer line are two elements of that block, swapped by `body.presenting`.
-- The `h1` precedes the decisions, so it lives in `#page-head`, which is not a slide; the script shows
-  it in presentation only on the `#brief` slide. Any new top-level element that is neither a slide
-  nor a `pres-group` must be hidden in presentation, otherwise it stays on screen for every slide.
-- Axis sections and their « Exigences » / « Tâches » parts are nested `pres-group`s; hiding with
-  `group.hidden = !group.contains(current)` works at every level.
-- In presentation, the click handler must handle `data-slide-target` links before the
-  `preventDefault` that stops a `summary` click from collapsing the slide.
-- The `@media print` token block must also target `:root:not([data-theme="light"])`, otherwise the
-  dark system theme wins on specificity and prints light text on white paper.
-- The `--previous` filter hides only compared items (axes, requirements, tasks, questions); an axis
-  whose only change is a removed task looks unchanged, and the removal shows in the banner alone.
-- The « Si… » edge-case warning fires on PRDs written before the EARS rule, which phrase edge cases
-  as « Sans… » or « Un échec… ». Rewrite the criterion rather than widening the pattern.

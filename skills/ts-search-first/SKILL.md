@@ -17,7 +17,9 @@ Claude defaults to generating fresh implementations even when existing code is a
    - Types/interfaces/export names
    - Patterns (useXxx, XxxProvider, getXxx, buildXxx, createXxx, updateXxx)
    - Routes/paths (backend) and query keys (frontend)
-3. Use fast searches (e.g. ripgrep):
+   - Aliased re-exports, which exact name matches miss
+   - For a new contract or schema, reusable utility schemas (pagination, search, sort, userId filters), not just routes
+3. Use fast searches (e.g. ripgrep), across all workspace packages in a monorepo rather than only `src/`:
    - `rg "use[A-Z]" src`
    - `rg "function <name>|const <name> =" src`
    - `rg "<TypeName>" src`
@@ -37,9 +39,3 @@ Claude defaults to generating fresh implementations even when existing code is a
 
 - Run `coding-convention` after extending found code to verify naming/file placement.
 - Run `regression-check` after modifying existing code to catch broken consumers.
-
-## Gotchas
-
-- When creating a new contract or schema, also search for **reusable utility schemas** (pagination, search, sort, userId filters) — not just routes. Missing these leads to duplicated schemas discovered only at review time.
-- Search for aliased re-exports — exact name matches miss code that re-exports under a different name.
-- In monorepos, search all workspace packages, not just `src/`. Duplicate utilities across packages are common.

@@ -30,7 +30,7 @@ Write it in the repo's state document before any code, and show it to the user. 
 
 - **Goal** and **finish condition**: a predicate that can pass or fail ("zero callers of the old parser, parser fixtures pass, old API deleted"). A duration is never a finish condition.
 - **Isolation**: one worktree or cloud sandbox per unit of work, off a named base.
-- **Grant**: what the user pre-authorized (commit, push, open PR, merge which tier). Silence grants nothing.
+- **Grant**: what the user pre-authorized (commit, push, open PR, merge which tier). Silence grants nothing, and "je vais dormir" removes questions about reversible choices only, never the grant limits. No grant covers touching the default branch directly or force-pushing a branch the run did not create (on its own branch, `--force-with-lease` pinned to the last pushed sha).
 - **Budget**: tokens or wall time, and rounds per item.
 - **Escape hatch**: "if truly stuck, stop and write up why".
 
@@ -60,13 +60,8 @@ In `full` mode a PR merges only when **all** hold: an independent verifier (fres
 
 ## 5. Morning report
 
-Write in the user's language, short: per item the state (merged, verified and waiting, stopped and why), evidence links, decisions that need the user (with a recommended answer), and anything that loosened a gate. Point to the decision log rows that deserve scrutiny first. Then suggest `hephaestus-correct` for any failure seen in two items.
+Write in the user's language, short: per item the state (merged, verified and waiting, stopped and why), evidence links, in `full` mode the merged commits so the user can sample them, decisions that need the user (with a recommended answer), and anything that loosened a gate. Point to the decision log rows that deserve scrutiny first. Then suggest `hephaestus-correct` for any failure seen in two items.
 
 ## Gotchas
 
 - **`--auto` needs the repository setting "Allow auto-merge"**. Check the setting before the run.
-- **Never touch the default branch directly**, never force-push a branch the run did not create (use `--force-with-lease` pinned to the last pushed sha on its own branch).
-- **"Je vais dormir" is a session override, not a blank cheque**: it removes questions about reversible choices, not the grant limits.
-- **The author never verifies its own work**, and never approves its own PR.
-- After a discarded change, try a different hypothesis.
-- In `full` mode, the morning report lists merged commits so the user can sample them.

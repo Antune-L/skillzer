@@ -523,6 +523,10 @@ DARK_TOKENS = """color-scheme:dark;
   --decision-fg:#e6c777;--task:#6fd0bd;--ghost:#232732;
   --chip-bg:#222639;--code-bg:#22252d;--print-border:#cccccc;--measure:70ch;"""
 
+# NOTE(ali): keep the global `[hidden]{display:none!important}` rule: any `display:flex` rule otherwise
+# overrides the `hidden` attribute and leaks presentation controls into the brief.
+# NOTE(ali): the `@media print` token block must also target `:root:not([data-theme="light"])`, otherwise
+# the dark system theme wins on specificity and prints light text on white paper.
 STYLE_TEMPLATE = """
 :root{
   __LIGHT_TOKENS__
@@ -806,6 +810,9 @@ THEME_BOOTSTRAP_JS = (
     .replace(LIGHT_VALUE_PLACEHOLDER, LIGHT_THEME_VALUE)
 )
 
+# NOTE(ali): CSS cannot open `<details>` for printing; the `beforeprint` handler does it.
+# NOTE(ali): in presentation, the click handler must handle `data-slide-target` links before the
+# `preventDefault` that stops a `summary` click from collapsing the slide.
 SCRIPT_JS = """
 (function(){
   var labels = PRD_CONFIG.labels;
@@ -1255,6 +1262,9 @@ def ordered_requirements(requirements):
     return must_items + other_items
 
 
+# NOTE(ali): the brief order is the DOM order, so the slide order can only differ from it through the
+# explicit `slideOrder` list in `PRD_CONFIG`: every slide carries a `data-slide-key` and the script
+# sorts the slides by that list. A new slide without a key sorts to the front; add its key here.
 def slide_order(document):
     keys = [DECISIONS_ID, BRIEF_ID, AXES_ID]
     for axis in document["axes"]:
@@ -1355,6 +1365,9 @@ def source_entry_html(source):
     return f"<li>{title} <code>{reference}</code></li>"
 
 
+# NOTE(ali): the sources live inside the need block rather than in a block of their own: a section that
+# is neither a `slide` nor a `pres-group` would stay on screen during the whole presentation. The
+# brief list and the slide footer line are two elements of that block, swapped by `body.presenting`.
 def sources_html(sources, labels):
     if not sources:
         return ""
@@ -1367,6 +1380,9 @@ def sources_html(sources, labels):
     )
 
 
+# NOTE(ali): the `h1` precedes the decisions, so it lives in `#page-head`, which is not a slide; the script
+# shows it in presentation only on the `#brief` slide. Any new top-level element that is neither a
+# slide nor a `pres-group` must be hidden in presentation, otherwise it stays on screen for every slide.
 def page_head_html(document, labels):
     return (
         f'<header id="{PAGE_HEAD_ID}" class="page-head">'

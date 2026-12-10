@@ -75,13 +75,6 @@ Per mockup/route, the subagent returns:
 - **Accepted deviations** — every divergence from the mockup judged legitimate (design-system token, a11y fix, approximate mockup) or approved by the invoker's list, each with its justification or approval. This list answers the user's standing question "qu'est-ce qui diffère de la maquette ?" — an empty list means pixel-faithful, not "not checked".
 - **Not verified** — each pair or state that could not be compared, with the reason (missing input, unreachable mockup or state). Never counted as a PASS.
 
-## Gotchas
-
-- **Motion is hard to judge from screenshots.** Flag animation/transition feel as a manual-check item rather than scoring it confidently.
-- A zero-finding report on a non-trivial screen means the review was shallow, not that the screen is perfect.
-- If the fetched Figma node looks partial (no page chrome, single element), fetch the parent frame before interpreting anything.
-- Asserting a state/label conflict without re-loading the mockup has produced invented conflicts.
-
 ## Reference
 
 `references/evaluator-principles.md` — the rubric (three criteria, anchors), the severity scale, and the zone-by-zone comparison method. Loaded by the subagent, not inlined here.

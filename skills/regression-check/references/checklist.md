@@ -118,6 +118,9 @@ grep -r "useMutation.*mutationKey" --include="*.ts" --include="*.tsx"
 - [ ] Query key invalidation still correct
 - [ ] Error handling accounts for new error cases
 - [ ] URL params / path segments match new route
+- [ ] If the request accepts new formats: the response schema accepts every newly stored value,
+  historical records still parse, and a create-and-read round trip passes with a value only the new
+  rules accept
 
 ---
 
