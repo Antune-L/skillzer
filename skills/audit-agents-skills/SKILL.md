@@ -32,7 +32,7 @@ These checks come directly from Anthropic's internal learnings and MUST be appli
 | Check | What to look for | Why it matters |
 |-------|-----------------|----------------|
 | **Description = trigger, short** | Description is concise (1-2 sentences), tells the model WHEN to activate — not a summary of what the skill does. Optimized for token budget: always loaded in context for every session | Verbose descriptions waste context tokens and dilute trigger signal. If the model can't trigger it or drowns in noise, the skill is dead |
-| **Gotchas section** | Has a `## Gotchas` section with real failure cases | Highest-signal content per Anthropic — captures what Claude gets wrong |
+| **Gotchas = external facts** | Each Gotcha is a verified, non-obvious tool/API/platform fact not stated elsewhere in the skill; behavior corrections sit in their step | Highest-signal content per Anthropic; duplicated rules and incident stories only cost context |
 | **Progressive disclosure** | Uses subfiles/folders instead of one massive SKILL.md | Keeps context lean; Claude reads subfiles on demand |
 | **Don't state the obvious** | Focuses on non-default knowledge Claude wouldn't know | Wasted tokens if it just says "write clean code" |
 | **Don't railroad** | Gives info + flexibility, not rigid step-by-step scripts | Claude needs room to adapt to the situation |
@@ -97,7 +97,7 @@ Then a summary table:
 
 Prioritize by impact:
 1. **Critical** — skill is broken or untriggerable
-2. **High** — missing gotchas, wrong description, massive size
+2. **High** — gotchas that duplicate rules, wrong description, massive size
 3. **Low** — minor: missing examples, no composition references
 
 ## Grading
@@ -114,12 +114,3 @@ Production threshold: **80% (Grade B)**.
 
 **Usage cap (overrides the table):** a recurring unfixed friction from Phase 2.5 caps the final
 grade at **C** — report it as `A→C (usage cap)` so the static score stays visible.
-
-## Gotchas
-
-- **`grep -l '<skill-name>'` over transcripts detects mentions, not usage.** The available-skills
-  listing is embedded in every session file, so a plain name grep matches nearly every transcript
-  (verified: identical hit counts for used and never-used skills). Grep an invocation-specific
-  pattern and spot-check a hit before counting it.
-- **The grade cap is easy to drop on aggregation.** Grade is `min(score grade, usage cap)` — an
-  auditor reading only the Grading table will award A/B to a skill the usage data says is C.

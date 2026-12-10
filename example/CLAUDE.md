@@ -31,7 +31,7 @@ pnpm test                     # Run tests
 - After coding, check for regressions, run the `simplifier` skill
 - After coding, run typecheck + lint + tests. Fix with minimal diff
 - Root cause analysis first when debugging — no band-aid fixes
-- When encountering pitfalls, update the Gotchas section of the relevant skill
+- Add a Gotcha to a skill only for a verified, non-obvious external fact (tool, API or platform behavior); a behavior correction goes into the step it concerns
 - Don't implement tests unless explicitly asked
 
 ## Git

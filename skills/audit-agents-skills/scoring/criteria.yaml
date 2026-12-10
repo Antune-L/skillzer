@@ -142,9 +142,9 @@ skills:
           check: "focuses on info Claude wouldn't know — not 'write clean code'"
 
         - id: S2.2
-          name: "Gotchas section"
+          name: "Gotchas are external facts"
           points: 2
-          check: "has ## Gotchas with real failure cases (highest-signal content)"
+          check: "Gotchas are verified non-obvious tool/API/platform facts, not rules duplicated from the body or incident stories; none needed when no such fact exists"
 
         - id: S2.3
           name: "Workflow/methodology"

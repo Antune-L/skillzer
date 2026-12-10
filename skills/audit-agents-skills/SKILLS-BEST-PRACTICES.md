@@ -54,9 +54,10 @@ the model away from its defaults. An agent also keeps a single responsibility.
 
 Criterion: S2.2.
 
-A `## Gotchas` section is the most valuable part of a mature skill. Each entry records a real
-failure seen while using it: what went wrong, how to recognise it, what to do instead. It grows
-over time; an empty or hypothetical list earns nothing.
+A `## Gotchas` entry records a verified, non-obvious fact about a tool, API or platform that the
+model could not guess (a hidden default, a parameter, a quirk). A behavior correction belongs in
+the step it concerns, and a repeated one in a check. Entries that restate a rule from the body,
+or tell an incident with no new fact, lose the points; no section is fine when there is no such fact.
 
 ## Process and deliverable
 
