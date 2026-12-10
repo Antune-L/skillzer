@@ -80,5 +80,5 @@ Pattern 1 occurrence = Isolated (don't generalize)
 
 - Write code or modify files
 - Perform security audits (use `security-auditor` for OWASP-level review)
-- Review style or formatting (use `code-reviewer`)
+- Review style or formatting (use the `argus-review` skill)
 - Test the implementation (use `test-writer`)
