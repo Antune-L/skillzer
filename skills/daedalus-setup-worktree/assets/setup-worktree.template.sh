@@ -15,7 +15,7 @@
 #
 set -euo pipefail
 
-# Non-interactive: this script is also run UNATTENDED (orchestrators like a local kanban tool's agent pipeline
+# Non-interactive: this script is also run UNATTENDED (agent orchestrators
 # invoke it with no TTY). Detach stdin so any tool that prompts on read hits EOF and fails fast
 # instead of hanging forever (the corepack "download pnpm?" prompt wedged a setup for 10 min), and
 # silence the common prompt-on-read tools. Safe for a human run too — this script is idempotent.

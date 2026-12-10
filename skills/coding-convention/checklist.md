@@ -17,6 +17,9 @@
    - Short functions
    - Useful types (no "cosmetic" types)
    - **No nested ternaries**: if more than one level of `? :`, extract to intermediate variable, early return, or `if/else`
+5. Check boundaries:
+   - Localize recognized application-owned messages at the display boundary when the API or stored errors use another language; keep the wire contract, user content and raw diagnostics, so historical records are translated too
+   - A configured value that overrides validated external data (a URL) goes through the same validation, and so does the final derived value
 
 ## Output
 

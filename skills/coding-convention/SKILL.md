@@ -44,3 +44,9 @@ Only use `grid` when the layout is truly tabular (columns and rows aligned acros
 ## Details
 
 **Checklist**: See [checklist.md](checklist.md) for a consistency reference.
+
+## Gotchas
+
+- An `IntersectionObserver` can miss a scroll jump that moves an element from below the viewport
+  straight to above it (anchor link, restored scroll position). For "show after scrolling past X",
+  track the element's position on scroll and resize instead.
