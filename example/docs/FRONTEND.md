@@ -10,7 +10,6 @@ Stack: React + [Vite / Next.js] + TanStack Query + [shadcn/ui / your UI lib]
 - Avoid `useEffect` — use as last resort
 - Prefer separate components over `render*()` functions — they can use hooks, appear in DevTools, and can be memoized
 - Use `cn()` for class merging
-- Use the `vercel-react-best-practices` skill
 - Before creating a new component, check if it already exists
 
 ## Forms

@@ -60,7 +60,6 @@ pnpm test                     # Run tests
 | Skill | Use when... |
 |-------|-------------|
 | `coding-convention` | Writing any code |
-| `vercel-react-best-practices` | Writing React components |
 
 ## Tools
 
