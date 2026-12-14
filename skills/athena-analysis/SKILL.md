@@ -166,7 +166,7 @@ durable place: `<project root>/plans/athena/<YYYY-MM-DD>-<slug>/` when `plans/` 
 (`git check-ignore -q plans/` succeeds) or the project root is not itself a git repository;
 otherwise keep it in the scratch dir and say it is temporary. Give the durable path in chat.
 
-**The chat answer stands alone**: a 10-15 line summary (problem, recommendation, what changed after
+**The chat answer stands alone**: a 6-8 line summary (problem, recommendation, what changed after
 review, key risk), then the questions, then the verdict, then the report path. A bare link is not a
 summary.
 
