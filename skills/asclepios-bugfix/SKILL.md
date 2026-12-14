@@ -5,7 +5,7 @@ description: "When the user describes a bug and wants it fixed and shipped as a 
 
 # Asclepios — Bugfix → PR
 
-Full pipeline from bug description to draft PR: worktree → root cause analysis → adversarial validation → fix → quality gates → push → PR. The worktree is removed after the PR is created; the branch lives on GitHub.
+Full pipeline from bug description to draft PR: worktree → root cause analysis → adversarial validation → fix → quality gates → push → PR. The worktree this run created is removed after the PR is created; the branch lives on GitHub.
 
 ## Process
 
@@ -17,7 +17,7 @@ Full pipeline from bug description to draft PR: worktree → root cause analysis
 
 ### 2. Create the worktree
 
-Use `EnterWorktree` (load via ToolSearch if deferred) with a kebab-case name prefixed `fix/`, derived from the bug description (e.g., `fix/csv-export-crash`); in a tool without it, run `git worktree add -b fix/<name> <path> origin/<default-branch>`. In the worktree you just created, before any edit, check that `git log --oneline origin/<default-branch>..HEAD` prints nothing; if it prints commits, recreate the branch from `origin/<default-branch>` (`git switch -C fix/<name> origin/<default-branch>`). Do not re-enter if already inside a worktree — investigate and fix in place instead, never recreate its branch, but still follow steps 3–7.
+Use `EnterWorktree` (load via ToolSearch if deferred) with a kebab-case name prefixed `fix/`, derived from the bug description (e.g., `fix/csv-export-crash`); in a tool without it, run `git worktree add -b fix/<name> <path> origin/<default-branch>`. In the worktree you just created, before any edit, check that `git log --oneline origin/<default-branch>..HEAD` prints nothing; if it prints commits, recreate the branch from `origin/<default-branch>` (`git switch -C fix/<name> origin/<default-branch>`). Note in your working notes that this run created the worktree and the branch. Do not re-enter if already inside a worktree — investigate and fix in place instead, never recreate its branch, but still follow steps 3–7; that worktree was not created by this run, so step 7 keeps it.
 
 ### 3. Investigate — root cause analysis
 
@@ -64,7 +64,9 @@ gh pr create --draft --base <default-branch> --title "fix: <symptom>" --body "<b
 
 PR body structure: `## Bug` (original description), `## Root cause` (validated diagnosis), `## Fix` (what changed and why it's not a band-aid), `## Validation` (gates run, subagent verdict, the symptom before the fix and its absence after, or a statement that it could not be reproduced).
 
-Then clean up: leave the worktree with `ExitWorktree` (without discarding the branch — it's pushed), then `git worktree remove <path>` and `git worktree prune`. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
+Then clean up, only if step 2 created the worktree: leave it with `ExitWorktree` and `action: "keep"` (the branch is pushed), then `git worktree remove <path>` (never `--force`) and `git worktree prune`. A worktree the run did not create stays. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
+
+Once the PR is merged, close the branch with [`references/closing.md`](references/closing.md).
 
 ## Gotchas
 

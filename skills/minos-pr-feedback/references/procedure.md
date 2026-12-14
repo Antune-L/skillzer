@@ -43,14 +43,14 @@ gh api graphql -f query='
   query($owner:String!,$repo:String!,$pr:Int!){
     repository(owner:$owner,name:$repo){
       pullRequest(number:$pr){
-        reviewThreads(first:100){ nodes {
+        reviewThreads(first:100){ pageInfo{ hasNextPage endCursor } nodes {
           id isResolved isOutdated
-          comments(first:20){ nodes { databaseId author{login} path line body } }
+          comments(first:20){ totalCount nodes { databaseId author{login} path line body } }
         }}}}}' \
   -F owner="${OWNER_REPO%/*}" -F repo="${OWNER_REPO#*/}" -F pr="$PR"
 ```
 
-Skip threads where `isResolved == true`. More than 100 threads → paginate with `reviewThreads(first:100, after:$cursor)`.
+Skip threads where `isResolved == true`. When `hasNextPage` is true, fetch the next page with `reviewThreads(first:100, after:"<endCursor>")`. When a thread's `comments.totalCount` exceeds 20, read the whole thread from the inline comments of §2 (a), following the `in_reply_to_id` chain, before judging it. Never resolve a thread you could not map to its comments.
 
 ## 3. Filter noise before triage
 
@@ -96,7 +96,7 @@ Never log one-off skips; only recurring classes.
 
 ## 6. Commit and push the applied fixes
 
-The user opted into committing for this workflow — updating the PR is the point. Run this **only after** regressions + typecheck/lint pass, and **only if at least one fix was applied** (an all-skipped run has nothing to commit).
+In act mode (see SKILL.md, "Read or act") the user asked for the fixes, so updating the PR is the point; in read mode this section never runs, and a refusal to publish stops before `git push`. Run this **only after** regressions + typecheck/lint pass, and **only if at least one fix was applied** (an all-skipped run has nothing to commit).
 
 - **Stage only what minos touched.** Never `git add -A` / `git add .` — the working tree may hold unrelated changes. Stage the exact files from the `apply` set:
 
@@ -132,7 +132,8 @@ with a final verdict (`apply` / `skip-nit` / `skip-wrong`) are then resolved; `a
 open. Opt out if the user said `--no-resolve` / "ne résous pas les threads", **or** if the caller
 (e.g. an orchestrator ticket) explicitly forbids posting comments — then close threads with the
 caller's mechanism instead (typically GraphQL `minimizeComment`) and report per-thread verdicts in
-the run report.
+the run report. Read mode and a refusal to publish skip this section entirely: no reply, no resolve,
+no minimize.
 
 - Reply body per verdict — one line, factual, no debate:
   - **apply** → `Fixed in <sha>.` — then resolve.
@@ -161,7 +162,8 @@ the run report.
   - Threads dropped in §3 as already resolved get nothing. Threads skipped as outdated/superseded
     ARE resolved, with `Obsolete: <reason>.` as the reply.
   - If the run stopped before pushing (check failed, all skipped with nothing to commit), still
-    resolve the skip threads — only the `apply` replies depend on a pushed sha.
+    resolve the skip threads — only the `apply` replies depend on a pushed sha. After a failed
+    check, each `apply` thread gets `Fix not pushed: <failed check>.` and stays open.
 
 ## 8. Report back
 
