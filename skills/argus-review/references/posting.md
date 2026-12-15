@@ -4,7 +4,7 @@ Optional last-mile step. Argus is read-only by default; `--post` (or "poste les 
 
 **Posting publishes to GitHub — outward-facing. Resolve the target PR# yourself and announce it** ("posting to PR #<N>") — an explicit number in the prompt wins; otherwise auto-resolve from the branch (§Resolve target). Ask the user **only** when no open PR exists or several candidates match — making the user re-run with the number is the friction this skill exists to remove.
 
-**Review event maps to the verdict** (§Review event): `REQUEST_CHANGES` when the verdict is `blocking` or `needs-attention` (any critical or warning), `COMMENT` for a nits-only `pass` or an incomplete review, and **`APPROVE` only when the review is genuinely empty and complete** (§Review event — the user wants the merge green-lit in that case).
+**Review event maps to the verdict** (§Review event): `REQUEST_CHANGES` when the verdict is `blocking` or `needs-attention` (any critical or warning), `COMMENT` for a `pass` with nits or incomplete coverage, and **`APPROVE` only when the review is genuinely empty and complete** (§Review event — the user wants the merge green-lit in that case).
 
 ## Language — English only, mechanically enforced
 
@@ -36,12 +36,14 @@ A `pass` with **zero** findings does **not** use `gh pr comment` — submit an `
 
 ## Defaults (match the user's standing preference)
 
-- **Severity: post all of `critical`, `warning`, and `nit`.** The user wants nits in the comments too. Anchor every nit inline like any other finding; prefix its comment body with `[nit]` so it reads as low-priority. Only drop nits if the user explicitly asks for critical+warning only on a given run.
+- **Post surviving findings at all severities.** Anchor surviving nits inline with the `[nit]` prefix unless the user requested only warnings and criticals. Complete the same evidence filtering and required arbitration even when the user requests fewer severities.
 - **Inline at `file:line`** for every finding whose line is commentable on the PR diff (see line-validation below). Findings with no line (file-level) or whose line is off-diff → post as a **file-level comment** on that file (§File-level anchors) so they still get a resolvable thread; fall back to a review-body bullet only when the file itself is absent from the diff — and never collapse the whole set into the body because a few don't anchor.
 - One review per run carrying all inline comments + the concise summary body.
-- **Review event derives from the verdict** (see §Review event) — `REQUEST_CHANGES` on blocking/needs-attention, `APPROVE` only when all three `APPROVE` conditions hold, `COMMENT` otherwise.
+- **Review event derives from the verdict** (see §Review event) — `REQUEST_CHANGES` on blocking/needs-attention, `APPROVE` only when all approval conditions hold, `COMMENT` otherwise.
 
 ## Review event
+
+**Posting prerequisite.** When the specification workflow requires arbitration, publish only after a valid disposition for every group and a coverage result. If arbitration is unavailable or incomplete, keep the review local. A valid arbitration may identify incomplete coverage without preventing publication of its evidenced findings.
 
 The submitted review's `event` mirrors the Argus verdict so the PR's review state reflects the outcome — a PR with real findings ends up in GitHub's **"Changes requested"** state, a clean one gets **approved**, not a neutral comment:
 
@@ -50,12 +52,12 @@ The submitted review's `event` mirrors the Argus verdict so the PR's review stat
 | `blocking` (≥1 critical)                     | critical/warning   | `REQUEST_CHANGES`  | Changes requested |
 | `needs-attention` (≥1 warning, no critical)  | critical/warning   | `REQUEST_CHANGES`  | Changes requested |
 | `pass`                                       | nits only          | `COMMENT`          | Commented         |
-| `pass`                                       | zero findings, but a reviewer not `ok`/`complete` or a warning/critical folded into an unresolved thread | `COMMENT` | Commented |
-| `pass`                                       | **zero findings, every reviewer `ok` + `complete`, no warning/critical folded into an unresolved thread** | `APPROVE` | Approved |
+| `pass`                                       | zero findings, but the review is incomplete or a warning/critical is represented by an unresolved thread | `COMMENT` | Commented |
+| `pass`                                       | **zero findings, review complete, no warning/critical represented by an unresolved thread** | `APPROVE` | Approved |
 
 - **Derive the event from the FINAL posted set, never the pre-posting report.** After semantic dedupe and line-validation, recount severities across the kept findings (`comments[]` + file-level anchors + body bullets) and map that recount to the event. A warning already represented by an existing thread no longer raises the event to `REQUEST_CHANGES`; when that thread is unresolved, the event is `COMMENT`, never `APPROVE` (real incidents: on project B the sole warning was folded into gemini's thread, only nits were posted, yet the review went `REQUEST_CHANGES`; on several PRs of both projects warnings were posted under `COMMENT`).
-- **`APPROVE` requires all three:** no finding of any severity (**no nits** either), every reviewer with status `ok` and coverage `complete`, and no warning or critical folded into an existing unresolved thread. Otherwise post `COMMENT` and name what was not covered in the body's coverage line (§Review body). A reviewer reports coverage `complete` only when it read every file in its scope. If even one nit was posted, that is feedback → `COMMENT`, not `APPROVE`.
-- The user opts into both ends — Request changes once findings are uploaded, Approve when there is nothing to flag. Do not silently downgrade a blocking/needs-attention review to `COMMENT`, and do not withhold the approve when all three `APPROVE` conditions hold.
+- **Approval requires** zero final findings of any severity, a complete review under SKILL.md §Completeness and confidence, and no warning or critical represented by an existing unresolved thread. Otherwise a final `pass` is a `COMMENT`. Name coverage gaps in the body.
+- The user opts into both ends — Request changes once findings are uploaded, Approve when there is nothing to flag. Do not silently downgrade a blocking/needs-attention review to `COMMENT`, and do not withhold the approve when all approval conditions hold.
 - A `REQUEST_CHANGES` review can later be dismissed by the human if they disagree; that is expected and fine.
 - An `APPROVE` review carries no inline comments (there are none) — submit it with just the summary body via the reviews API (§Build the review payload), not `gh pr comment`.
 - **The event is computed, never narrated.** It comes from the FINAL posted `comments[]` of this one review request. Sentences describing the event are banned in the body — never "posted as a comment, not an approval or change request", never "Review event is COMMENT only", never any explanation of why the state is what it is. The state *is* the statement.
@@ -126,7 +128,7 @@ Map each anchored finding to a comment object: `path`, `line`, `side: "RIGHT"`, 
     { "path": "apps/web/src/features/loans/loan-details-formatters.ts", "line": 42, "side": "RIGHT",
       "body": "**[nit] conventions** — `as` cast is banned by `AGENTS.md:41` (\"No type casting\"). Annotate the return type or use a type guard." },
     { "path": "apps/web/src/features/loans/loan-card.tsx", "line": 18, "side": "RIGHT",
-      "body": "**[nit] quality** — extract the repeated `border-muted` class to a shared style; cosmetic, non-blocking." }
+      "body": "**[nit] quality** — The status chip leaves a trailing separator when no label is supplied. Render the separator with the label." }
   ]
 }
 ```
@@ -141,8 +143,8 @@ The posted body is, in this order and **nothing else**:
 
 1. the verdict line (`## Argus — <verdict> · <confidence>`);
 2. the counts table;
-3. at most one `Unverified: …` line;
-4. the **coverage line** — per top-level dir of the diff, file count + finding count, scoped from the file list, never from the PR title; when a reviewer is not `ok` + `complete`, it also names the files or dirs not covered (a fact, not an explanation of the event). **Mandatory**, including on a one-finding review: a review that touched only a JSDoc block and said nothing about the 3 locale files in the same diff is a coverage bug (real incident on project A);
+3. at most one `Unverified: …` line for concrete gaps, including unavailable specification coverage or required verification. Keep intent access and review mechanics local;
+4. the **coverage line** — per top-level dir of the diff, file count + finding count, scoped from the file list, never from the PR title; when review coverage is incomplete, it also names affected paths or criteria (a fact, not an explanation of the event). **Mandatory**, including on a one-finding review: a review that touched only a JSDoc block and said nothing about the 3 locale files in the same diff is a coverage bug (real incident on project A);
 5. off-diff / file-level bullets, when any;
 6. on a re-run, the opener `N previous findings resolved · M still open · K withdrawn`;
 7. at most one `Open questions:` line (max 2 questions).
@@ -155,7 +157,7 @@ Reject and rewrite the payload if any of these appears (case-insensitive): `revi
 
 ## Dedupe against ALL existing threads — humans and bots, not just argus re-runs
 
-Before posting, pull every existing comment on the PR (inline review comments + conversation comments, **all authors** — the PR author, human reviewers, gemini-code-assist, codex):
+Pull every existing comment on the PR before posting. In the specification workflow, pass relevant threads to the arbiter so evidence in replies can be checked before posting. Include inline review comments and conversation comments from **all authors**.
 
 ```bash
 gh api "repos/$OWNER_REPO/pulls/$PR/comments" --paginate --jq '.[] | "\(.user.login) \(.path):\(.line) :: \(.body)"'

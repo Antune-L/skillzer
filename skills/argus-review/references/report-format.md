@@ -7,9 +7,10 @@ Template for Argus's final output. Verdict + confidence header, per-section find
 ```
 # Argus — <branch> vs <base>  [light | full]
 
-**Verdict:** <blocking | needs-attention | pass> · **Confidence:** <high | medium | low>
+**Verdict:** <blocking | needs-attention | pass> · **Confidence:** <high | medium | low> · **Review status:** <complete | incomplete>
 **Scope:** <N> files (+<X> / -<Y>) · <K> generated/lock/snapshot files ignored
-**Reviewers:** quality · conventions · regression · logic[ · architecture · security]
+**Reviewers:** quality · conventions · regression · logic[ · architecture · security][ · specification compliance]
+**Intent access:** <source references each role received, or no access. Record any exposure or source gaps.>
 **Coverage:** <one line per top-level dir in the diff with its file count and finding count — e.g. `apps/server 14 files · 6 findings — apps/mobile 12 files · 0 findings`. Scope comes from the FILE LIST, never from the PR title/description; a dir with many files and zero findings is a visible fact the user can challenge, not a silent implication of "clean" (real misses clustered exactly in the zero-finding dirs of two audited PRs).>
 **Coverage trace:** <only when shared surfaces are affected: relevant consumers and scenarios from reviewer `notes[]`, each marked `static`, `executed`, or `unknown/not run`, with path or command references; no arbitrary consumer cap>
 **Unverified:** <consolidated unresolved gaps from `notes[]`; omit when none>
@@ -27,9 +28,9 @@ Template for Argus's final output. Verdict + confidence header, per-section find
 | Logic        | X        | Y       | Z   |
 | **Total**    | **X**    | **Y**   | **Z** |
 
-(Only rows for dispatched reviewers. Counts reflect the final post-verification and post-consolidation set.)
+(Only include rows for dispatched dimensions. Both logic roles share one Logic row. Count final unique causes after verification or arbitration.)
 
-Whenever a verifier ran in light or full mode and filtered anything (omit when all zeros):
+When an ordinary verifier filtered findings or left an unverified section:
 
 ```
 **Verifier:** <D> refuted or intentionally harmless and removed · <U> unresolved and moved to notes<optional: · sections unverified>
@@ -43,7 +44,9 @@ Whenever a verifier ran in light or full mode and filtered anything (omit when a
 ## Security       — grouped by vulnerability class (full only)
 ## Conventions    — grouped by rule family
 ## Logic          — grouped by business rule / intent item
-## Subagent failures   (only if any reviewer failed)
+## Specification coverage   — criterion IDs, sources, outcomes and evidence, or reason unavailable
+## Arbitration   (specification workflow only)
+## Subagent failures   (only if a reviewer, required verifier or arbiter failed)
 ## Recommended next actions
 ```
 
@@ -61,14 +64,16 @@ Keep each finding to: severity tag · `file:line` · one-line title · one evide
 
 ## Aggregation rules
 
-1. **Verdict first**, before the summary table (`blocking` / `needs-attention` / `pass`).
+1. **Verdict first**, before the summary table (`blocking` / `needs-attention` / `pass`). If arbitration failed, use `pending arbitration` locally and label candidate counts provisional.
 2. **Confidence next to verdict** (`high` / `medium` / `low`).
 3. **Sort within each section** by severity (critical → warning → nit), then `file` A–Z, then `line`.
-4. **Keep empty sections** with one line: `No findings.` (or `No regressions detected.` / `No security findings.`). Empty is signal.
+4. **Keep empty dimension sections** with `No findings.` after a complete review. For a partial or failed review with no findings, name the gap instead.
 5. **Total row** equals the sum of section rows — recount after refutation removal, uncertainty moves, severity changes, composite splitting, and semantic consolidation, then derive the verdict from those same counts.
 6. **Recommended next actions are global** — a critical regression and a critical convention ban compete on one prioritized list.
 7. **Dedupe before rendering** — split composite findings first, then consolidate across sections only when root cause, harmful consequence, and corrective action all match. Titles and line proximity identify candidates only. Preserve reviewer provenance internally; distinguish unique-cause counts from required comment/anchor counts when one cause needs several threads.
-8. **Subagent failures** section appears only when ≥ 1 reviewer failed; degrade gracefully with the cause and a "re-run manually" hint.
+8. **Specification coverage** lists each criterion with its status and evidence or gap reason. On the ordinary path, state why this coverage was unavailable. Show unread files or unchecked required sources even when there are zero findings.
+9. **Arbitration** records the reason and source evidence for each dropped or unresolved group and any verified conflict between a requirement and observed behavior. When arbitration fails, list provisional candidates and returned dispositions separately. Omit the final counts. Mark the review incomplete.
+10. **Subagent failures** names the affected role, scope and cause for any failed reviewer, required verifier or arbiter.
 
 ## Recommended next actions
 
@@ -78,7 +83,7 @@ Prioritized, global, actionable. The user picks what to fix.
 1. **[critical]** `ratings-section.tsx:13` — `[...ratings, ...ratings]` double-counts every rating; use `ratings` directly.
 2. **[warning]** Extract the duplicated `createGeocoderClient` block into a shared factory.
 3. **[warning]** `shelf-recap.tsx:26` — replace hardcoded `'fr-FR'` with the active locale.
-4. **[nit]** `loan-details-formatters.ts:42` — remove the `as` cast (project hard-ban); annotate the return type instead.
+4. **[nit]** `loan-details-formatters.ts:42` — omit the separator when the optional region label is absent.
 ```
 
 **The rendered report is local, and it is NOT the posted review body.** The body posted to the PR is the short subset defined in posting.md §Review body — exhaustive contents (verdict line + counts table + optional `Unverified:` line + mandatory coverage line + off-diff bullets, ≤ ~150 words). Never widen it with report material.
@@ -88,8 +93,8 @@ Prioritized, global, actionable. The user picks what to fix.
 - Raw diff blocks — the user already has `git diff`.
 - File contents quoted at length — reference `file:line`.
 - Praise or filler ("Great PR overall!"). Findings only.
-- Speculation about intent — stick to what the diff shows.
-- **Internal-report material in anything posted** — "What was verified as safe" lists, tables of dropped/demoted findings (`| Claim | Why it died |`), fan-out leaks ("6/6 reviewers ok", "raised independently by two reviewers", "the verifier disagreed"), and test/typecheck claims ("105 pass / 0 fail" — argus does not run the suite). posting.md §Deny-list rejects these mechanically (real incidents in both projects).
+- Speculation about intent. Cite the applicable source and implementation.
+- **Internal-report material in anything posted** — intent access, detailed criterion tables, arbitration decisions, "What was verified as safe" lists, tables of dropped/demoted findings (`| Claim | Why it died |`), fan-out leaks ("6/6 reviewers ok", "raised independently by two reviewers", "the verifier disagreed"), and test/typecheck claims ("105 pass / 0 fail" — argus does not run the suite). posting.md §Deny-list rejects these mechanically (real incidents in both projects).
 - **Any French in an emitted string** — the report is English too (posting.md §Language); repo/UI strings are quoted verbatim in backticks.
 - Recommendations to add new dependencies — flag if a reviewer slipped one in.
 - **"Verified as delivered" / "checks out" / "verified clean" lists.** A positive assertion carries the same evidence bar as a finding — either cite the specific `file:line` checks that back it, or say nothing about that area (the coverage line already shows what was reviewed). The July 2026 retro's three worst misses all sat inside areas the summary had explicitly certified clean ("locale typing … check out" while the diff made `locale` optional on a shared contract; "per-item third-party lookup verified clean" while it was a 1→N×2 request amplification). An unverified doubt belongs in one `Unverified:` line, phrased as the concrete in-diff question — never converted into a clean bill of health.

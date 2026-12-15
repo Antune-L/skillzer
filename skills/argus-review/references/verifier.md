@@ -1,5 +1,7 @@
 # Adversarial verifier — refute findings before they reach the verdict
 
+Use this dispatch and failure policy on the ordinary path. With a usable specification, the [arbiter](spec-review.md#arbitration) uses the refutation checks under §Verdicts and in the dispatch envelope without starting separate verifiers.
+
 **Full mode: all warnings/criticals. Light mode: criticals only** (SKILL.md §Reviewer set — an unverified critical drives a `blocking` verdict, so even light runs dispatch a verifier for surviving criticals; most light runs have zero). The verifier is a second-opinion agent whose job is the *opposite* of a reviewer's: it receives the `warning`/`critical` findings of ONE reviewer and tries to **refute** each of them. It exists because reviewers keep leaking three known false-positive clusters despite prompt rules: intent-stated refactor changes, temporary/placeholder data, and confirmation-seeking or unsourced claims. A finding survives only when both its scenario and the violated expectation or invariant hold.
 
 **Pipeline, not barrier.** The orchestrator dispatches one verifier per reviewer **as soon as that reviewer's reply validates** — it never waits for the whole fan-out. Verification of a finding needs no cross-reviewer context. Only dedupe + verdict (which already wait for everyone) run after all verifiers return.
@@ -26,7 +28,7 @@
 - **Remediation objections.** A forbidden, unavailable, or poor recommended fix does not refute a demonstrated defect. Keep the finding `real` when its scenario and violated expectation hold, and explain that the remediation must be omitted or replaced with one compatible with the repo's specific rules.
 - **Severity disagreements.** Category and reviewer consensus never determine severity. Do not refute a real defect merely because its impact is lower than claimed; keep it `real` and state the impact evidence so the orchestrator can apply the common severity rules.
 
-**Fail-open on verifier failure:** if the verifier errors or returns an invalid reply after one retry, the orchestrator keeps that reviewer's findings **unchanged** (as if all `real`) and notes "unverified" in the report. The verifier is a false-positive filter — its failure must never delete a potentially real bug. Same rule per-finding: an id missing from `verdicts[]` is treated as `real`.
+**Fail-open on verifier failure:** if the verifier errors or returns an invalid reply after one retry, the orchestrator keeps that reviewer's findings **unchanged** (as if all `real`) and marks verification incomplete in the report. The verifier is a false-positive filter — its failure must never delete a potentially real bug. Same rule per-finding: an id missing from `verdicts[]` is treated as `real`.
 
 ## Dispatch envelope
 
@@ -51,6 +53,7 @@ Scope:
 - Reviewer section under verification: <section>
 
 Intent sources (AUTHORITATIVE for judging "intentional" — do not invent intent):
+- User-provided brief: <exact text, or "none">
 - PR title + description: <gh pr view output, or "none">
 - Linked PRD / Notion card content: <or "none">
 - Mockup / screenshot spec: <compact spec, "<url> — not rendered", or "none">
@@ -113,4 +116,4 @@ Rules: one verdict per finding id, ids verbatim, no extra ids. Token budget
 
 ## Report surface
 
-The report lists, per section: `filtered by verifier: N refuted/intentional dropped, M unresolved removed from findings` (omit the line when zero), **followed by one line per removed finding: its title + the verifier's reason verbatim, including any before→after magnitude**. A drop summarized as "checked out as intended" with no evidence is not reportable — the user must be able to audit every removal (the two audited bad drops of the July 2026 retro were both invisible one-liners). Removed findings never appear in finding tables, counts, verdict, or on the PR; unresolved hypotheses may be listed separately as notes. A fail-open ("unverified") section is flagged in the report header notes.
+The report lists, per section: `filtered by verifier: N refuted/intentional dropped, M unresolved removed from findings` (omit the line when zero), **followed by one line per removed finding: its title + the verifier's reason verbatim, including any before→after magnitude**. A drop summarized as "checked out as intended" with no evidence is not reportable — the user must be able to audit every removal (the two audited bad drops of the July 2026 retro were both invisible one-liners). Removed findings never appear in finding tables, counts, verdict, or on the PR; unresolved hypotheses may be listed separately as notes. Flag any fail-open ("unverified") section in the report header notes, including missing per-finding decisions.

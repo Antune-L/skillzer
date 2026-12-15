@@ -110,6 +110,7 @@ Skills we use but that aren't included in this repo — install them separately:
 - **[grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)** (Matt Pocock) — grills you with questions to test your understanding of a topic. Great for learning and interview prep.
 - **[socratic-tutor](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md)** (Jane Street) — teaches a topic to mastery with Socratic questions: a diagnostic, a skill map with levels 0–5, spaced review and a final assessment. Use it when you want to learn something, not for a one-off "explain X".
 - **[remotion](https://www.remotion.dev/docs/ai/skills)** (Remotion official) — best practices for creating videos programmatically with React, so a coding agent can build and render videos.
+- **[security-audit](https://github.com/cloudflare/security-audit-skill)** (Cloudflare) — reviews a change for security issues or audits a whole codebase.
 
 ## Tips to Supercharge Your Coding Agent Workflow
 

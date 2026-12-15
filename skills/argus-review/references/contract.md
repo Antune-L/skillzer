@@ -83,12 +83,14 @@ Rules: summary counts == findings split by severity, exactly. Omit line/end_line
 - Hard failure → `status: "error"` + `coverage: "not-run"` + `errors[]` with cause.
 - `severity` is exactly one of `critical` / `warning` / `nit`, lowercase. `major`, `minor`, `MINOR`, `[warning]/[nit]` prefixes inside `title`, and any "low confidence" tier are invalid — a low-confidence finding is evidenced or dropped (`confidence: "low"` is metadata for the orchestrator, never a severity).
 - Choose severity from the demonstrated consequence, independently of `section`, `category`, or how many reviewers agree. A `warning` or `critical` identifies a plausible scenario and the expectation or invariant it violates. Mention actor, scope, and recoverability only when they materially change the impact; no fixed impact fields are required.
-- Soft convention preferences and useful design suggestions cap at `nit`. A functional defect does not need a written convention; an explicit hard ban must cite the reviewed repository rule and its scope, while severity still follows impact.
+- Drop pure style. A soft convention or design suggestion needs a concrete consequence or benefit and caps at `nit`. A functional defect does not need a written convention; an explicit hard ban must cite the reviewed repository rule and its scope, while severity still follows impact.
 - Emit one independently actionable defect per finding. Put unresolved questions and insufficiently supported hypotheses in `notes[]`, never in `findings[]`; a demonstrated issue may remain a `nit` only when it meets the applicable dimension's low-impact threshold.
 - **Every emitted string is English** — `title`, `evidence`, `recommendation`, `category`, `notes[]`, `errors[]` — whatever the repo's or the PR's language. Quote repo/UI strings verbatim inside backticks; no `« »` outside such a quote; domain nouns use the code identifier.
 - Length: `evidence` is one sentence. A non-empty `recommendation` is one sentence. A `nit` whose write-up needs 60+ words is not a `nit`.
 - `notes[]` entries are context, never findings. Prefix unresolved gaps with `Unverified:` and unresolved questions with `Open question:`; neither may appear in `findings[]` nor inflate `summary` counts or the verdict.
 - When the diff changes a shared surface, use `notes[]` entries prefixed `Coverage trace [static]:`, `Coverage trace [executed]:`, or `Coverage trace [unknown/not run]:` to record the relevant consumers and scenarios examined. Apply this only when relevant, cite the inspected paths or commands, and do not cap the number of consumers.
+
+In the specification workflow, both logic roles use the same schema and section. Track their separate replies by dispatch. Specification compliance records criterion coverage in `notes[]` per [spec-review.md](spec-review.md#specification-coverage).
 
 ## Token budget
 
