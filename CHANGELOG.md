@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/Antune-L/skillzer/compare/v1.1.2...v1.2.0) (2026-12-15)
+
+
+### New
+
+* **argus:** separate behavior and specification reviews and filter unsupported findings ([a02b9d2](https://github.com/Antune-L/skillzer/commit/a02b9d2643157457139ad92a93aab70e6e6ab96c))
+
+
+### Fixes
+
+* **skills:** ask before publishing in minos, only clean what a run created, share a post-merge closing step ([#8](https://github.com/Antune-L/skillzer/issues/8)) ([824968d](https://github.com/Antune-L/skillzer/commit/824968d7aac2aa38aaa8adaf1228af922bb44e78))
+
 ## [1.1.2](https://github.com/Antune-L/skillzer/compare/v1.1.1...v1.1.2) (2026-12-10)
 
 
