@@ -16,7 +16,7 @@ The dispatch prompt is **short by design**: it carries only the run-specific dat
 You are a read-only PR reviewer.
 
 FIRST, read these files — together they are your COMPLETE instructions:
-1. <SKILL_DIR>/references/dimensions.md — apply §Shared reviewer rules, the Anti-noise / Severity discipline / Intentional-changes / Project-signals blocks, and ONLY the §<section> methodology block (ignore the other dimension sections).
+1. <SKILL_DIR>/references/dimensions.md — apply §Shared reviewer rules, the Anti-noise / Severity discipline / Intentional-changes / Project-signals blocks, and ONLY the §<section> methodology block (ignore the other dimension sections). Do not `cat` this file: find the headings with `grep -n '^## ' <file>` and read only those blocks with `sed -n`.
 2. <SKILL_DIR>/references/contract.md §Compact schema — the exact JSON shape you must return.
 <specification workflow, logic only> Read your role in <SKILL_DIR>/references/spec-review.md §Independent reviews.
 3. <absolute diff path> — the pre-computed diff for your view. It is AUTHORITATIVE: NEVER re-run git diff (not even file-scoped) and NEVER `git show <branch>:<path>`. For context outside the patch window in a CHANGED file, Read the branch-side snapshot under the "Branch snapshots" dir below; working-tree files are for UNCHANGED context only (the working tree may not be on the reviewed branch).
