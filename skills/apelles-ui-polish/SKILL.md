@@ -167,6 +167,10 @@ A mockup or demo is only testable with enough varied, connected sample data to e
 interaction: several periods and years, comparisons, aggregates ("Other"), empty and
 overloaded days, extreme amounts and labels. Fictional data, never the user's.
 
+Keep base64 fonts and images out of the working mockup file: link them, and inline them only
+for the final share. Edit it with targeted patches, without printing the whole file after each
+edit.
+
 ## Gotchas
 
 - **Audit script limits.** It does not enter shadow roots or iframes, and cannot read

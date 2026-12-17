@@ -12,9 +12,7 @@ problem, then let adversaries attack the result until only the best solution sur
 comments. The deliverable is an analysis report. Implementation starts only on explicit request
 (hand off to `prd`, `asclepios-bugfix`, or inline work).
 
-**Not for:** raw client feedback to reproduce in a browser (`chiron-client-feedback`), a feature
-idea with no source material that should end in a PRD (`plan-feature`), a known bug to fix and
-ship (`asclepios-bugfix`), or a two-way technical question (`paris-research`).
+**Not for:** a known bug to fix and ship (`asclepios-bugfix`).
 
 ## Pipeline
 
