@@ -27,4 +27,4 @@ description: "When the user asks for one feature outside a milestone that needs 
 
 ## Delegation
 
-When you delegate part of the work, give the worker the file paths, the named data shape and the success criteria, and paste the rules that apply into the prompt: the worker does not see this skill. The scope of the brief is the ceiling, not the floor. Give parallel workers disjoint files: renames and edits of shared files stay with you.
+When you delegate part of the work, give the worker the file paths, the named data shape and the success criteria, and paste the rules that apply into the prompt: the worker does not see this skill. The scope of the brief is the ceiling, not the floor. Give parallel workers disjoint files: renames and edits of shared files stay with you. Argus and the final report stay with you: if the worker could not run argus-review, run it yourself on the branch before reporting.
