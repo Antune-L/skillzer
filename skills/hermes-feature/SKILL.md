@@ -1,6 +1,6 @@
 ---
 name: hermes-feature
-description: "When the user asks for one feature outside a milestone that needs design before code (it touches several files, or creates a type, module or route) — 'implémente cette feature', 'ajoute…', 'add this feature', 'hermes'. Pipeline: smallest change that meets the goal → fresh base → design before code → minimal implementation → fixed finish order. Not for a small change (make it directly), a bug (asclepios-bugfix), a list of features (jalon) or an analysis only (athena-analysis)."
+description: "When the user asks for one feature outside a milestone that needs design before code (it touches several files, or creates a type, module or route) — 'implémente cette feature', 'ajoute…', 'add this feature', 'hermes'. Pipeline: smallest change that meets the goal → fresh worktree → design before code → minimal implementation → fixed finish order. Not for a small change (make it directly), a bug (asclepios-bugfix), a list of features (jalon) or an analysis only (athena-analysis)."
 ---
 
 # hermes-feature — one change, designed before it is coded
@@ -17,14 +17,23 @@ description: "When the user asks for one feature outside a milestone that needs 
 ## Process
 
 1. **Goal.** Restate the goal and the smallest change that meets it. The rest of the work stays inside that change.
-2. **Fresh base.** Run `git fetch origin`, then branch from `origin/<default-branch>` (`git switch -c feat/<name> origin/<default-branch>`), never from a stale local branch.
+2. **Fresh worktree.**
+   - **Base:** `origin/<default-branch>`, unless the user names another branch (for example `dev`). Run `git fetch origin`.
+   - **Already inside a worktree:** work there, do not create another and never recreate its branch. This run did not create it, so step 8 keeps it. Skip to the setup line below.
+   - **Create** the worktree on a new branch from that base, then enter it: `git worktree add -b feat/<name> ../<repo>-worktrees/<name> origin/<base>`, outside the repo so tools that walk up for their config (lint, pre-commit) do not load the main checkout's file, then `EnterWorktree` with `path` (load via ToolSearch if deferred; its `name` mode cannot take a base branch, so do not use it). If `feat/<name>` already exists, pick another name. Note that this run created the worktree and the branch (step 8 needs it).
+   - **Check** before any edit that `git rev-parse HEAD` equals `git rev-parse origin/<base>`; otherwise leave it (`ExitWorktree` with `action: "keep"`), run `git worktree remove <path>` and `git branch -D feat/<name>` (both created by this run), and create it again.
+   - **Setup:** make it runnable with the project's own setup (its `setup-worktree.sh` or documented steps), never with `daedalus-setup-worktree`. When the project has none, say so in the report and go on with what runs.
 3. **Design before code.** Trace what the change touches. Search every package for code to reuse. Prefer the option that deletes or extends existing code, and remove dead code before building on it. Name the data shape and the public contract. Only when a new type, module or route is needed: sketch two shapes in a few lines and keep the one that adds the least code, where each piece of state has one owner, each task has one way to do it, and callers need to know least. A second boolean that must stay in sync with the first, or one more branch on an if/else chain: model it as one type (union, state machine, lookup table) when that deletes branches. Keep boring code when the shape is clear and local.
 4. **Implement** that shape and nothing the request does not ask for: no option, no abstraction, no wrapper with a single caller, no case kept "for later". Fewer lines beat elegant boilerplate. Validate at the system boundary (user input, network, storage) and trust internal types; add any other guard only when you can show the failure path it closes. Do not add tests unless the user asked.
 5. **Finish in this order:** the `simplifier` and `regression-check` skills (invoke them, do not imitate them), typecheck, lint and the existing tests related to the modified files, then `argus-review` (after step 6 when a screen changed, so it also reviews the fixes the visual check leads to). Argus reads committed branch changes or staged ones, never unstaged edits: when the work is committed, run it on the branch; otherwise stage it with `git add` (staging is not committing) and run `argus-review --staged`. Fix `critical` and `warning` findings backed by evidence, then rerun the checks once. Run a check that takes more than about 5 minutes once, after the last edit, and never while step 6 drives the browser. A large diff is not a reason to skip a step: it is where review matters most.
 6. **A screen, the runtime or the toolchain changed:** start the app and check the changed screen or its main path (the repo's `verify-<app>` skill when it has one).
-7. **Report** the design choice, the size of the diff (`git diff --shortstat origin/<default-branch>`), the checks actually run and every skipped step with its reason, in at most 6 lines; when a pull request exists, the full check list goes in its body. Do not commit or push unless the user asked. Open a pull request only when asked, with `gh pr create` when the host's pull request tool fails on GitHub authentication. Never merge without permission.
+7. **Report** the design choice, the worktree path and branch, the size of the diff (`git diff --shortstat origin/<base>`), the checks actually run and every skipped step with its reason, in at most 6 lines; when a pull request exists, the full check list goes in its body. Do not commit or push unless the user asked. Open a pull request only when asked, with `gh pr create` when the host's pull request tool fails on GitHub authentication. Never merge without permission.
 8. **After a merge** (yours with permission, or one the user reports), close the branch with [`references/closing.md`](references/closing.md).
 
 ## Delegation
 
 When you delegate part of the work, give the worker the file paths, the named data shape and the success criteria, and paste the rules that apply into the prompt: the worker does not see this skill. The scope of the brief is the ceiling, not the floor. Give parallel workers disjoint files: renames and edits of shared files stay with you. Argus and the final report stay with you: if the worker could not run argus-review, run it yourself on the branch before reporting.
+
+## Gotchas
+
+- **Never `git stash` inside a worktree**: the stash stack is shared with the main checkout, so a `pop` applies and drops one of the user's entries. To compare against a clean state, copy the file aside and `git checkout -- <file>`.
