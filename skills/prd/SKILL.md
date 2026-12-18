@@ -155,6 +155,7 @@ the first successful render, before presenting the PRD, unless the user asks to 
 When the host cannot spawn subagents, run the same two passes yourself, reading only the listed
 fields for the pyramid check.
 
-Present the HTML path, the JSON source path, the review outcome and the unresolved questions,
-copied verbatim rather than referred to. Generated HTML is a build artifact; agents and
+Present the HTML path, the JSON source path, the review outcome and at most two unresolved
+questions that block the next step, each copied verbatim with its proposed default; say that the
+others stay in the PRD with their defaults. Generated HTML is a build artifact; agents and
 implementation tools consume the JSON.
