@@ -21,7 +21,7 @@ Two non-negotiable rules (recurring real frictions):
 Use when a mockup exists and the task is to verify the implementation matches it — even when the ask is phrased as comparing the mockup to the *code* ("compare les maquettes avec le code") : the comparison still runs against the live rendered UI, never against a code read.
 
 Do NOT use when:
-- No mockup is provided — there is nothing to grade against. Use `frontend-chrome-debug` or `argus-review` instead.
+- No mockup is provided — there is nothing to grade against. Use `playwright-cli` or `argus-review` instead.
 - The target is a tiny isolated component where a full live review is overhead.
 
 ## Invocation contract
@@ -39,7 +39,7 @@ The invoker provides these in the prompt. Ask for whatever is missing — never 
 ## Workflow
 
 1. Validate the invocation contract. If a mockup, mapping, viewport, or app access is missing, ask before proceeding (autonomous agent: report not verified, see above).
-2. Ensure the app is reachable: start it if a command was given, otherwise confirm the URL responds. When the URL/credentials are not in the prompt, borrow the codebase-discovery approach from `frontend-chrome-debug` (scan `vite.config`/`.env`/`package.json` scripts for the URL, seeders/fixtures for test users) — but do the discovery only; the live testing itself runs through the Playwright MCP, not Chrome DevTools.
+2. Ensure the app is reachable: start it if a command was given, otherwise confirm the URL responds. When the URL/credentials are not in the prompt, find them in the codebase (scan `vite.config`/`.env`/`package.json` scripts for the URL, seeders/fixtures for test users); the live testing itself runs through the Playwright MCP, not Chrome DevTools.
 3. Spawn ONE fresh subagent (Agent tool, `general-purpose`). Pass it the mockup source(s), the mapping, the viewport(s), the app URL/credentials, the optional inputs given, and the absolute path to `references/evaluator-principles.md` resolved from this skill's base directory. Use the template below. Exception: an invoker that is itself a fresh-context agent that did not write the code (the independent verification step of an orchestrated workflow such as `jalon`) plays the evaluator directly from the template instead of spawning; this also covers providers without Claude's Agent tool.
 4. Relay the subagent's structured report verbatim. Do not soften findings.
 
