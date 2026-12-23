@@ -125,9 +125,7 @@ and keyboard focus should survive the task.
 - When the brief calls for expression, choose a meaningful moment and a visual motif the
   product already uses. Describe the recognizable result after the effect and how the motion
   feels after ten repetitions.
-- Verify that reversing mid-flight starts from the current visible state. The latest navigation
-  choice determines the destination even if an earlier request returns later. Reduced motion
-  preserves information, available actions and the destination.
+- Handle interruption and reduced motion per [motion.md](references/motion.md#handle-interruption-and-reduced-motion).
 
 ## Checking the result
 
@@ -140,15 +138,16 @@ such as when dragging is essential. Use a screen reader to check that meaningful
 are announced.
 [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow) · [Dragging movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements) · [Status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages)
 
-Try a realistic task that includes leaving and resuming. During a transition, reverse halfway,
-select another item and return. Where requests can overlap, make the first response arrive
-last. Verify the destination, selection, input, scroll position and keyboard focus. Repeat with
-reduced motion and keyboard alone. When evaluating usability with a participant, give the task
+Try a realistic task that includes leaving and resuming, with the interruption checks of
+[motion.md](references/motion.md#handle-interruption-and-reduced-motion). Verify the destination,
+selection, input, scroll position and keyboard focus. When evaluating usability with a participant, give the task
 without naming the controls and record unassisted completion, hesitation, backtracking and errors.
 
 One view checked is not a screen checked. The same checks apply to every page, every tab set,
 every open layer (dialog, panel, picker) and every selectable palette, at phone and desktop
-width: defects hide in the views that are not the landing one. Gaps and centre lines are
+width: defects hide in the views that are not the landing one. An exploration round of
+mockups is the exception: check its main views with the default palette at one phone and one
+desktop size, and run the full matrix only on the direction the user keeps. Gaps and centre lines are
 measured on the render (bounding boxes), not judged by eye: a 2 px offset is invisible on a
 full-page screenshot and obvious to the user.
 

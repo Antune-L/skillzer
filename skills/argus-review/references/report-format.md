@@ -67,7 +67,7 @@ Keep each finding to: severity tag · `file:line` · one-line title · one evide
 1. **Verdict first**, before the summary table (`blocking` / `needs-attention` / `pass`). If arbitration failed, use `pending arbitration` locally and label candidate counts provisional.
 2. **Confidence next to verdict** (`high` / `medium` / `low`).
 3. **Sort within each section** by severity (critical → warning → nit), then `file` A–Z, then `line`.
-4. **Keep empty dimension sections** with `No findings.` after a complete review. For a partial or failed review with no findings, name the gap instead.
+4. **Omit empty dimension sections** after a complete review: the summary table already shows the zeros. For a partial or failed review with no findings, name the gap instead.
 5. **Total row** equals the sum of section rows — recount after refutation removal, uncertainty moves, severity changes, composite splitting, and semantic consolidation, then derive the verdict from those same counts.
 6. **Recommended next actions are global** — a critical regression and a critical convention ban compete on one prioritized list.
 7. **Dedupe before rendering** — split composite findings first, then consolidate across sections only when root cause, harmful consequence, and corrective action all match. Titles and line proximity identify candidates only. Preserve reviewer provenance internally; distinguish unique-cause counts from required comment/anchor counts when one cause needs several threads.
