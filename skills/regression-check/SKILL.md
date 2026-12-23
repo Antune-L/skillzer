@@ -2,7 +2,7 @@
 name: regression-check
 description: >
   After modifying code, map all consumers of changed symbols and flag unhandled mismatches.
-  Not for debugging (use systematic-debugging).
+  Not for debugging.
 ---
 
 # Regression Check
@@ -97,8 +97,7 @@ Output a structured report:
 - `symbolName` in `path/to/file.ts:42` — description of change
 
 ### Verified consumers
-- ✓ `path/to/consumer.ts:15` — uses `symbolName` correctly
-- ✓ `path/to/other.tsx:88` — destructures updated fields
+- ✓ 12 consumers verified
 
 ### Flagged mismatches
 - ✗ `path/to/broken.ts:23` — still references old field `oldName`, should be `newName`
@@ -121,4 +120,3 @@ Output a structured report:
 
 - Reference `coding-convention` skill for naming consistency when renames are involved
 - After this skill flags issues, run typecheck/lint/tests on flagged files
-- This skill is proactive (pre-commit); `systematic-debugging` is reactive (post-bug)
