@@ -16,7 +16,7 @@ description: "When the user asks for one feature outside a milestone that needs 
 
 ## Process
 
-1. **Goal.** Restate the goal and the smallest change that meets it. The rest of the work stays inside that change.
+1. **Goal.** Restate the goal and the smallest change that meets it. The rest of the work stays inside that change. When a pull request is expected and the user has not said who merges it, ask once here whether you may merge it when every check passes, then keep working without waiting for the answer. No answer means no.
 2. **Fresh worktree.**
    - **Base:** `origin/<default-branch>`, unless the user names another branch (for example `dev`). Run `git fetch origin`.
    - **Already inside a worktree:** work there, do not create another and never recreate its branch. This run did not create it, so step 8 keeps it. Skip to the setup line below.
