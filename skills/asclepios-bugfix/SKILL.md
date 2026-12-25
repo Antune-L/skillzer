@@ -30,7 +30,7 @@ Reproduce or locate the defect before any fix. Use `systematic-debugging` when i
 
 If the bug cannot be reproduced or located with confidence (first check whether the user's repro depends on uncommitted local changes), stop and report findings to the user instead of guessing.
 
-An app or browser session started to reproduce the bug is stopped once step 5 has shown the symptom gone, or when the run stops earlier: by its PID with its child processes, never by process name or port.
+When you start an app or a browser session to reproduce the bug, note its PID and URL. Stop both with their child processes after the checks of step 5, before step 7 removes the worktree, or as soon as the run stops earlier. Stop a process only when it descends from the recorded PID or its working directory is this worktree; when neither can be shown, leave it and report it. Never stop by process name or port alone.
 
 ### 4. Adversarial validation by subagent
 
@@ -66,7 +66,7 @@ gh pr create --draft --base <default-branch> --title "fix: <symptom>" --body "<b
 
 PR body structure: `## Bug` (original description), `## Root cause` (validated diagnosis), `## Fix` (what changed and why it's not a band-aid), `## Validation` (gates run, subagent verdict, the symptom before the fix and its absence after, or a statement that it could not be reproduced).
 
-Then clean up, only if step 2 created the worktree: leave it with `ExitWorktree` and `action: "keep"` (the branch is pushed), then `git worktree remove <path>` (never `--force`) and `git worktree prune`. A worktree the run did not create stays. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
+Then clean up, only if step 2 created the worktree. When the worktree holds a `.wt-project` file, removing it leaves its Docker containers and volumes running with no owner: first give the user the project name (line 1 of that file) and `./teardown-worktree.sh`, which deletes that data, and keep the worktree until they answer. Otherwise leave it with `ExitWorktree` and `action: "keep"` (the branch is pushed), then `git worktree remove <path>` (never `--force`) and `git worktree prune`. A worktree the run did not create stays. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
 
 Once the PR is merged, close the branch with [`references/closing.md`](references/closing.md).
 
