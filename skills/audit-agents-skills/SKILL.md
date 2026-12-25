@@ -63,7 +63,7 @@ jq -r 'select(.type=="user" and (.message.content|type)=="array") | .message.con
 
 Friction signals to count:
 - **Corrections after skill output** ("non", "plutôt", "tu as raté", "attention", "refais") — the skill's defaults are wrong.
-- **Repeated instructions across sessions** — anything the user must say every time belongs in the skill (gotcha or default).
+- **Repeated instructions across sessions** — anything the user must say every time belongs in the skill (the step it concerns, or a check).
 - **Immediate re-invocations** (same skill, ≤2 messages apart) — the first run missed context (args, base, PR#).
 - **Manual follow-up steps** after every run — a missing chaining/handoff.
 

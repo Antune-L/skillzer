@@ -57,6 +57,8 @@ When the page is a row of a database (the fetch shows a parent `collection://` d
 - **Slack** thread links: `slack_read_thread` (or `slack_read_channel` for channel links).
 - **GitHub** issues or PRs: `gh issue view <n> --comments` and `gh pr view <n> --comments`.
 - **PDF / docx**: read with the `Read` tool (`pages` for PDFs over 10 pages) or the matching skill.
+- **Large file** (long PDF, workbook, recording): skim it first (outline, sheet names, transcript), then read
+  in detail only the parts that matter. Cite the pages, ranges or timestamps read and list what was skipped.
 - **Pasted text**: copy it verbatim into the dossier, it is a primary source.
 
 ## Code
