@@ -34,5 +34,6 @@ node "$CF/delegate/run-agents.cjs" --harness <tool> --yes --packets <prompts> --
 
 - Exit 3 means that a reply is missing. Run the same command once more: it starts only the missing ones, and they count again. Then report the gap.
 - With more prompts than agents left, name those to run with one `--only <name>` each.
-- For the prompts of the dependency check, add `--read "$WORK/deps-src"`.
+- For the prompts of step 4, add `--read "$WORK/notes"`: it holds the threat model. For those of the dependency check, add a second `--read "$WORK/deps-src"`.
+- `<prompts>` and `<replies>` are the two directories that each step names, for example `$RUN/data/prompts` and `$RUN/data-results`.
 - Codex reviewers keep a shell. It cannot write or use the network, but it can read files outside the checkout. They can also start other agents: only their instructions forbid it. Write both in `limits`.

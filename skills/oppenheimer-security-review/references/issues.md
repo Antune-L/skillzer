@@ -6,7 +6,7 @@ Follow this when a person answers the table of a review, in the same thread or a
 
 | Answer | Do |
 |--------|----|
-| `issues SEC-3 SEC-5`, `issues critical high`, `issues all` | Create an issue for each finding named, and for no other. To name a row is not to answer its question: for one "To confirm" without a `decision`, ask its `question` first and create nothing. A group never includes a finding marked "Decide" that has no answer: ask its question again |
+| `issues SEC-3 SEC-5`, `issues critical high`, `issues all` | Create an issue for each finding named, and for no other. To name a row is not to answer its question: for one "To confirm" or "Decide" without a `decision`, ask its `question` first and create nothing. A group never includes a finding marked "Decide" that has no answer: ask its question again. It never includes one marked "Accept" either: name those that you left out |
 | `accept SEC-4 until 2027-03-31: <reason>` | Write it in `accepted.md` with their name, and set `status` to `accepted`. Ask for the reason or the date if one is missing |
 | `false alarm SEC-6: <reason>` | Same, without an end date, with the status `false_alarm` |
 | `fix SEC-7`, when the repository is public or local | Steps 1 to 3, then `render` instead of `create` (exit 4 of step 4) |
@@ -20,10 +20,11 @@ The issues are read by weaker agents that start on their own. They do what is wr
 ## 1. Prepare
 
 1. Read `STATE/state.json` of the repository that this thread reviewed. In a new thread, the numbers can belong to several repositories: if the answer names none and there is more than one `STATE`, ask which one. Prepare a fresh checkout with `prepare.mjs`: the code may have changed since the review. `RUN` is a new directory of `STATE/runs/`.
-2. Read the code of each finding again. If it is already fixed, or if the code does not show the flaw, say so and create nothing. A finding "To confirm" needs its `decision` first.
-3. Look for a fix already under way, by a person or another tool: `gh issue list --repo <owner/name> --state open --search "<file name>"` and `gh pr list --repo <owner/name> --state open --json number,title,files`. If there is one, show it and create nothing.
-4. Decide the split: one issue is one fix and one PR. Join findings that the same lines fix. Split above 5 files or 10 steps: each part becomes a finding of its own, with the next free number, so that each issue is followed alone.
-5. Two issues that change the same file would conflict. Create the most severe one. The other stays in the table, with "after #<number>" in `note`. Tell the person to send `issues SEC-<n>` again when the first fix is merged: it is then written from the new code.
+2. Read the code of each finding again. If it is already fixed, or if the code does not show the flaw, say so and create nothing. A finding "To confirm" or "Decide" needs its `decision` first.
+3. **List every other way to the same result**: search each caller of the code that the fix changes, each other function that writes the same data, and the tests and documents that describe the present behaviour. A path that the fix must cover goes in `steps`. A behaviour that it must keep goes in `read_first` and `do_not`. If the direction of the fix changes, correct `fix` in `state.json`, then have this row read again before you write the draft: `finalCheck.mjs plan` with `--only SEC-<n>`, as in `references/finalCheck.md`.
+4. Look for a fix already under way, by a person or another tool: `gh issue list --repo <owner/name> --state open --search "<file name>"` and `gh pr list --repo <owner/name> --state open --json number,title,files`. If there is one, show it and create nothing.
+5. Decide the split: one issue is one fix and one PR. Join findings that the same lines fix. Split above 5 files or 10 steps: each part becomes a finding of its own, with the next free number, so that each issue is followed alone.
+6. Two issues that change the same file would conflict. Create the most severe one. The other stays in the table, with "after #<number>" in `note`. Tell the person to send `issues SEC-<n>` again when the first fix is merged: it is then written from the new code.
 
 ## 2. Write the draft
 
@@ -77,7 +78,7 @@ Then rehearse the issue on a small model:
 node "$SKILL/scripts/issue.mjs" coldread --draft "$STATE/issues/SEC-7.json" --checkout "$WORK/checkout" --out "$STATE/issues/SEC-7.coldread-1.md"
 ```
 
-Start one reviewer as in step 3 of `SKILL.md`, on the smallest model of your provider (`haiku` in Claude Code), with the data line `=== REVIEW DATA ===`. With `references/runner.md`, add `--only SEC-7.coldread-1`. Read its reply:
+Start one reviewer as in step 3 of `SKILL.md`, on the smallest model of your provider (`haiku` in Claude Code), with the data line `=== REVIEW DATA ===`, and save the reply in `$STATE/issues/replies/`. With `references/runner.md`, add `--only SEC-7.coldread-1`. Read its reply:
 
 - `questions`, `other_files`, `findings` — correct the draft for each one that the code confirms
 - `guesses` — write the answer in the issue, unless a file of `read_first` already shows it

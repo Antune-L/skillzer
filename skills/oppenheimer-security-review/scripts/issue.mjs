@@ -3,6 +3,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { countLines, openCheckout } from "./checkout.mjs";
+import { SEVERITIES } from "./proof.mjs";
+import { DATA_LINE, PRIVATE_FILE_MODE, isText, listOf } from "./replies.mjs";
 import { hasKnownKey, holdsSecret, MASK } from "./secretPatterns.mjs";
 
 const MAX_STEPS = 10;
@@ -11,7 +13,6 @@ const MAX_TITLE_LENGTH = 90;
 const MAX_BODY_LENGTH = 60_000;
 const MAX_ISSUES = 1000;
 const MAX_BUFFER = 256 * 1024 * 1024;
-const PRIVATE_FILE_MODE = 0o600;
 const EXIT_REJECTED = 3;
 const EXIT_PUBLIC_REPOSITORY = 4;
 const ZERO_WIDTH_SPACE = "\u200b";
@@ -29,7 +30,6 @@ const WORKSPACE_OPTION = /\s(?:-w|-ws|--workspaces?|--prefix|--filter|-F|-C|--cw
 const CHAINED_COMMAND = /[;&|<>`\n]|\$\(/;
 const VAGUE = /\b(etc|tbd|todo|somehow|appropriate(?:ly)?|properly|as needed|if needed|if necessary|and so on|correctement|appropriée?s?|si besoin|si nécessaire|au besoin|à définir|et ainsi de suite)(?![\p{L}\p{N}])/iu;
 const ACTIONS = ["edit", "create", "delete"];
-const SEVERITIES = ["critical", "high", "medium", "low"];
 const USAGE = `Usage: node issue.mjs <command> --draft <file.json> --checkout <dir> [options]
   check                      list what makes the draft ambiguous or wrong
   render    --out <file>     write the same instructions for an agent that must publish nothing
@@ -88,6 +88,8 @@ const COLD_READ = `You are about to implement one GitHub issue, but this is a re
 
 Read the issue below the line, then read the files that it names in the repository. Find every place where you would have to guess. Do not fill a gap with your own idea: report it.
 
+Then search the repository for every other caller of the code that the steps change, for every other path to the same result, and for the tests and documents that describe the present behaviour. Report in "findings" a path that stays unfixed, and a behaviour that the steps break.
+
 Reply with one JSON object and no other text:
 {"edits":[{"file":"path","change":"what you would do, in one sentence"}],"questions":["what the issue does not say and you need"],"guesses":["what you would assume"],"other_files":["path of a file that must change but is not in the steps"],"findings":["a step that does not match the code, or that would break something, with file:line"]}`;
 
@@ -100,8 +102,6 @@ const required = (name) => {
   if (!values[name]) throw new Error(`--${name} is missing\n${USAGE}`);
   return values[name];
 };
-const isText = (value) => typeof value === "string" && value.trim() !== "";
-const listOf = (value) => (Array.isArray(value) ? value : []);
 const countOf = (text, part) => text.split(part).length - 1;
 const gh = (...args) => execFileSync("gh", args, { encoding: "utf8", maxBuffer: MAX_BUFFER });
 
@@ -352,7 +352,7 @@ const run = () => {
   }
   if (command === "check") console.log("ok");
   if (command === "render") writeFileSync(required("out"), render(draft, checkout, { isPrivate: true }), { mode: PRIVATE_FILE_MODE });
-  if (command === "coldread") writeFileSync(required("out"), `${COLD_READ}\n\n=== REVIEW DATA ===\n${render(draft, checkout)}`, { mode: PRIVATE_FILE_MODE });
+  if (command === "coldread") writeFileSync(required("out"), `${COLD_READ}\n\n${DATA_LINE}\n${render(draft, checkout)}`, { mode: PRIVATE_FILE_MODE });
   if (command === "create") create(draft, checkout);
 };
 

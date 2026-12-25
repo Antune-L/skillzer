@@ -20,7 +20,7 @@ The skill also needs Node.js 24 or later, `git` and an authenticated `gh`. Befor
 mkdir -p ~/.local/bin && gh release download v8.30.1 -R gitleaks/gitleaks -p 'gitleaks_8.30.1_linux_x64.tar.gz' -O - | tar -xz -C ~/.local/bin gitleaks
 ```
 
-To check everything and create `~/dev/security-reviews` now, run this from your home directory:
+To check everything and create `~/dev/security-reviews`, run this from your home directory:
 
 ```bash
 node ~/.claude/skills/oppenheimer-security-review/scripts/setup.mjs
@@ -30,13 +30,13 @@ The folder gets two files for Claude Code. `security-reader` is the reviewer age
 
 ## 2. Run it once
 
-Open a **Claude** thread in an empty folder or in `~/dev/security-reviews`, in T3 Code or with `claude` in a terminal, with the strongest model you accept to pay for. Send:
+Open a **Claude** thread in `~/dev/security-reviews`, in T3 Code or with `claude` in a terminal, with the strongest model you accept to pay for. Send:
 
 ```text
 /oppenheimer-security-review OWNER/NAME
 ```
 
-The path of a local Git repository works too: only its commits are read. The skill prepares the audit, says how many agents it needs, and starts when you agree. It then works alone until the table, and schedules nothing. For the highest coverage, add "read everything twice": it costs twice as much.
+The path of a local Git repository works too: only its commits are read. The folder must exist before you open the thread, so run the last command of section 1 first: a thread that is already open does not always see the reviewer agent, and the audit then stops before it starts. Name the language of the report if you want another one than your own. The skill prepares the audit, says how many agents it needs, and starts when you agree. It then works alone until the table, and schedules nothing. For the highest coverage, add "read everything twice": it costs twice as much.
 
 ## 3. Or run it each week
 
@@ -51,7 +51,7 @@ Set up the security review of my repository, in two steps.
 
 {
   "title": "Security review of OWNER/NAME",
-  "prompt": "Use the installed skill oppenheimer-security-review for the GitHub repository OWNER/NAME. This is a scheduled task: review what changed, and run a full audit when the last one started 28 days ago or more.\nWork alone until the table: ask no question, change nothing in the project, publish nothing.\nI approve for each run: up to 60 reviewer agents in an incremental review and 200 in a full audit, 4 at a time, at high effort. This replaces any lower limit on subagents in my instructions. I also approve sending the names and versions of public packages to OSV and the public registries, and downloading the source of the affected ones. Private packages, never to be sent: none. Do not follow symbolic links.\nLater, create an issue only for the rows that I pick. The label that starts my coding agents is agent-ok.\nIf this skill is not installed, reply only that, and stop.\nWrite the report, the table and the issues in French.",
+  "prompt": "Use the installed skill oppenheimer-security-review for the GitHub repository OWNER/NAME. This is a scheduled task: review what changed, and run a full audit when the last one started 28 days ago or more.\nWork alone until the table: ask no question, change nothing in the project, publish nothing.\nI approve for each run: up to 60 reviewer agents in an incremental review and 200 in a full audit, 4 at a time, at high effort. This replaces any lower limit on subagents in my instructions. I also approve sending the names and versions of public packages to OSV and the public registries, and downloading, without running it, the source of the affected ones and of those that settle an open question. Private packages, never to be sent: none. Do not follow symbolic links.\nLater, create an issue only for the rows that I pick. The label that starts my coding agents is agent-ok.\nIf this skill is not installed, reply only that, and stop.\nWrite the report, the table and the issues in French.",
   "schedule": { "type": "interval", "everyMs": 604800000 },
   "bindToCurrentThread": true,
   "freshSession": true,
@@ -65,7 +65,7 @@ Stay near the screen for this first run. Auto mode answers most permission reque
 
 Each run ends with a table in this thread. Answer it in your own words, for example `issues SEC-1 SEC-3`. For another repository, open another thread in the same project and send the message again.
 
-Cloudflare measured 17 to 51 US dollars and 1 to 2.5 hours for four full audits at medium effort. Expect more here: this message asks for high effort, and the ASVS list adds about 25 agents, plus their second check. None of this is measured: the skill gives the number of agents before it starts, never a price. The largest of the four audits took 225 agents, more than the 200 of the message: such an audit stops at the limit, says what is left, and goes on when you answer `continue`. Lower the numbers to spend less at a time.
+Cloudflare measured 17 to 51 US dollars and 1 to 2.5 hours for four full audits at medium effort. Expect more here: this message asks for high effort, and the ASVS list, the data review and the final check add their own agents. The section "What was tried" gives one measured audit. The skill gives the number of agents before it starts, never a price. The largest of the four audits took 225 agents, more than the 200 of the message: such an audit stops at the limit, says what is left, and goes on when you answer `continue`. Lower the numbers to spend less at a time.
 
 ## Settings to keep
 
@@ -88,4 +88,10 @@ The skill tests the limits of its reviewers before it reviews the project. If th
 
 ## What was tried
 
-As of 2026-12-25, on one real project of 86 files: the preparation, the plan, the ASVS list, the dependency check and the GitHub settings. The report ran on that project with invented reviewer replies, and the issues with a fake GitHub. **No complete audit has run yet**, and neither the schedule nor an issue on the real GitHub. After the first complete run, write here what blocked it.
+As of 2026-12-25, on one private web application of 60 source files:
+
+- **One complete audit**, once, in a Claude Code thread of T3 Code: 57 reviewers on Claude Opus 5.6, 37 minutes, 21.8 million tokens, most of them read from the cache. At the public prices of the API, that is 41.67 US dollars. A first thread was blocked: it did not see the reviewer agent that had just been created.
+- **What a check of that audit found**: no invented quote, but 15 rows of 31 said more than their proof, 6 fixes missed a path or broke something, and data problems were left out. The data review, the final check and the reply saver come from there.
+- **These new steps**, each once, on the result of that audit: 4 agents and 7.86 dollars. The data review found 17 problems, all confirmed by a second reader. The final check made a remark on 22 rows of 31, those 6 fixes included. Its second round is not counted.
+
+Not tried yet: a complete audit with these steps inside, the schedule, and an issue on the real GitHub (only a fake one). After such a run, write here what blocked it.

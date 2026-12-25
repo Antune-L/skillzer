@@ -1,13 +1,12 @@
 import { execFile } from "node:child_process";
-import { renameSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs, promisify } from "node:util";
+import { writePrivate } from "./replies.mjs";
 import { maskKnownKeys } from "./secretPatterns.mjs";
 
 const run = promisify(execFile);
 const MAX_BUFFER = 256 * 1024 * 1024;
 const TIMEOUT_MS = 30_000;
-const PRIVATE_FILE_MODE = 0o600;
 const EXIT_INCOMPLETE = 3;
 const PAGE = "per_page=100";
 const GITHUB_SLUG = /^[\w.-]+\/[\w.-]+$/;
@@ -72,9 +71,7 @@ if (repository.status !== STATUS.read) {
 }
 const others = await Promise.all(otherChecks.map((check) => read(check, repository.value.default_branch)));
 const checks = [repository, ...others];
-const path = resolve(values.out);
-writeFileSync(`${path}.tmp`, maskKnownKeys(`${JSON.stringify({ repo: values.repo, readAt: new Date().toISOString(), checks }, null, 2)}\n`), { mode: PRIVATE_FILE_MODE });
-renameSync(`${path}.tmp`, path);
+writePrivate(resolve(values.out), maskKnownKeys(`${JSON.stringify({ repo: values.repo, readAt: new Date().toISOString(), checks }, null, 2)}\n`));
 for (const { name, status, reason, value } of checks) {
   const detail = status === STATUS.read ? JSON.stringify(value) : reason;
   console.log(maskKnownKeys(`${name}: ${status}, ${detail}`));
