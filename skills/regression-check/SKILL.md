@@ -57,7 +57,8 @@ For each changed symbol, find ALL consumers. Use the most precise source availab
    - LSP "find references" on the changed symbol when available.
    - Or run the project's typecheck (`tsc --noEmit` / the `typecheck` script from `package.json`)
      after the change — every consumer broken by a signature/shape change surfaces as an error
-     with file:line. This is the ground truth for TS projects.
+     with file:line. This is the ground truth for TS projects. Run it through the `heavy-check`
+     skill when it is installed.
 3. **Grep fallback** — only when neither is available, or to catch non-TS references
    (route strings, config, docs):
 

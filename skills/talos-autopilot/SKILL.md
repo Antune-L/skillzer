@@ -54,6 +54,7 @@ In `full` mode a PR merges only when **all** hold: an independent verifier (fres
 ## 4. Queues
 
 - One owner agent per PR, branched off the base, never stacked unless one builds on another.
+- Owners work in parallel, their heavy checks do not: one typecheck, whole-package lint, test suite or build at a time on the machine, through the `heavy-check` skill when it is installed. Put this rule and the script path in every owner's brief.
 - Batch related items under one coordinator before fanning out: a burst of similar reports often has one root cause, and one agent per report duplicates fixes.
 - A full verifier panel runs once per PR at the code-ready head; a rebase or minor fix gets one verifier. A wording-only change after verification gets one light check: an independent verifier confirms that the diff from the verified sha to the new head touches only text no test or code reads, and its verdict names the new head sha. The merge gate in §3 always applies to the final head.
 - After each merge, close the item with [references/closing.md](references/closing.md) when the Grant includes deleting own merged branches; otherwise list its commands in the morning report.

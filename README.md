@@ -33,6 +33,7 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `audit-agents-skills` | Scores skills and agents against best practices. |
 | `coding-convention` | Applies naming, placement and React conventions. |
 | `daedalus-setup-worktree` | Makes a git worktree runnable in isolation, with its own ports. |
+| `heavy-check` | Runs typechecks, test suites and builds one at a time per machine. |
 | `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
 | `hermes-feature` | Builds one feature with design before code, reuse first and a fixed finish order. |
 | `minos-pr-feedback` | Triages PR review comments, fixes the relevant ones and resolves threads. |
@@ -65,6 +66,7 @@ npx skills add Antune-L/skillzer/skills/athena-analysis
 npx skills add Antune-L/skillzer/skills/audit-agents-skills
 npx skills add Antune-L/skillzer/skills/coding-convention
 npx skills add Antune-L/skillzer/skills/daedalus-setup-worktree
+npx skills add Antune-L/skillzer/skills/heavy-check
 npx skills add Antune-L/skillzer/skills/hephaestus-correct
 npx skills add Antune-L/skillzer/skills/hermes-feature
 npx skills add Antune-L/skillzer/skills/minos-pr-feedback
