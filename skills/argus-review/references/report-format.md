@@ -13,6 +13,7 @@ Template for Argus's final output. Verdict + confidence header, per-section find
 **Intent access:** <source references each role received, or no access. Record any exposure or source gaps.>
 **Coverage:** <one line per top-level dir in the diff with its file count and finding count — e.g. `apps/server 14 files · 6 findings — apps/mobile 12 files · 0 findings`. Scope comes from the FILE LIST, never from the PR title/description; a dir with many files and zero findings is a visible fact the user can challenge, not a silent implication of "clean" (real misses clustered exactly in the zero-finding dirs of two audited PRs).>
 **Coverage trace:** <only when shared surfaces are affected: relevant consumers and scenarios from reviewer `notes[]`, each marked `static`, `executed`, or `unknown/not run`, with path or command references; no arbitrary consumer cap>
+**Project checks:** <typecheck, lint, tests: passed or failed at <sha> per CI or the caller | not verified. Local report only.>
 **Unverified:** <consolidated unresolved gaps from `notes[]`; omit when none>
 **Open questions:** <at most 2 useful unresolved questions from `notes[]`; omit when none; outside findings, counts, and verdict>
 
