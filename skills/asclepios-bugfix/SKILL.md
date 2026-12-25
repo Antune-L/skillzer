@@ -30,7 +30,7 @@ Reproduce or locate the defect before any fix. Use `systematic-debugging` when i
 
 If the bug cannot be reproduced or located with confidence (first check whether the user's repro depends on uncommitted local changes), stop and report findings to the user instead of guessing.
 
-When you start an app or a browser session to reproduce the bug, note its PID and URL. Stop both with their child processes after the checks of step 5, before step 7 removes the worktree, or as soon as the run stops earlier. Stop a process only when it descends from the recorded PID or its working directory is this worktree; when neither can be shown, leave it and report it. Never stop by process name or port alone.
+When you start an app or a browser session to reproduce the bug, note its PID and URL. Stop both with their child processes after the checks of step 5, before step 7 removes the worktree, or as soon as the run stops earlier. Stop only the recorded process, after checking that its PID still runs the command you started, and its verified descendants. A matching working directory does not prove ownership: other agents can share the worktree. Leave an uncertain process running and report it. Never stop by process name or port alone.
 
 ### 4. Adversarial validation by subagent
 
