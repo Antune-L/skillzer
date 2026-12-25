@@ -25,7 +25,8 @@ python3 <skill-dir>/scripts/heavyCheck.py --need-mb 1024 --wait 60 -- <command> 
 - For a compound command, wrap a shell: `-- bash -c '<commands>'`.
 - Raise `--need-mb` when the check is known to need more memory.
 - The wait counts in the shell tool's time limit (2 minutes by default in Claude Code). When the wait plus the run can exceed it, run in the background, where a longer `--wait` is safe.
-- When the command ends, the script stops any process it left behind.
+- When the command ends, the script stops what is left of its process group. A process that changed group or session survives.
+- `JALON_CHECK_LOCK_HELD` in the environment, whatever its value, skips the lock and the memory check. The script sets it for nested calls: never export it yourself.
 
 ## Read the result
 
@@ -44,6 +45,6 @@ When the script itself cannot run (no Python 3.8 or later, Windows without WSL),
 
 ## Gotchas
 
-- **A runner killed with SIGKILL cannot stop its command.** The command goes on and normally keeps the lock until it ends. A process that starts its own session also escapes the cleanup. Find it by its working directory before stopping anything.
+- **A runner killed with SIGKILL cannot stop its command.** The command goes on and normally keeps the lock until it ends. Confirm that an orphan comes from your run before stopping it.
 - **The lock belongs to a user account**: agents running under another account or in a container do not share it.
 - **Free memory is lower than `free` shows when agents run in a memory-limited control group (cgroup).** The script reads the limits of its own group and its parents. On macOS it cannot read memory and only applies the lock.
