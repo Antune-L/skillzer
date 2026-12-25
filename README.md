@@ -38,6 +38,7 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `minos-pr-feedback` | Triages PR review comments, fixes the relevant ones and resolves threads. |
 | `mnemosyne-recall` | Rebuilds context from past sessions and finds repeated corrections. |
 | `mockup-fidelity-review` | Compares a rendered screen with its mockup. |
+| `oppenheimer-security-review` | Audits the security of a whole repository, once or on a schedule, and turns the findings you pick into issues. |
 | `prd` | Writes a PRD as JSON and renders it to HTML. |
 | `regression-check` | Finds the consumers of changed code and flags breakage. |
 | `simplifier` | Simplifies recently modified code without changing its behavior. |
@@ -70,6 +71,7 @@ npx skills add Antune-L/skillzer/skills/hermes-feature
 npx skills add Antune-L/skillzer/skills/minos-pr-feedback
 npx skills add Antune-L/skillzer/skills/mnemosyne-recall
 npx skills add Antune-L/skillzer/skills/mockup-fidelity-review
+npx skills add Antune-L/skillzer/skills/oppenheimer-security-review
 npx skills add Antune-L/skillzer/skills/prd
 npx skills add Antune-L/skillzer/skills/regression-check
 npx skills add Antune-L/skillzer/skills/simplifier
@@ -96,6 +98,7 @@ See [`CLAUDE.md`](./CLAUDE.md) for more on writing effective skills and project 
 ## References
 
 - **ariadne-verification**, **hephaestus-correct**, **talos-autopilot** and **mnemosyne-recall** adapt patterns from Lauren Tan's [Pstack](https://github.com/cursor/plugins/tree/main/pstack) (`create-verification-skill`, `maintain-verification-skill`, `correct`, the autopilot playbooks and overnight guide, `recall`), with merge-gate ideas from [TStack](https://github.com/t3dotgg/tstack) `full-send` and `sol-loop`. Pstack is MIT licensed, Copyright (c) 2026 Lauren Tan; these skills are rewritten, not copied.
+- **oppenheimer-security-review** drives Cloudflare's [security-audit](https://github.com/cloudflare/security-audit-skill) skill, which you install separately, and adds the [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS) list, a check of each quoted line and the issues. Its [`setup.md`](./skills/oppenheimer-security-review/references/setup.md) gives the install commands.
 - **prd** was enhanced by [Westerbay](https://github.com/Westerbay). Thank you for the contribution!
 - **audit-agents-skills** is built on top of [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) combined with best practices shared by [an Anthropic engineer](https://x.com/trq212/status/2033949937936085378), summarized in our own words in `SKILLS-BEST-PRACTICES.md`.
 - **simplifier** is adapted from Anthropic's `code-simplifier` agent in [claude-plugins-official](https://github.com/anthropics/claude-plugins-official). That folder alone is under the Apache License 2.0; see its `LICENSE` and `NOTICE.md`.
