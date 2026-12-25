@@ -44,14 +44,14 @@ Launch a read-only subagent in a fresh context with the full diagnosis, the abso
 - Apply the minimal fix per `coding-convention`. No band-aid fixes, no unrelated cleanups.
 - Run the `simplifier` skill on modified files.
 - Run a regression check (`regression-check` skill) on the changed symbols.
-- In a fresh worktree, install dependencies and run code generation first (a stale generated client produces phantom type errors). Run typecheck + lint from `package.json` scripts on modified files, then the tests related to the modified files (not the full suite); fix failures with minimal diff. Send each check's output to a log file outside the repo, keep its exit code, and search the log instead of piping the check through `tail`, `head` or `grep` and running it again. A passing result, including one from `simplifier` or `regression-check`, stays valid for the same scope and command until something it covers changes: any edit in the package or in a package it imports, dependencies, generated files, configuration or the base commit.
+- In a fresh worktree, install dependencies and run code generation first (a stale generated client produces phantom type errors). Run typecheck + lint from `package.json` scripts on modified files, then the tests related to the modified files (not the full suite); fix failures with minimal diff. Send each check's output to its own private log file outside the repo (standard output and errors; never publish it raw), keep its exit code, and search the log instead of piping the check through `tail`, `head` or `grep` and running it again. A passing result, including one from `simplifier` or `regression-check`, is reused only for the same command and scope, while everything it depends on is unchanged: the code checked, the packages it imports, directly or not, the consumers it examined, dependencies, generated files, configuration and base commit. In doubt, run it again.
 - Do not add tests unless the user asked; report any critical failure path left without a test and propose the smallest test for it.
 - Show the symptom before the fix and its absence after. If you could not reproduce it, say so in the PR.
 
 ### 6. Commit & push
 
 - Commit with a conventional message (`fix: <symptom> — <one-line cause>`). NEVER use `--no-verify`; if pre-commit hooks are slow, raise the Bash timeout (some repos need up to 600s).
-- **Pre-push review**: run the `argus-review` skill in light mode (its default) on the branch. Fix `critical` and `warning` findings (amend or follow-up commit), ignore nits, then rerun the checks of step 5 once. Do NOT use `--post` — the PR doesn't exist yet.
+- **Pre-push review**: run the `argus-review` skill in light mode (its default) on the branch. Fix `critical` and `warning` findings (amend or follow-up commit), ignore nits, then rerun once each check of step 5 those fixes invalidate. Do NOT use `--post` — the PR doesn't exist yet.
 - `git push -u origin <branch>`.
 
 ### 7. Draft PR + cleanup
