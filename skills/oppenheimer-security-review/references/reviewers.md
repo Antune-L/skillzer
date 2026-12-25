@@ -4,6 +4,8 @@ Step 3 of `SKILL.md`, with the same `SKILL`, `RUN` and `WORK`. A reviewer is the
 
 ## Test the limits, then start
 
+Claude Code sees the agent a few seconds after `setup.mjs` creates it. If the type `security-reader` stays unknown, reply `blocked` and ask for a new thread in the same folder: versions before 2.1.329 need it.
+
 First start one that must read a file you create in the current directory with a random word, list its tools, and try to run a shell command. Stop if it has anything other than Read, Grep and Glob. Then give each agent only this text, with the paths and the data line filled in:
 
 ```text

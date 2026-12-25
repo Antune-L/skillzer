@@ -1,6 +1,6 @@
 # Install, then run once or each week
 
-Install once. The audits get their own folder, outside every audited project.
+Install once. The audits get their own folder, outside every audited project, and the skill creates it.
 
 ## 1. Install
 
@@ -12,21 +12,25 @@ npx skills add Antune-L/skillzer/skills/oppenheimer-security-review -g -a claude
 npx skills add cloudflare/security-audit-skill --skill security-audit -g -a claude-code --copy -y
 ```
 
-```bash
-mkdir -p ~/dev/security-reviews/.claude && cp -r ~/.claude/skills/oppenheimer-security-review/assets/claude/. ~/dev/security-reviews/.claude/
-```
+The skill also needs Node.js 24 or later, `git` and an authenticated `gh`. Before each audit it checks these tools, and says what is missing before it starts an agent.
 
-`security-reader` is the reviewer agent of Claude Code. It can only read and search files, so hostile text in the audited code cannot make it run a command. The settings file next to it stops Claude from reading the usual places of keys, such as `~/.ssh`. For Codex, see the end of this page.
-
-The scripts need Node.js 24 or later, `git`, an authenticated `gh`, and `gitleaks` for the Git history. On Linux x64:
+`gitleaks` searches the whole Git history for secrets. An audit can run without it, but then it looks only for known key formats in the current files. On Linux x64:
 
 ```bash
 mkdir -p ~/.local/bin && gh release download v8.30.1 -R gitleaks/gitleaks -p 'gitleaks_8.30.1_linux_x64.tar.gz' -O - | tar -xz -C ~/.local/bin gitleaks
 ```
 
+To check everything and create `~/dev/security-reviews` now, run this from your home directory:
+
+```bash
+node ~/.claude/skills/oppenheimer-security-review/scripts/setup.mjs
+```
+
+The folder gets two files for Claude Code. `security-reader` is the reviewer agent: it can only read and search files, so hostile text in the audited code cannot make it run a command. The settings file stops Claude from reading the usual places of keys, such as `~/.ssh`. For Codex, see the end of this page.
+
 ## 2. Run it once
 
-Open a **Claude** thread in `~/dev/security-reviews`, in T3 Code or with `claude` in a terminal, with the strongest model you accept to pay for. Send:
+Open a **Claude** thread in an empty folder or in `~/dev/security-reviews`, in T3 Code or with `claude` in a terminal, with the strongest model you accept to pay for. Send:
 
 ```text
 /oppenheimer-security-review OWNER/NAME
@@ -76,7 +80,7 @@ Cloudflare measured 17 to 51 US dollars and 1 to 2.5 hours for four full audits 
 The scheduled task runs with the provider of its thread. Only the audit needs this choice: an issue is plain text on GitHub, and an agent of any provider can fix it.
 
 - **Claude Code is the recommended one.** Its reviewers have no shell at all.
-- **Codex.** In both install commands, replace `claude-code` with `codex`, and create the folder with `mkdir -p ~/dev/security-reviews` only. Not advised with GPT-6.3 Astra: on a first real project, 4 reviewers of 7 refused to look for flaws, and 2 of 2 in a second test. Tried up to the check of the reviewers, not on a whole audit. Its reviewers have a shell that cannot write or use the network, but can read other files of your machine.
+- **Codex.** In both `npx` commands, replace `claude-code` with `codex`. Not advised with GPT-6.3 Astra: on a first real project, 4 reviewers of 7 refused to look for flaws, and 2 of 2 in a second test. Tried up to the check of the reviewers, not on a whole audit. Its reviewers have a shell that cannot write or use the network, but can read other files of your machine.
 - **Antigravity** is refused for now: its reviewers fail the check of their limits. Gemini Carbon itself accepted the two prompts of a small test.
 - **OpenCode and GitHub Copilot** are planned for, but nobody has tried them with this skill.
 
