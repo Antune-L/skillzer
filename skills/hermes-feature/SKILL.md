@@ -30,6 +30,10 @@ description: "When the user asks for one feature outside a milestone that needs 
 7. **Report** in at most 6 lines: the outcome, the checks actually run and every skipped step with its reason. The design choice, the worktree path and branch, the diff size (`git diff --shortstat origin/<base>`) and the full check list go in the pull request body when one exists. Do not commit or push unless the user asked. Open a pull request only when asked, with `gh pr create` when the host's pull request tool fails on GitHub authentication. Never merge without permission.
 8. **After a merge** (yours with permission, or one the user reports), close the branch with [`references/closing.md`](references/closing.md).
 
+## Heavy checks
+
+When the `heavy-check` skill is installed, run every typecheck, whole-package lint, test suite and build through its script, including those `simplifier` and `regression-check` start. Give parallel workers the script path.
+
 ## Delegation
 
 When you delegate part of the work, give the worker the file paths, the named data shape and the success criteria, and paste the rules that apply into the prompt: the worker does not see this skill. The scope of the brief is the ceiling, not the floor. Ask for the pull request URL and a report of at most 6 lines; the rest goes in the pull request body. Give parallel workers disjoint files: renames and edits of shared files stay with you. Argus and the final report stay with you: if the worker could not run argus-review, run it yourself on the branch before reporting. When a screen changed, replay its main path in the browser yourself before calling the pull request verified.

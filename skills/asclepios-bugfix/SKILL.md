@@ -47,6 +47,7 @@ Launch a read-only subagent in a fresh context with the full diagnosis, the abso
 - In a fresh worktree, install dependencies and run code generation first (a stale generated client produces phantom type errors). Run typecheck + lint from `package.json` scripts on modified files, then the tests related to the modified files (not the full suite); fix failures with minimal diff.
 - Do not add tests unless the user asked; report any critical failure path left without a test and propose the smallest test for it.
 - Show the symptom before the fix and its absence after. If you could not reproduce it, say so in the PR.
+- When the `heavy-check` skill is installed, run every typecheck, whole-package lint, test suite and build through its script, including those `simplifier` and `regression-check` start.
 
 ### 6. Commit & push
 
