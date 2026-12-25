@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0](https://github.com/Antune-L/skillzer/compare/v1.2.0...v1.3.0) (2026-12-25)
+
+
+### New
+
+* **skills:** add oppenheimer-security-review ([#24](https://github.com/Antune-L/skillzer/issues/24)) ([17e5626](https://github.com/Antune-L/skillzer/commit/17e56269dadea2166612f980367fd1c2dcba3210))
+* **skills:** heavy-check runs typechecks, tests and builds one at a time per machine ([#19](https://github.com/Antune-L/skillzer/issues/19)) ([d09ce89](https://github.com/Antune-L/skillzer/commit/d09ce897c534357982163d6cf11d6498404f5071))
+
 ## [1.2.0](https://github.com/Antune-L/skillzer/compare/v1.1.2...v1.2.0) (2026-12-15)
 
 

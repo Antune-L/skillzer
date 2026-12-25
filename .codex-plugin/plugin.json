@@ -1,6 +1,6 @@
 {
   "name": "skillzer",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Workflow skills for coding agents: analysis, bug fix to draft PR, review, verification and unattended runs.",
   "skills": "./skills/"
 }
