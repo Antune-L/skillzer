@@ -72,6 +72,7 @@ Per-reviewer methodology: [`references/dimensions.md`](references/dimensions.md)
 1. **Resolve scope** — depth, base, branch/staged, `--post`. Verify the branch exists; `git fetch origin <branch>` for remote branches.
 2. **Create the scratch dir, pre-compute the diff once to a file** — reviewers read the file; the parent never holds the patch (only the `--stat`):
    - `ARGUS_TMP=$(mktemp -d "${TMPDIR:-/tmp}/argus.XXXXXX")` — unique per run; echo the path and **carry it literally into every later command** (env doesn't persist across Bash calls).
+   - Reviewed revision: `git rev-parse <branch>`, or `git write-tree` for `--staged`. Carry the id into every envelope.
    - File list: `git diff --stat <base>...<branch>` (or `--cached --stat`).
    - Full patch: `git diff <base>...<branch> > "$ARGUS_TMP/diff.patch"` — redirect straight to the file, never echo the patch.
    - **Strip ignored paths** (generated/lock/snapshot — exclude pathspecs per mechanical-checks.md ignore list). State what was dropped.

@@ -49,13 +49,16 @@ FIRST, read these files:
 
 Never run a typecheck, a linter, a build, a dependency install, a dev server or a
 whole test suite. One test file, or one short temporary test or script written outside
-the repository, may settle a finding, on the reviewed code only: for a branch, the
-reviewed commit is checked out and `git status --porcelain` is empty; for a staged
-review, there is no unstaged or untracked change. Otherwise use static evidence.
+the repository, may settle a finding, on the reviewed code only. Just before running it:
+for a branch, `git rev-parse HEAD` equals the reviewed revision and
+`git status --porcelain` is empty; for a staged review, `git write-tree` equals the
+reviewed revision and there is no unstaged or untracked change. Otherwise use static
+evidence.
 
 Scope:
 - Repository (absolute path): <path>
 - Base: <base-branch>  Branch: <branch-name>
+- Reviewed revision: <commit id, or staged tree id from git write-tree>
 - Reviewer section under verification: <section>
 
 Intent sources (AUTHORITATIVE for judging "intentional" — do not invent intent):
