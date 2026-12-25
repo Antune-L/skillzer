@@ -48,8 +48,10 @@ FIRST, read these files:
    when present); working-tree files are for unchanged context only.
 
 Never run a typecheck, a linter, a build, a dependency install, a dev server or a
-whole test suite. When no branch-side snapshot dir exists (the working tree is on the
-reviewed branch) and git status shows no unstaged change, one test file or one short script that settles a finding is allowed.
+whole test suite. One test file, or one short temporary test or script written outside
+the repository, may settle a finding, on the reviewed code only: for a branch, the
+reviewed commit is checked out and `git status --porcelain` is empty; for a staged
+review, there is no unstaged or untracked change. Otherwise use static evidence.
 
 Scope:
 - Repository (absolute path): <path>
