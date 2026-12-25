@@ -30,6 +30,8 @@ Reproduce or locate the defect before any fix. Use `systematic-debugging` when i
 
 If the bug cannot be reproduced or located with confidence (first check whether the user's repro depends on uncommitted local changes), stop and report findings to the user instead of guessing.
 
+An app or browser session started to reproduce the bug is stopped once step 5 has shown the symptom gone, or when the run stops earlier: by its PID with its child processes, never by process name or port.
+
 ### 4. Adversarial validation by subagent
 
 Launch a read-only subagent in a fresh context with the full diagnosis, the absolute worktree path (otherwise it reads the main checkout) and this mandate:
