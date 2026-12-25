@@ -26,7 +26,8 @@ delegation tool with [`references/budget.md`](references/budget.md#models).
 
 After intake, announce in one line the size, `N calls + up to <10-N> reserved` (targeted
 exploration, re-review), and the model/effort per role; the report states the actual count. A
-request without repository claims can omit explorers.
+request without repository claims can omit explorers. Then stay quiet until the verdict: a subagent
+result gets no progress message unless it blocks the run or corrects something already said.
 
 | Size | When | Explorers | Analysts | Reviewers | Initial total |
 | --- | --- | --- | --- | --- | --- |
@@ -162,7 +163,7 @@ rules apply to code, not to this report). Write `$ATHENA_TMP/report.md` with the
 [`references/prompts.md`](references/prompts.md#report-template), then copy the scratch dir to a
 durable place: `<project root>/plans/athena/<YYYY-MM-DD>-<slug>/` when `plans/` is git-ignored
 (`git check-ignore -q plans/` succeeds) or the project root is not itself a git repository;
-otherwise keep it in the scratch dir and say it is temporary. Give the durable path in chat.
+otherwise to `~/.local/share/athena/<repo name>/<YYYY-MM-DD>-<slug>/`. Give the durable path in chat.
 
 **The chat answer stands alone**: a 6-8 line summary (problem, recommendation, what changed after
 review, key risk), then the questions, then the verdict, then the report path. A bare link is not a
