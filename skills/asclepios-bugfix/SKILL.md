@@ -44,7 +44,7 @@ Launch a read-only subagent in a fresh context with the full diagnosis, the abso
 - Apply the minimal fix per `coding-convention`. No band-aid fixes, no unrelated cleanups.
 - Run the `simplifier` skill on modified files.
 - Run a regression check (`regression-check` skill) on the changed symbols.
-- In a fresh worktree, install dependencies and run code generation first (a stale generated client produces phantom type errors). Run typecheck + lint from `package.json` scripts on modified files, then the tests related to the modified files (not the full suite); fix failures with minimal diff.
+- In a fresh worktree, install dependencies and run code generation first (a stale generated client produces phantom type errors). Run typecheck + lint from `package.json` scripts on modified files, then the tests related to the modified files (not the full suite); fix failures with minimal diff. Send each check's output to a log file outside the repo, keep its exit code, and search the log instead of piping the check through `tail`, `head` or `grep` and running it again. A passing result, including one from `simplifier` or `regression-check`, stays valid for the same scope and command until something it covers changes: any edit in the package or in a package it imports, dependencies, generated files, configuration or the base commit.
 - Do not add tests unless the user asked; report any critical failure path left without a test and propose the smallest test for it.
 - Show the symptom before the fix and its absence after. If you could not reproduce it, say so in the PR.
 
