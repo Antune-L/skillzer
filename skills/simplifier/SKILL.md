@@ -60,7 +60,8 @@ Never:
 ## 5. Verify
 
 After edits, run the project's `typecheck` and `lint` scripts (from `package.json`) on the
-touched files and fix any issue introduced. An unverified simplification is not done. Report
+touched files (through the `heavy-check` skill when it is installed and the script covers a whole
+package) and fix any issue introduced. An unverified simplification is not done. Report
 what was changed and why in one line per file — and say explicitly when nothing needed changing.
 
 ---

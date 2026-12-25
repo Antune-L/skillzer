@@ -34,12 +34,16 @@ python3 <skill-dir>/scripts/heavyCheck.py --need-mb 1024 --wait 60 -- <command> 
 | the command's own | the check ran | read its output |
 | 2 with `usage:` | the call to the script is wrong | fix the call |
 | 75 with `NOT STARTED` | no turn, or not enough memory, within `--wait` | do other work, then retry |
+| 75 with `cannot open` | the lock file cannot be opened, for example in a sandbox | do not retry: report the check as not run and the folder to allow |
+| 127 with `command cannot start` | the command does not exist | fix the command |
+| 128 + signal number with `cancelled` | stopped before the command started | not a result; do not retry a run the user stopped |
 
 `NOT STARTED` is never a pass. After three refusals, report the check as not run with the printed reason. Never run it outside the script to skip the queue, and never stop another agent's process to get a turn.
 
-When the script itself cannot run (no Python 3, Windows without WSL), run the check directly and say so.
+When the script itself cannot run (no Python 3.8 or later, Windows without WSL), run the check directly and say so.
 
 ## Gotchas
 
+- **A runner killed with SIGKILL cannot stop its command.** The command goes on and normally keeps the lock until it ends. A process that starts its own session also escapes the cleanup. Find it by its working directory before stopping anything.
 - **The lock belongs to a user account**: agents running under another account or in a container do not share it.
 - **Free memory is lower than `free` shows when agents run in a memory-limited control group (cgroup).** The script reads the limits of its own group and its parents. On macOS it cannot read memory and only applies the lock.

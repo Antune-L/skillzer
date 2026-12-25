@@ -16,7 +16,7 @@ LOCK_PATH = Path.home() / ".cache" / "jalon" / "checks.lock"
 LOCK_HELD_VARIABLE = "JALON_CHECK_LOCK_HELD"
 CGROUP_ROOT = Path("/sys/fs/cgroup")
 CGROUP_LIMITS = ("memory.high", "memory.max")
-RECLAIMABLE_COUNTERS = ("active_file", "inactive_file", "slab_reclaimable")
+RECLAIMABLE_COUNTERS = ("inactive_file", "slab_reclaimable")
 EXIT_NOT_STARTED = 75
 EXIT_COMMAND_NOT_FOUND = 127
 EXIT_SIGNAL_BASE = 128
@@ -42,17 +42,24 @@ def read_counters(path: Path) -> dict[str, int]:
     return {name.rstrip(":"): int(value) for name, value in pairs}
 
 
+def reclaimable_memory(group: Path) -> int:
+    try:
+        stat = read_counters(group / "memory.stat")
+    except (OSError, ValueError):
+        return 0
+    return sum(stat.get(name, 0) for name in RECLAIMABLE_COUNTERS)
+
+
 def group_available(group: Path) -> int | None:
     try:
         values = [(group / name).read_text().strip() for name in CGROUP_LIMITS]
         limits = [int(value) for value in values if value != "max"]
         used = int((group / "memory.current").read_text())
-        stat = read_counters(group / "memory.stat")
     except (OSError, ValueError):
         return None
     if not limits:
         return None
-    return min(limits) - used + sum(stat.get(name, 0) for name in RECLAIMABLE_COUNTERS)
+    return min(limits) - used + reclaimable_memory(group)
 
 
 def available_memory() -> int | None:
@@ -78,26 +85,23 @@ def open_lock() -> TextIO | None:
         return None
 
 
-def find_obstacle(lock: TextIO | None, need: int) -> str | None:
-    if lock is not None:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return "another heavy check is running"
+def find_obstacle(lock: TextIO, need: int) -> str | None:
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return "another heavy check is running"
     available = available_memory()
     if available is None or available >= need:
         return None
-    if lock is not None:
-        fcntl.flock(lock, fcntl.LOCK_UN)
+    fcntl.flock(lock, fcntl.LOCK_UN)
     return f"{available // BYTES_PER_MB} MB available, {need // BYTES_PER_MB} MB needed"
 
 
-def wait_for_turn(lock: TextIO | None, need: int, seconds: int) -> str | None:
+def wait_for_turn(lock: TextIO, need: int, seconds: int) -> str | None:
     deadline = time.monotonic() + seconds
-    while (obstacle := find_obstacle(lock, need)) is not None:
-        if received_signals:
-            return "interrupted while waiting"
-        if time.monotonic() >= deadline:
+    while not received_signals:
+        obstacle = find_obstacle(lock, need)
+        if obstacle is None or time.monotonic() >= deadline:
             return obstacle
         time.sleep(POLL_SECONDS)
     return None
@@ -123,11 +127,10 @@ def stop_group(process: subprocess.Popen[bytes]) -> None:
             return
 
 
-def run(command: list[str], lock: TextIO | None) -> int:
-    inherited = () if lock is None else (lock.fileno(),)
+def run(command: list[str], lock: TextIO) -> int:
     environment = {**os.environ, LOCK_HELD_VARIABLE: "1"}
     process = subprocess.Popen(
-        command, env=environment, pass_fds=inherited, start_new_session=True
+        command, env=environment, pass_fds=(lock.fileno(),), start_new_session=True
     )
     while process.poll() is None and not received_signals:
         time.sleep(STOP_POLL_SECONDS)
@@ -167,20 +170,23 @@ def main() -> int:
         signal.signal(number, lambda received, _frame: received_signals.append(received))
     lock = open_lock()
     if lock is None:
-        report(f"cannot open {LOCK_PATH}: running without the lock")
+        report(f"NOT STARTED: cannot open {LOCK_PATH}")
+        return EXIT_NOT_STARTED
     asked = time.monotonic()
     obstacle = wait_for_turn(lock, arguments.need_mb * BYTES_PER_MB, arguments.wait)
     if obstacle is not None:
         report(f"NOT STARTED: {obstacle}")
         return EXIT_NOT_STARTED
+    if received_signals:
+        report("cancelled before the command started")
+        return EXIT_SIGNAL_BASE + received_signals[0]
     started = time.monotonic()
     try:
         code = run(command, lock)
     except OSError as error:
         report(f"command cannot start: {error}")
         return EXIT_COMMAND_NOT_FOUND
-    if lock is not None:
-        fcntl.flock(lock, fcntl.LOCK_UN)
+    fcntl.flock(lock, fcntl.LOCK_UN)
     report(f"waited {started - asked:.0f} s, ran {time.monotonic() - started:.0f} s, exit {code}")
     return code
 
