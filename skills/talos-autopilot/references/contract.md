@@ -10,7 +10,7 @@
 - Items: <list, or "single task">
 - Isolation: <worktree per item off origin/<base> | cloud sandbox>
 - Mode: stack | full
-- Grant: <only what the user said, e.g. commit and push own branches, open PRs, merge one-click-undo items: <names>, delete own merged branches; nothing said = nothing granted>
+- Grant: <only what the user said, e.g. commit and push own branches, open PRs, merge one-click-undo items: <names>, delete own merged branches and worktrees with their local containers and volumes; nothing said = nothing granted>
 - Not granted: anything else, including every irreversible action
 - Budget: <rounds per item, max wall time or tokens>
 - Escape hatch: if truly stuck, stop the item and write up why

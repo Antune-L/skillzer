@@ -64,7 +64,7 @@ gh pr create --draft --base <default-branch> --title "fix: <symptom>" --body "<b
 
 PR body structure: `## Bug` (original description), `## Root cause` (validated diagnosis), `## Fix` (what changed and why it's not a band-aid), `## Validation` (gates run, subagent verdict, the symptom before the fix and its absence after, or a statement that it could not be reproduced).
 
-Then clean up, only if step 2 created the worktree: leave it with `ExitWorktree` and `action: "keep"` (the branch is pushed), then `git worktree remove <path>` (never `--force`) and `git worktree prune`. A worktree the run did not create stays. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
+Then clean up, only if step 2 created the worktree. If `git -C <path> status --porcelain` prints anything, keep the worktree with its data and report the files. When the worktree holds both `.wt-project` and `teardown-worktree.sh`, first run `<path>/teardown-worktree.sh` without arguments: it deletes this worktree's own containers and volumes, whose project name is lost with the worktree. If it fails, or `.wt-project` exists without that script, keep the worktree and report the project name. Then leave it with `ExitWorktree` and `action: "keep"` (the branch is pushed), then `git worktree remove <path>` (never `--force`) and `git worktree prune`. A worktree the run did not create stays. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
 
 Once the PR is merged, close the branch with [`references/closing.md`](references/closing.md).
 

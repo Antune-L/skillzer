@@ -56,7 +56,7 @@ In `full` mode a PR merges only when **all** hold: an independent verifier (fres
 - One owner agent per PR, branched off the base, never stacked unless one builds on another.
 - Batch related items under one coordinator before fanning out: a burst of similar reports often has one root cause, and one agent per report duplicates fixes.
 - A full verifier panel runs once per PR at the code-ready head; a rebase or minor fix gets one verifier. A wording-only change after verification gets one light check: an independent verifier confirms that the diff from the verified sha to the new head touches only text no test or code reads, and its verdict names the new head sha. The merge gate in §3 always applies to the final head.
-- After each merge, close the item with [references/closing.md](references/closing.md) when the Grant includes deleting own merged branches; otherwise list its commands in the morning report.
+- After each merge, close the item with [references/closing.md](references/closing.md) when the Grant includes deleting own merged branches and worktrees with their local containers and volumes; otherwise list its commands in the morning report.
 - When the host's pull request tool fails on GitHub authentication, run the same operation with `gh`; never switch accounts or tokens.
 - Probe agents by their side effects (commits, log rows), not their status text; an owner with nothing new past its expected runtime is stuck and is replaced from its last pushed state.
 

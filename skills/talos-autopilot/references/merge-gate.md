@@ -6,7 +6,7 @@ The agent labels the change; the mapping from label to gate is fixed before the 
 | --- | --- | --- |
 | One-click undo (revert one commit) | docs, tests, one function, small user-reported bug fix behind no shared contract | `full` mode may merge: independent live proof at the head commit + green CI + required reviews satisfied |
 | Cleanup undo (fix what it touched) | shared helpers, schemas, auth flow, public API, visible UI changes | stops at verified and green; a human reviews; a second opinion in a fresh context is attached |
-| No undo (it already happened) | database migrations on shared data, data deletion, sent emails or messages, payments, secrets, production deploys | a human approves and performs it; no score or grant unlocks it |
+| No undo (it already happened) | database migrations on shared data, data deletion (except the local volumes of a worktree the run created, when the Grant names them), sent emails or messages, payments, secrets, production deploys | a human approves and performs it; no score or grant unlocks it |
 
 ## Before calling `gh pr merge`
 
