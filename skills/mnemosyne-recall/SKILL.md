@@ -41,7 +41,7 @@ Commands and formats: [references/transcripts.md](references/transcripts.md). Cl
 4. **Route each class to the layer that owns it** (details: [references/transcripts.md](references/transcripts.md#routing)):
    - a mistake code can prevent → `hephaestus-correct` (lint, type, architecture);
    - a missing capability (could not see logs, could not run the app) → a tool or `ariadne-verification`;
-   - a repeated workflow the user explains each time → a new skill or a gotcha in an existing one;
+   - a repeated workflow the user explains each time → a step in an existing skill, or a new skill;
    - a preference about how to talk to the user → the user-level instruction file;
    - an approach retried after failing → a "never" entry in the repo's state document.
 5. Present the table, recommend the top three by frequency, and apply only what the user approves.

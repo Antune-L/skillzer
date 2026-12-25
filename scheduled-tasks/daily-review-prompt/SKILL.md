@@ -1,6 +1,6 @@
 ---
 name: daily-review-prompt
-description: Review the last 24h of conversations and suggest improvements to CLAUDE.md, skills, and gotchas sections.
+description: Review the last 24h of conversations and suggest improvements to CLAUDE.md and skills.
 ---
 
 # Daily Review
@@ -31,7 +31,7 @@ For each friction point, classify it:
 |------|--------|
 | Missing context Claude needed | → CLAUDE.md update |
 | Repeated workflow pattern | → New skill candidate |
-| Existing skill that failed or was awkward | → Gotcha addition to that skill |
+| Existing skill that failed or was awkward | → Fix in the step concerned, or a check when it repeats |
 | Project-specific convention | → Project CLAUDE.md update |
 
 ### Phase 3: Report
@@ -51,10 +51,10 @@ Output a structured report — **do not apply changes**, only propose them.
 - **Why**: what friction this would have prevented
 
 ## Skill Improvements
-<!-- Gotchas to add to existing skills -->
+<!-- Corrections to existing skills. A Gotcha is only for a verified, non-obvious tool, API or platform fact -->
 - **Skill**: `<skill-name>`
-- **Gotcha**: description of the failure/friction
-- **Suggested addition**: text to add to ## Gotchas
+- **Friction**: what failed, with its evidence
+- **Suggested fix**: the step or check to change, and its new text
 
 ## New Skills to Create
 <!-- Only if a clear repeated pattern emerged -->
