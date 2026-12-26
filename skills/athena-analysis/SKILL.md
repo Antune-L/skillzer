@@ -10,7 +10,9 @@ problem, then let adversaries attack the result until only the best solution sur
 
 **Read-only.** Athena never edits source code, never moves kanban cards, never writes Notion
 comments. The deliverable is an analysis report. Implementation starts only on explicit request
-(hand off to `prd`, `asclepios-bugfix`, or inline work).
+(hand off to `prd`, `asclepios-bugfix` or `hermes-feature`). Code meant for a pull request, even one
+asked for in the first message, follows `hermes-feature`'s finish order (`asclepios-bugfix` for a
+bug), `argus-review` included; never write it inline from the analysis.
 
 **Not for:** a known bug to fix and ship (`asclepios-bugfix`).
 
@@ -120,6 +122,8 @@ The orchestrator (not a subagent) merges the analyses into `$ATHENA_TMP/draft.md
    proposed module ownership, against current files and exploration coverage. Apply the decision
    gates in [`references/exploration.md`](references/exploration.md#decision-gates). Keep unverified
    assumptions visible; an agent's confidence or agreement does not replace evidence.
+   A figure computed from logs or data (count, duration, rate) carries its definition and the
+   command that produced it, and is recomputed before it reaches the report, a PR or the chat.
 3. Pick one candidate solution; graft the best points from the others and say which.
 4. Test it against 2-3 real instances found in the sources or code (the user's actual projects,
    data rows, cards, payloads). A candidate with no gain on real cases is rescoped or rejected.
@@ -146,7 +150,9 @@ suggested fix.
 ### 5. Verdict
 
 For each objection, the orchestrator decides **accepted** or **rejected**, with a one-line reason
-backed by evidence. Judge on evidence, not eloquence.
+backed by evidence. Judge on evidence, not eloquence. A reviewer's "unverified" caveat stays
+attached to its claim in the report; a recommendation resting on it becomes a question or a 🟡,
+not a decision.
 
 - If an accepted `critical` objection changes the solution, or an accepted `major` objection
   invalidates an absence claim or a required module change, revise the draft and run **one**
