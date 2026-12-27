@@ -8,7 +8,7 @@
     {
       "name": "skillzer",
       "source": "./",
-      "description": "Workflow skills for coding agents: analysis, bug fix to draft PR, review, verification and unattended runs."
+      "description": "Workflow skills for coding agents: analysis, feature to checked result, review, verification and unattended runs."
     }
   ]
 }

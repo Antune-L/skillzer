@@ -12,7 +12,7 @@ Agents copy the nearest example, see only the files they open and take the short
 ## When NOT to use
 
 - A one-off mistake that has not repeated. Fix it and move on: a class needs two occurrences.
-- A bug in the product → fix it directly, or with `asclepios-bugfix`. A review of a diff → `argus-review`.
+- A bug in the product → fix it directly. A review of a diff → `argus-review`.
 - Mining past transcripts for interventions → `mnemosyne-recall` first; it hands its classes here.
 
 ## Modes
@@ -24,7 +24,7 @@ Agents copy the nearest example, see only the files they open and take the short
 
 ## Procedure (`fix`)
 
-1. **Collect evidence.** Read recent commits, reverts, review threads (all three GitHub comment APIs, as in `minos-pr-feedback`), agent instruction files, comments that justify a workaround, and the ledger if one exists. Group into classes. A class counts once it has two occurrences with a citable source (sha, PR thread, transcript line).
+1. **Collect evidence.** Read recent commits, reverts, review threads (all three GitHub comment APIs: `pulls/<n>/comments`, `pulls/<n>/reviews`, `issues/<n>/comments`), agent instruction files, comments that justify a workaround, and the ledger if one exists. Group into classes. A class counts once it has two occurrences with a citable source (sha, PR thread, transcript line).
 2. **Pick the highest level that works** for each class, in this order. Details and examples: [references/levels.md](references/levels.md).
    1. **Architecture**: one owner per piece of state, one supported way per task, hidden internals so the wrong import fails, delete the old way and dead code an agent would copy.
    2. **Types**: make the bad state unrepresentable.

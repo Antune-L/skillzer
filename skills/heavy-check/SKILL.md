@@ -12,7 +12,7 @@ Several agents that start a typecheck, a linter and a test suite in the same min
 - A check that never ends or stays idle: dev server, watch mode, browser session. It would keep the lock.
 - A quick targeted check (one test file, lint on the touched files): run it directly.
 - A cloud sandbox or CI job that nothing else shares.
-- Deciding which checks to run: that stays with the calling skill (`hermes-feature`, `asclepios-bugfix`, `talos-autopilot`).
+- Deciding which checks to run: that stays with the calling skill (`hermes-feature`, `talos-autopilot`).
 
 ## Run
 

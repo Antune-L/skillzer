@@ -1,6 +1,6 @@
 ---
 name: hermes-feature
-description: "When the user asks for one feature outside a milestone that needs design before code (it touches several files, or creates a type, module or route) — 'implémente cette feature', 'ajoute…', 'add this feature', 'hermes'. Pipeline: smallest change that meets the goal → fresh worktree → design before code → minimal implementation → fixed finish order. Not for a small change (make it directly), a bug (asclepios-bugfix), a list of features (jalon) or an analysis only (athena-analysis)."
+description: "When the user asks for one feature outside a milestone that needs design before code (it touches several files, or creates a type, module or route) — 'implémente cette feature', 'ajoute…', 'add this feature', 'hermes'. Pipeline: smallest change that meets the goal → fresh worktree → design before code → minimal implementation → fixed finish order. Not for a small change (make it directly), a bug (fix it directly), a list of features (jalon) or an analysis only (athena-analysis)."
 ---
 
 # hermes-feature — one change, designed before it is coded
@@ -10,7 +10,7 @@ description: "When the user asks for one feature outside a milestone that needs 
 ## When NOT to use
 
 - A small change (a few lines, no new type, module or route) → make it directly: the smallest change that meets the goal, then the usual checks. This workflow would cost more than the change.
-- A bug → `asclepios-bugfix`.
+- A bug → find the root cause first (`systematic-debugging` when installed), then fix it directly.
 - A list of features (a milestone) → `jalon` (optional companion skill, not in skillzer).
 - An analysis or a recommendation only, no code → `athena-analysis`.
 

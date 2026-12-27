@@ -1,6 +1,6 @@
 # Proving a defect before fixing it
 
-For the workflows that fix findings (`hermes-feature`, `asclepios-bugfix`, `jalon`). A plain `argus` run never uses this file, and its reviewers never write these tests.
+For the workflows that fix findings (`hermes-feature`, `jalon`). A plain `argus` run never uses this file, and its reviewers never write these tests.
 
 ## When
 

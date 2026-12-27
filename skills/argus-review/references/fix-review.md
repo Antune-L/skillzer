@@ -1,6 +1,6 @@
 # Re-reading the fixes
 
-For the workflows that fix findings (`hermes-feature`, `asclepios-bugfix`, `jalon`). A plain `argus` run never uses this file.
+For the workflows that fix findings (`hermes-feature`, `jalon`). A plain `argus` run never uses this file.
 
 ## How many reads
 

@@ -28,7 +28,6 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `apelles-ui-polish` | Designs and polishes screens, components and animations. |
 | `argus-review` | Reviews a PR with parallel reviewers and returns a ranked verdict. |
 | `ariadne-verification` | Gives agents a script and a feature map to run the real app and prove a change. |
-| `asclepios-bugfix` | Takes one bug from a validated root cause to a draft PR in a worktree. |
 | `athena-analysis` | Analyzes a ticket or spec and recommends a solution before coding. |
 | `audit-agents-skills` | Scores skills and agents against best practices. |
 | `coding-convention` | Applies naming, placement and React conventions. |
@@ -36,7 +35,6 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `heavy-check` | Runs typechecks, test suites and builds one at a time per machine. |
 | `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
 | `hermes-feature` | Builds one feature with design before code, reuse first and a fixed finish order. |
-| `minos-pr-feedback` | Triages PR review comments, fixes the relevant ones and resolves threads. |
 | `mnemosyne-recall` | Rebuilds context from past sessions and finds repeated corrections. |
 | `mockup-fidelity-review` | Compares a rendered screen with its mockup. |
 | `oppenheimer-security-review` | Audits the security of a whole repository, once or on a schedule, and turns the findings you pick into issues. |
@@ -63,7 +61,6 @@ Available skills:
 npx skills add Antune-L/skillzer/skills/apelles-ui-polish
 npx skills add Antune-L/skillzer/skills/ariadne-verification
 npx skills add Antune-L/skillzer/skills/argus-review
-npx skills add Antune-L/skillzer/skills/asclepios-bugfix
 npx skills add Antune-L/skillzer/skills/athena-analysis
 npx skills add Antune-L/skillzer/skills/audit-agents-skills
 npx skills add Antune-L/skillzer/skills/coding-convention
@@ -71,7 +68,6 @@ npx skills add Antune-L/skillzer/skills/daedalus-setup-worktree
 npx skills add Antune-L/skillzer/skills/heavy-check
 npx skills add Antune-L/skillzer/skills/hephaestus-correct
 npx skills add Antune-L/skillzer/skills/hermes-feature
-npx skills add Antune-L/skillzer/skills/minos-pr-feedback
 npx skills add Antune-L/skillzer/skills/mnemosyne-recall
 npx skills add Antune-L/skillzer/skills/mockup-fidelity-review
 npx skills add Antune-L/skillzer/skills/oppenheimer-security-review

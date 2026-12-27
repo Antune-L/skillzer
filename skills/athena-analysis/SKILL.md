@@ -10,11 +10,11 @@ problem, then let adversaries attack the result until only the best solution sur
 
 **Read-only.** Athena never edits source code, never moves kanban cards, never writes Notion
 comments. The deliverable is an analysis report. Implementation starts only on explicit request
-(hand off to `prd`, `asclepios-bugfix` or `hermes-feature`). Code meant for a pull request, even one
-asked for in the first message, follows `hermes-feature`'s finish order (`asclepios-bugfix` for a
-bug), `argus-review` included; never write it inline from the analysis.
+(hand off to `prd` or `hermes-feature`). Code meant for a pull request, even one asked for in the
+first message and bug fixes included, follows `hermes-feature`'s finish order, `argus-review`
+included; never write it inline from the analysis.
 
-**Not for:** a known bug to fix and ship (`asclepios-bugfix`).
+**Not for:** a known bug to fix and ship (fix it directly).
 
 ## Pipeline
 
@@ -180,8 +180,8 @@ summary.
 cards. Every requirement from the dossier appears in exactly one list; definitions and the
 ideation-request exception are in the [report template](references/prompts.md#report-template).
 
-After the verdict, offer the next step (PRD with `prd`, fix with `asclepios-bugfix`, opt-in spike,
-or implementation).
+After the verdict, offer the next step (PRD with `prd`, bug fix, opt-in spike, or
+implementation).
 
 ### 7. After the report — follow-ups and verification
 

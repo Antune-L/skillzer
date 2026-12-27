@@ -1,6 +1,6 @@
 ---
 name: talos-autopilot
-description: "When the user leaves agents working unattended (overnight, while away) on a task or a queue of independent PRs and wants verified results, possibly merged — 'talos', 'autopilot', 'je vais dormir, avance sur…', 'full autopilot'. Not for a milestone of features with one final PR (jalon) or one bug to a draft PR (asclepios-bugfix)."
+description: "When the user leaves agents working unattended (overnight, while away) on a task or a queue of independent PRs and wants verified results, possibly merged — 'talos', 'autopilot', 'je vais dormir, avance sur…', 'full autopilot'. Not for a milestone of features with one final PR (jalon) or one bug to fix (fix it directly)."
 ---
 
 # talos-autopilot — unattended runs that stop on proof, not on time
@@ -12,7 +12,7 @@ Unattended work fails in two ways: it runs on "work on this for 4 hours" and pro
 ## When NOT to use
 
 - A milestone of features ending in one PR the user merges → `jalon` (optional companion skill, not in skillzer).
-- One bug to a draft PR → `asclepios-bugfix`. Reviewer comments on a PR → `minos-pr-feedback`.
+- One bug → find the root cause first (`systematic-debugging` when installed), then fix it directly. Reviewer comments on a PR → triage them, then fix the relevant ones directly.
 - The repo has no way for an agent to run the app → `ariadne-verification` first. Autopilot without runtime proof only produces unchecked work faster.
 
 ## Readiness (check before starting, say which fail)

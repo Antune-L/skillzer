@@ -1,6 +1,6 @@
 # Closing after merge
 
-Shared by `hermes-feature`, `asclepios-bugfix` and `talos-autopilot`; keep the three copies identical.
+Shared by `hermes-feature` and `talos-autopilot`; keep the two copies identical.
 
 Run it once the pull request is merged: the run merged it, or the user says it is merged or asks to merge and clean up. It removes only what this run created and never forces anything.
 
