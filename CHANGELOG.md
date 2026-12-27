@@ -7,6 +7,11 @@
 
 * **skills:** add quick-mockup and hand HTML mockup options over from apelles ([0eeec39](https://github.com/Antune-L/skillzer/commit/0eeec393be1a28fa47e722b71532dd08eb87d325))
 
+
+### Changes
+
+* **skills:** remove minos-pr-feedback and asclepios-bugfix ([ea08b6a](https://github.com/Antune-L/skillzer/commit/ea08b6a1f58a06fb3575533492b8c03e1e935170))
+
 ## [1.3.0](https://github.com/Antune-L/skillzer/compare/v1.2.0...v1.3.0) (2026-12-25)
 
 
