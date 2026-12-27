@@ -1,6 +1,6 @@
 ---
 name: apelles-ui-polish
-description: Use when visually designing, redesigning, polishing or animating a product screen or component (app, dashboard, form), or making an HTML mockup of it - "refonte visuelle", "améliore le visuel / les animations", "rends ça moins générique / moins slop", "maquette html", "apelles". Not for landing pages, mockup comparisons (mockup-fidelity-review) or purely functional fixes.
+description: Use when visually designing, redesigning, polishing or animating a product screen or component (app, dashboard, form) - "refonte visuelle", "améliore le visuel / les animations", "rends ça moins générique / moins slop", "apelles". Not for landing pages, HTML options to choose from before coding (quick-mockup), mockup comparisons (mockup-fidelity-review) or purely functional fixes.
 ---
 
 # Apelles UI Polish
@@ -47,8 +47,9 @@ and keyboard focus should survive the task.
 ## While iterating
 
 - The first mockup of a new direction makes its riskiest axes switchable, such as the background
-  and the display font. When the user rejects an element as generic or ugly, answer with two or
-  three variants side by side in each theme, not a single fix.
+  and the display font. The number of options is decided by `quick-mockup` when it is in use. When
+  the user rejects one element as generic or ugly, answer with two or three variants of that
+  element side by side in each theme, not a single fix.
 - Apply a reversible change that follows from the user's last choice (the same colour role on
   every instance) and say how to revert it. Never ask a question whose default is to change nothing.
 - When the request names a part with several layers or states (a dock's background or its
@@ -164,7 +165,8 @@ its output: read one only for a view whose audit flagged something or whose code
 
 A mockup or demo is only testable with enough varied, connected sample data to exercise each
 interaction: several periods and years, comparisons, aggregates ("Other"), empty and
-overloaded days, extreme amounts and labels. Fictional data, never the user's.
+overloaded days, extreme amounts and labels. Reuse the product's wording, data shapes and
+non-personal catalogue; invent people, messages and amounts, never copy the user's.
 
 Keep base64 fonts and images out of the working mockup file: link them, and inline them only
 for the final share. Edit it with targeted patches, without printing the whole file after each

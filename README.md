@@ -41,6 +41,7 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `mockup-fidelity-review` | Compares a rendered screen with its mockup. |
 | `oppenheimer-security-review` | Audits the security of a whole repository, once or on a schedule, and turns the findings you pick into issues. |
 | `prd` | Writes a PRD as JSON and renders it to HTML. |
+| `quick-mockup` | Mocks up a described feature as three or more HTML options to choose from before coding. |
 | `regression-check` | Finds the consumers of changed code and flags breakage. |
 | `simplifier` | Simplifies recently modified code without changing its behavior. |
 | `talos-autopilot` | Runs agents unattended under a contract and merges only proven, reversible changes. |
@@ -75,6 +76,7 @@ npx skills add Antune-L/skillzer/skills/mnemosyne-recall
 npx skills add Antune-L/skillzer/skills/mockup-fidelity-review
 npx skills add Antune-L/skillzer/skills/oppenheimer-security-review
 npx skills add Antune-L/skillzer/skills/prd
+npx skills add Antune-L/skillzer/skills/quick-mockup
 npx skills add Antune-L/skillzer/skills/regression-check
 npx skills add Antune-L/skillzer/skills/simplifier
 npx skills add Antune-L/skillzer/skills/talos-autopilot
