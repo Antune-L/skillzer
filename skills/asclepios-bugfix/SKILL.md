@@ -21,7 +21,7 @@ Use `EnterWorktree` (load via ToolSearch if deferred) with a kebab-case name pre
 
 ### 3. Investigate — root cause analysis
 
-Reproduce or locate the defect before any fix. Use `systematic-debugging` when it is installed. Produce a written diagnosis:
+Reproduce or locate the defect before any fix: first try to prove the reported bug with `argus-review/references/reproduction.md`, briefing the test writer with the user's description, not with a suspected cause. Use `systematic-debugging` when it is installed. Produce a written diagnosis:
 
 - **Symptom**: observable behavior from the bug description
 - **Root cause**: the precise mechanism (file:line, the faulty assumption or state)
@@ -48,13 +48,13 @@ Launch a read-only subagent in a fresh context with the full diagnosis, the abso
 - Run a regression check (`regression-check` skill) on the changed symbols.
 - In a fresh worktree, install dependencies and run code generation first (a stale generated client produces phantom type errors). Run typecheck + lint from `package.json` scripts on modified files, then the tests related to the modified files (not the full suite); fix failures with minimal diff. Send each check's output to its own private log file outside the repo (standard output and errors; never publish it raw), keep its exit code, and search the log instead of piping the check through `tail`, `head` or `grep` and running it again. A passing result, including one from `simplifier` or `regression-check`, is reused only for the same command and scope, while everything it depends on is unchanged: the code checked, the packages it imports, directly or not, the consumers it examined, dependencies, generated files, configuration and base commit. In doubt, run it again.
 - Do not add tests unless the user asked; report any critical failure path left without a test and propose the smallest test for it.
-- Show the symptom before the fix and its absence after. If you could not reproduce it, say so in the PR.
+- Show the symptom before the fix and its absence after, with the same test or browser steps. Move the temporary test out of the repository before the commit. If you could not reproduce it, say so in the PR.
 - When the `heavy-check` skill is installed, run every typecheck, whole-package lint, test suite and build through its script, including those `simplifier` and `regression-check` start.
 
 ### 6. Commit & push
 
 - Commit with a conventional message (`fix: <symptom> — <one-line cause>`). NEVER use `--no-verify`; if pre-commit hooks are slow, raise the Bash timeout (some repos need up to 600s).
-- **Pre-push review**: run the `argus-review` skill in light mode (its default) on the branch. Fix `critical` and `warning` findings (amend or follow-up commit), ignore nits, then rerun once each check of step 5 those fixes invalidate. Do NOT use `--post` — the PR doesn't exist yet.
+- **Pre-push review**: run the `argus-review` skill in light mode (its default) on the branch. Note `git rev-parse HEAD` before the review and before each later read: the reader's patch is `git diff <that sha>..HEAD`. Prove the defects that can be run with `argus-review/references/reproduction.md`, then fix the `critical` and `warning` findings that are « prouvé » or confirmed in the code (amend or follow-up commit), list the nits and fix one only when the reported bug is not fully fixed or the user would see the defect, and rerun once each check of step 5 those fixes invalidate. If anything was fixed, one fresh reviewer reads the fixes, briefed with `argus-review/references/fix-review.md`: this is read 2. If it finds a defect, prove it, fix everything in one batch, rerun the checks this batch invalidates and have read 3 cover those fixes only when they change behavior. There is no read 4: put what remains in the PR body and tell the user. Do NOT use `--post` — the PR doesn't exist yet.
 - `git push -u origin <branch>`.
 
 ### 7. Draft PR + cleanup
@@ -65,7 +65,7 @@ Create the PR as **draft**:
 gh pr create --draft --base <default-branch> --title "fix: <symptom>" --body "<body>"
 ```
 
-PR body structure: `## Bug` (original description), `## Root cause` (validated diagnosis), `## Fix` (what changed and why it's not a band-aid), `## Validation` (gates run, subagent verdict, the symptom before the fix and its absence after, or a statement that it could not be reproduced).
+PR body structure: `## Bug` (original description), `## Root cause` (validated diagnosis), `## Fix` (what changed and why it's not a band-aid), `## Validation` (gates run, subagent verdict, the proof label of each defect, the symptom before the fix and its absence after, or a statement that it could not be reproduced).
 
 Then clean up, only if step 2 created the worktree. When the worktree holds a `.wt-project` file, removing it leaves its Docker containers and volumes running with no owner: first give the user the project name (line 1 of that file) and `./teardown-worktree.sh`, which deletes that data, and keep the worktree until they answer. Otherwise leave it with `ExitWorktree` and `action: "keep"` (the branch is pushed), then `git worktree remove <path>` (never `--force`) and `git worktree prune`. A worktree the run did not create stays. If any step after the push fails, keep the worktree so the user can iterate. Report the PR URL to the user.
 

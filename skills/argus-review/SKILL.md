@@ -97,6 +97,10 @@ Per-reviewer methodology: [`references/dimensions.md`](references/dimensions.md)
 
 The parent never re-reads files or re-reviews code. Trust the structured replies.
 
+## For the workflows that fix the findings
+
+`hermes-feature`, `asclepios-bugfix` and `jalon` own the fixes and what follows. Two files here serve them, and a plain `argus` run opens neither: [`references/reproduction.md`](references/reproduction.md) (prove a defect before fixing it) and [`references/fix-review.md`](references/fix-review.md) (re-read the fixes, three reads at most).
+
 ## Verdict rules
 
 First match wins: `blocking` — any `critical` · `needs-attention` — no critical, ≥1 `warning` · `pass` — neither. Verdict goes in the report header.
