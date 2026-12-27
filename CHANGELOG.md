@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/Antune-L/skillzer/compare/v1.3.0...v1.4.0) (2026-12-27)
+
+
+### New
+
+* **skills:** add quick-mockup and hand HTML mockup options over from apelles ([0eeec39](https://github.com/Antune-L/skillzer/commit/0eeec393be1a28fa47e722b71532dd08eb87d325))
+
 ## [1.3.0](https://github.com/Antune-L/skillzer/compare/v1.2.0...v1.3.0) (2026-12-25)
 
 
