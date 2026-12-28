@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0](https://github.com/Antune-L/skillzer/compare/v1.4.0...v1.5.0) (2026-12-28)
+
+
+### New
+
+* **skills:** apelles and quick-mockup set a direction first, tie colours to content and keep controls in place ([ac3f792](https://github.com/Antune-L/skillzer/commit/ac3f792231973d872a97663af077c9fd30b92d74))
+* **skills:** apelles and quick-mockup use the space of 1080p and 1440p screens ([3e9bd9e](https://github.com/Antune-L/skillzer/commit/3e9bd9ef04800f7b273be2ba8e4f8323e04d58d3))
+
+
+### Changes
+
+* **skills:** split apelles by moment of use, move direction work and checks to references ([71ce5c0](https://github.com/Antune-L/skillzer/commit/71ce5c040a75e3ea7b69f07dd884e5bb3e467057))
+
 ## [1.4.0](https://github.com/Antune-L/skillzer/compare/v1.3.0...v1.4.0) (2026-12-27)
 
 
