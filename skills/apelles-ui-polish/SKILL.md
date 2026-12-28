@@ -122,10 +122,16 @@ does not.
 - Decide per screen which region scrolls and which element absorbs extra space. One scroll
   container per axis per zone. Keep any necessary two-dimensional scrolling local to the
   content that requires it, such as a wide data table.
-- Blocks take the height of their content. Stretching a block and centring its content creates
-  a hole on a large screen; give extra room to what benefits from it (a chart, a list).
-- No magic heights tuned at one viewport. Check a short phone (375 × 667) and a
-  wide desktop (2560 px or more) where those sizes fit the product.
+- On a work screen, a larger display shows more, not wider gaps. At 1920 × 1080 and 2560 × 1440,
+  give the added space to what the user works with: more rows, a larger video or chart, a block
+  hidden on a laptop. "Let it breathe" does not justify an empty area; focused screens (sign-in,
+  a single form, long reading) may keep one.
+- Size a text column on its longest realistic line and give the rest to a neighbour. Columns set
+  only in fractions turn a wide screen into gaps.
+- Blocks take the height of their content; stretching one and centring its content makes a hole.
+- No magic heights tuned at one viewport. Check a short phone (375 × 667), 1366 × 768,
+  1920 × 1080 and 2560 × 1440 where those sizes fit the product. Layout and type sizes keep
+  adapting past the laptop breakpoint.
 - Related things are close, unrelated things are apart: the gap between groups is at least
   twice the gap inside a group.
 - Separate adjacent controls are at least 8 px apart, unless deliberately joined into one
@@ -214,10 +220,10 @@ without naming the controls and record unassisted completion, hesitation, backtr
 One view checked is not a screen checked. The same checks apply to every page, every tab set,
 every open layer (dialog, panel, picker) and every selectable palette, at phone and desktop
 width: defects hide in the views that are not the landing one. An exploration round of
-mockups is the exception: check its main views with the default palette at one phone and one
-desktop size, and run the full matrix only on the direction the user keeps. Gaps and centre lines are
-measured on the render (bounding boxes), not judged by eye: a 2 px offset is invisible on a
-full-page screenshot and obvious to the user.
+mockups is the exception: check its main views with the default palette on one phone, one laptop
+and 2560 × 1440, and run the full matrix only on the direction the user keeps. Gaps and centre
+lines are measured on the render (bounding boxes), not judged by eye: a 2 px offset is invisible
+on a full-page screenshot and obvious to the user.
 
 Run `scripts/layoutAudit.js` in the page after each visual change and treat its output as leads for
 rendered checks, per [layout audit](references/layout-audit.md). Judge hierarchy, whitespace and

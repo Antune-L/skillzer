@@ -52,7 +52,8 @@ option in the reply, one recommendation, and a clear way to answer.
 - Reuse the product's catalogue and data shapes. Invent people, messages and amounts; never copy
   real user data or secrets into the file.
 - Show the device, state and interaction the request is about, the reverse action (close, undo,
-  leave) and a realistic volume, including the longest label.
+  leave) and a realistic volume, including the longest label and enough rows to fill the
+  tallest screen checked.
 - Use `apelles-ui-polish` for visual quality when it is installed, and for direction work its
   subject check before presenting.
 
@@ -69,8 +70,10 @@ written brief (data, screens, sizes, limits, output path), and tell them not to 
 ## 4. Check in a browser
 
 Open each file from disk, with `playwright-cli` when available, at the sizes that matter for the
-request. Go through the main interaction and its reverse, look at the screenshots, and fix console
-errors, clipped text and anything that differs from the real screen without being the subject.
+request. For a desktop screen, include 1920 × 1080 and 2560 × 1440: the added space must show more
+content or a larger main area, not wider gaps. Go through the main interaction and its reverse,
+look at the screenshots, and fix console errors, clipped text and anything that differs from the
+real screen without being the subject.
 
 ## 5. Present
 
