@@ -54,8 +54,8 @@ option in the reply, one recommendation, and a clear way to answer.
 - Show the device, state and interaction the request is about, the reverse action (close, undo,
   leave) and a realistic volume, including the longest label and enough rows to fill the
   tallest screen checked.
-- Use `apelles-ui-polish` for visual quality when it is installed, and for direction work its
-  subject check before presenting.
+- Use `apelles-ui-polish` for visual quality when it is installed, and for direction work the
+  subject check of its `references/direction.md` before presenting.
 
 One file per option when options modify the real app, one page with a switcher otherwise. Either
 way, the same small bar, visibly separate from the product, moves between options and states and
