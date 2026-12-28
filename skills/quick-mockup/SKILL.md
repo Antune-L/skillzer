@@ -20,6 +20,9 @@ option in the reply, one recommendation, and a clear way to answer.
   image). State in one line the element concerned and the level of change: detail, component,
   screen or art direction.
 - Ask only when the target cannot be inferred. Otherwise state the assumption and continue.
+- For a new screen, a new art direction or a screen judged generic, apply the direction step of
+  `apelles-ui-polish` now, when it is installed. When the user gives visual references, it
+  includes compiling them into a design system.
 
 ## 2. Choose the options
 
@@ -28,6 +31,11 @@ option in the reply, one recommendation, and a clear way to answer.
 - Before building, write one line per option: number, name, the decision it changes, its cost.
   Replace an option that differs from another only by colour or spacing, unless colour or
   spacing is the subject.
+- For a new screen or art direction, also list for each option what sits top left, the dominant
+  region, the grouping and the main control. Replace an option unless its dominant region,
+  grouping or main interaction changes how the task is done: a moved title or another filter does
+  not count. When the user fixes the layout or wants an exact match, vary only what is left open.
+- Give every option the same records and facts, so the choice bears on the design.
 - Example for "show who already answered": 1 · Bubbles on the players (seen at a glance, crowded
   above eight players); 2 · Feed under the question (keeps the order, takes height);
   3 · Side column (full history, hidden on a phone).
@@ -35,7 +43,8 @@ option in the reply, one recommendation, and a clear way to answer.
 ## 3. Build on the real app
 
 - **An app exists:** render its real components, styles and wording, and change only what the
-  option is about. This also holds for a new art direction: the style changes, the app stays.
+  option is about. A new art direction keeps the app's features, data and wording; its
+  arrangement may change within the scope of the request.
   Read [real-app](references/real-app.md) for the build, the fake data layer and its pitfalls.
 - **No app, or it cannot be imported:** write a standalone page, and say so. If an app exists,
   reproduce its layout, tokens and wording from the source.
@@ -44,7 +53,8 @@ option in the reply, one recommendation, and a clear way to answer.
   real user data or secrets into the file.
 - Show the device, state and interaction the request is about, the reverse action (close, undo,
   leave) and a realistic volume, including the longest label.
-- Use `apelles-ui-polish` for visual quality when it is installed.
+- Use `apelles-ui-polish` for visual quality when it is installed, and for direction work its
+  subject check before presenting.
 
 One file per option when options modify the real app, one page with a switcher otherwise. Either
 way, the same small bar, visibly separate from the product, moves between options and states and
@@ -53,7 +63,7 @@ keeps the current state when the option changes.
 Write to the project's existing mockup folder, else `mockups/<feature>/`. Leave it uncommitted.
 Never overwrite an option the user has kept: a new round gets new file names.
 
-Work alone by default. When the user asks for subagents, give each one option and the same
+Build alone by default. When the user asks for subagents, give each one option and the same
 written brief (data, screens, sizes, limits, output path), and tell them not to spawn others.
 
 ## 4. Check in a browser
@@ -80,6 +90,7 @@ Then stop and wait.
 | --- | --- |
 | "go 2", with or without extra orders | Follow exactly what is ordered, then step 7 |
 | A question, a mix or a tweak, with no order to build | Answer or redo the mockup, then wait again |
+| Picks one but is not fully satisfied | Ask what bothers them, then start from that screen in a new file and change only that. For colours, show two or three palettes of it |
 | "None of them" | Ask what is wrong if it is not said, then change the axes of choice, not the details |
 
 Choosing an option is not an order to commit, push or open a PR.

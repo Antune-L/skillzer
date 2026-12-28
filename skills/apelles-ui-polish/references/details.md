@@ -59,7 +59,7 @@ screenshot the agent could have taken. Check them on the rendered page, never by
 
 | Symptom | Usual cause | Fix |
 |---|---|---|
-| A button moves when hovered and its neighbours or the pointer target shift | `transform: translateY()` or a size change on `:hover` | Hover changes colour, background, border colour or shadow only. Keep any press effect to a scale of 0.97 or more on `:active`, never a translation. |
+| A button moves when hovered and its neighbours or the pointer target shift | `transform: translateY()` or a size change on `:hover` | Hover changes colour, background, border colour or shadow only. Keep any press effect to a scale of 0.97 or more on `:active`, never a translation, with one exception: on a tactile or game button with visible thickness, the inner face may move down by up to that thickness while the outer hit area and the neighbours stay still. |
 | Clickable things with no reaction | Hover state forgotten on custom elements | Every clickable element has `:hover`, `:focus-visible` and `:active` states: tabs, segmented options, calendar cells, legend rows, chart marks, cards. Missing hover on one sibling out of several reads as a bug. |
 | A tooltip hides what the pointer is on | Tooltip centred on the pointer | Offset it from the pointer (about 16 px) and flip at the viewport edges. A readout that follows the pointer over a chart takes `pointer-events: none`; a tooltip attached to an element stays open while the pointer moves onto it or focus stays on its trigger, and Escape dismisses it. |
 | A tooltip flickers or re-animates while the pointer moves | Entry animation tied to position updates | Animate on appear only; update position without restarting the animation. |
