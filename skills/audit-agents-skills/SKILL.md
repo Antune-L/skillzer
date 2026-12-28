@@ -100,6 +100,9 @@ Prioritize by impact:
 2. **High** — gotchas that duplicate rules, wrong description, massive size
 3. **Low** — minor: missing examples, no composition references
 
+A comparison between two versions of a skill supports a recommendation only when both ran under
+the same conditions: same inputs, models, critique and retry rounds.
+
 ## Grading
 
 | Grade | Range | Meaning |

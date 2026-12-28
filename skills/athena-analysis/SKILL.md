@@ -55,9 +55,9 @@ subagent depends on MCP access it may not have.
 1. Create a scratch dir: `ATHENA_TMP=$(mktemp -d "${TMPDIR:-/tmp}/athena.XXXXXX")`. Echo the path
    and carry it literally into later commands (env does not persist across Bash calls).
    Keep `$ATHENA_TMP/state.md` current at each phase: request, interpretation, budget, calls
-   launched/finished with their output paths, accepted objections, next step. Save every subagent
-   output verbatim to its own file (`explorer-<scope>.md`, `analyst-<angle>.md`,
-   `review-<lens>.md`) as soon as it arrives, before summarizing or merging it. After an interruption
+   launched/finished, accepted objections, next step. As each subagent result arrives, record
+   where it can be re-read (T3 child thread id, transcript or file path) and a short summary; save
+   the full output to its own file only when it cannot be re-read later. After an interruption
    or context compaction, resume from it instead of restarting.
 2. Inventory every input the user sent (links, files, images, pasted text). When the input is a
    list (a kanban column, several cards, "les cartes X, Y"), enumerate every item: each one gets its
@@ -173,7 +173,8 @@ otherwise to `~/.local/share/athena/<repo name>/<YYYY-MM-DD>-<slug>/`. Give the 
 
 **The chat answer stands alone**: a 6-8 line summary (problem, recommendation, what changed after
 review, key risk), then the questions, then the verdict, then the report path. A bare link is not a
-summary.
+summary. Number items with one label scheme across the whole answer (P1 for points, A1 for
+actions, Q1 for questions), so the user can answer "Q1" instead of an ambiguous "1."
 
 **Always close the chat answer with the feasibility verdict** (✅ Feasible / 🟡 To build or decide /
 ❌ Not feasible), one line per point, no prose around it, per item when the request covers several
@@ -188,7 +189,10 @@ implementation).
 The orchestrator's memory of the run is not evidence. A follow-up question whose answer could
 change a verdict, a recommendation, or a cited fact is answered only after checking current files
 or sources (or with one targeted subagent within the remaining budget), and the answer says what
-was checked. When a check overturns the report, say so plainly and update `report.md`.
+was checked. When a check overturns the report, say so plainly and update `report.md`. A reply
+that is still ambiguous and would launch work outside this conversation (another thread, an
+external service) gets a question first. When a follow-up writes the outcome into a file, attribute
+to the user only what they said: a recommendation stays a recommendation.
 
 **Verification mode** ("pour être sûr", "vérifie", a status question, or checking a conclusion
 given outside a full run): one fresh explorer on the decisive facts and one fresh reviewer that tries to falsify the
