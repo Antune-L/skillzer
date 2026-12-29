@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/Antune-L/skillzer/compare/v1.5.0...v1.5.1) (2026-12-29)
+
+
+### Fixes
+
+* **skills:** hermes creates worktrees without tracking and installs dependencies in each one ([70f5ac7](https://github.com/Antune-L/skillzer/commit/70f5ac7bcbe5cb814ef5ae2ad93356a621e0615b))
+
 ## [1.5.0](https://github.com/Antune-L/skillzer/compare/v1.4.0...v1.5.0) (2026-12-28)
 
 
