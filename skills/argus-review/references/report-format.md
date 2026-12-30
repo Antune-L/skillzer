@@ -5,11 +5,11 @@ Template for Argus's final output. Verdict + confidence header, per-section find
 ## Structure
 
 ```
-# Argus — <branch> vs <base>  [light | full]
+# Argus — <branch> vs <base>  [light | full | content]
 
 **Verdict:** <blocking | needs-attention | pass> · **Confidence:** <high | medium | low> · **Review status:** <complete | incomplete>
 **Scope:** <N> files (+<X> / -<Y>) · <K> generated/lock/snapshot files ignored
-**Reviewers:** quality · conventions · regression · logic[ · architecture · security][ · specification compliance]
+**Reviewers:** quality · conventions · regression · logic[ · architecture · security][ · specification compliance] (content: logic · regression)
 **Intent access:** <source references each role received, or no access. Record any exposure or source gaps.>
 **Coverage:** <one line per top-level dir in the diff with its file count and finding count — e.g. `apps/server 14 files · 6 findings — apps/mobile 12 files · 0 findings`. Scope comes from the FILE LIST, never from the PR title/description; a dir with many files and zero findings is a visible fact the user can challenge, not a silent implication of "clean" (real misses clustered exactly in the zero-finding dirs of two audited PRs).>
 **Coverage trace:** <only when shared surfaces are affected: relevant consumers and scenarios from reviewer `notes[]`, each marked `static`, `executed`, or `unknown/not run`, with path or command references; no arbitrary consumer cap>

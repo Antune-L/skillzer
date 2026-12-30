@@ -26,10 +26,13 @@ model or effort named by the user overrides the role default. Every
 subagent prompt forbids spawning further subagents. Resolve real model IDs, overrides and the
 delegation tool with [`references/budget.md`](references/budget.md#models).
 
-After intake, announce in one line the size, `N calls + up to <10-N> reserved` (targeted
-exploration, re-review), and the model/effort per role; the report states the actual count. A
-request without repository claims can omit explorers. Then stay quiet until the verdict: a subagent
-result gets no progress message unless it blocks the run or corrects something already said.
+After intake, the interpretation check of step 1 ends with one budget line: the size,
+`N calls + up to <10-N> reserved` (targeted exploration, re-review), and the model/effort per role;
+the report states the actual count. A request without repository claims can omit explorers. Then
+stay quiet until the verdict: a subagent result gets no progress message unless it blocks the run
+or corrects something already said. Under T3, each delegated child that ends wakes the thread:
+while others still run, answer that wake-up with no text, or at most `<n>/<N> reçus`, never a
+partial result. Native subagents launched in the foreground in one message avoid these wake-ups.
 
 | Size | When | Explorers | Analysts | Reviewers | Initial total |
 | --- | --- | --- | --- | --- | --- |
@@ -73,11 +76,13 @@ subagent depends on MCP access it may not have.
    relevant local changes in the dossier. Treat a module suggested by a ticket as a hypothesis,
    not the search boundary. Never analyze code from memory.
 
-**Interpretation check (always, before fanning out):** the message that launches the first
-subagents starts with visible text placed before its tool calls (a message with no tool call ends
-the turn, so do not send it alone). Three short lines: what is understood
-(in the user's terms, naming the concrete thing: "the project's npm dependencies", not "provider
-libs"), the items in scope (one per card/requirement), and what is out of scope. Record known user
+**Interpretation check (always, before fanning out):** no subagent starts before this block is
+visible to the user. The message that launches the first subagents starts with it, as text placed
+before its tool calls (a message with no tool call ends the turn, so do not send it alone). Four
+short lines: what is understood and why the user wants it (in the user's terms, naming the concrete
+thing: "the project's npm dependencies", not "provider libs"), the items in scope (one per
+card/requirement), what is out of scope, and the budget line of step 0. Copy the block into
+`state.md`. Record known user
 preferences (stack, language, prior decisions in this conversation) in the dossier. Then:
 
 - If another plausible reading would change the solution, or the dossier lacks something decisive
@@ -86,7 +91,7 @@ preferences (stack, language, prior decisions in this conversation) in the dossi
   persistent repo, and where its output goes, thread or file; the deliverable itself must be
   self-contained, with no "read thread X first" and no step waiting for approval), ask at most 2
   questions, each with a recommended default, and wait.
-- Otherwise continue immediately in the same message, adding the budget line of step 0.
+- Otherwise continue immediately in the same message.
 - Before asking, search the card, its comments, linked cards and PRs for the answer.
 
 Unreachable sources (MCP not authenticated, 403, quota) are reported, not silently skipped.
@@ -171,9 +176,11 @@ durable place: `<project root>/plans/athena/<YYYY-MM-DD>-<slug>/` when `plans/` 
 (`git check-ignore -q plans/` succeeds) or the project root is not itself a git repository;
 otherwise to `~/.local/share/athena/<repo name>/<YYYY-MM-DD>-<slug>/`. Give the durable path in chat.
 
-**The chat answer stands alone**: a 6-8 line summary (problem, recommendation, what changed after
-review, key risk), then the questions, then the verdict, then the report path. A bare link is not a
-summary. Number items with one label scheme across the whole answer (P1 for points, A1 for
+**The chat answer stands alone**, and holds only these parts, in this order: a 6-8 line summary
+(problem, recommendation, what changed after review, key risk), then the questions, then the
+verdict, then the report path, then the one-line next-step offer below. When the request covers several items, a table with one row per item
+(item, verdict, change) replaces their prose in the summary. Source tables, evidence, review history
+and per-agent detail stay in `report.md`. A bare link is not a summary. Number items with one label scheme across the whole answer (P1 for points, A1 for
 actions, Q1 for questions), so the user can answer "Q1" instead of an ambiguous "1."
 
 **Always close the chat answer with the feasibility verdict** (✅ Feasible / 🟡 To build or decide /
@@ -181,7 +188,7 @@ actions, Q1 for questions), so the user can answer "Q1" instead of an ambiguous 
 cards. Every requirement from the dossier appears in exactly one list; definitions and the
 ideation-request exception are in the [report template](references/prompts.md#report-template).
 
-After the verdict, offer the next step (PRD with `prd`, bug fix, opt-in spike, or
+After the report path, offer the next step (PRD with `prd`, bug fix, opt-in spike, or
 implementation).
 
 ### 7. After the report — follow-ups and verification

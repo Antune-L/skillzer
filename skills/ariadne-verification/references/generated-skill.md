@@ -30,6 +30,7 @@ One read-only command or script printing: process alive, build identity (commit 
 
 - The harness: `playwright-cli` or the repo's existing Playwright setup for web, a PTY/tmux recipe for CLIs, HTTP for APIs, the platform tool for mobile.
 - Real selectors from this repo. Order of preference: role and accessible name, label, `data-testid`, purpose-named data attribute.
+- One browser session per run, named uniquely (for example after the branch or worktree), never the default session: parallel runs that share a name break each other.
 - Point to `features/` for per-feature steps.
 
 ### Evidence

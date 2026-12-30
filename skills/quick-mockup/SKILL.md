@@ -69,9 +69,12 @@ written brief (data, screens, sizes, limits, output path), and tell them not to 
 
 ## 4. Check in a browser
 
-Open each file from disk, with `playwright-cli` when available, at the sizes that matter for the
-request. For a desktop screen, include 1920 × 1080 and 2560 × 1440: the added space must show more
-content or a larger main area, not wider gaps. Go through the main interaction and its reverse,
+Open each file with `playwright-cli` when available, at the sizes that matter for the request.
+`playwright-cli` refuses `file://` pages: serve the folder on `127.0.0.1` for the check (the
+delivered file still opens with a double-click; HTTP hides `file://`-only failures, so the file has
+no `type="module"` script and loads nothing with `fetch`). For a desktop screen, include 1366 × 768,
+1920 × 1080 and 2560 × 1440: nothing overflows or scrolls sideways at the smallest, and the added
+space at the larger ones shows more content or a larger main area, not wider gaps. Go through the main interaction and its reverse,
 look at the screenshots, and fix console errors, clipped text and anything that differs from the
 real screen without being the subject.
 

@@ -25,6 +25,7 @@ Not: quick pass on uncommitted scratch work (review inline), debugging a failure
 | `argus <base>`                 | Current branch vs an explicit base (e.g. a stacked feature branch)                        |
 | `argus <branch> --base <base>` | A colleague's branch — `git fetch origin <branch>` first                                  |
 | `argus --staged`               | Staged changes only (`git diff --cached`)                                                 |
+| `argus --content`              | Diff of data or content files only (question banks, translations, fixtures) — **content**; a depth, combine it with a base, branch or `--staged` |
 | `argus --post[=<PR#>]`         | After reviewing, post findings inline on the PR via `gh` ([`references/posting.md`](references/posting.md)). Combine with any scope. |
 
 **French prose aliases** (map, don't ask): "commente/poste sur la PR" → `--post`; "complet"/"full" → `--full`; "mode light" → light; "PR <N>" **combined with a posting phrase** → `--post=<N>` (a bare "review la PR <N>" is a read-only review — never auto-post without posting intent). When `--post` has no number, auto-resolve it from the branch (`gh pr view <branch> --json number -q .number`) and announce it; ask only when no open PR exists or resolution is ambiguous.
@@ -39,10 +40,11 @@ Not: quick pass on uncommitted scratch work (review inline), debugging a failure
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | light (default) | quality · conventions · regression · logic                                                       |
 | full (`--full`) | quality · architecture · regression · security · conventions · logic |
+| content (`--content`) | logic (user-facing content, item 11) · regression (consumers of the data shape) |
 
-**Use the specification workflow at either depth** when an applicable concrete specification is available. The [specification workflow](references/spec-review.md) assigns the existing logic reviewer to **Behavior**, adds an independent **Specification compliance** reviewer, and sends all grouped findings to one arbiter. The other dimensions keep their scopes.
+**Use the specification workflow at any depth** when an applicable concrete specification is available. The [specification workflow](references/spec-review.md) assigns the existing logic reviewer to **Behavior**, adds an independent **Specification compliance** reviewer, and sends all grouped findings to one arbiter. The other dimensions keep their scopes.
 
-**With no usable specification**, logic checks domain invariants and available intent context. Use the ordinary [adversarial verifier](references/verifier.md): surviving criticals in light, surviving warnings and criticals in full. Dispatch verifiers as replies arrive. Report the specification coverage limit.
+**With no usable specification**, logic checks domain invariants and available intent context. Use the ordinary [adversarial verifier](references/verifier.md): surviving criticals in light, surviving warnings and criticals in full and content. Dispatch verifiers as replies arrive. Report the specification coverage limit.
 
 Gaps the classic 5-dimension split misses are **folded into existing reviewers**, each **capability-gated** — it only runs when the project has that capability (detected in step 3):
 

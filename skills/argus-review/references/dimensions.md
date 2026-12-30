@@ -29,6 +29,7 @@ ENGLISH, whatever the repo's or the PR's language; quote repo/UI strings verbati
 Scope:
 - Repository (absolute path): <path>
 - Mode: <branch | staged | remote-branch>
+- Depth: <light | full | content>
 - Base: <base-branch>
 - Branch: <branch-name, or "" for staged>
 - Reviewed revision: <commit id, or staged tree id from git write-tree>
@@ -141,7 +142,7 @@ Severity: `critical` = a real bug shipped by the diff (wrong output, crash, data
 
 **In the specification workflow**, follow the assigned role in [spec-review.md](spec-review.md#independent-reviews). Behavior applies the domain checks below without using intent (skip items 1, 2, and 7, derive item 5's rules from repository evidence, and apply item 8 when changes or existing evidence indicate a bugfix). Specification compliance uses the checklist only where it helps decide a criterion and records every criterion's coverage. Keep the two replies separate.
 
-**For ordinary logic, intent sources are in your envelope** (PR description, linked PRD/Notion card, **mockup/screenshot spec**, commit messages). They are authoritative and exhaustive — never infer intent beyond them. If all sources are empty, restrict yourself to internal-consistency checks (items 3–6 and 9–10) and add a note: "no intent source available". If a visual source is marked `— not rendered`, you cannot verify against it: add a `notes[]` entry naming what stayed unverified (e.g. "Figma <url> not rendered — UI-fidelity unchecked") rather than ignoring it.
+**For ordinary logic, intent sources are in your envelope** (PR description, linked PRD/Notion card, **mockup/screenshot spec**, commit messages). They are authoritative and exhaustive — never infer intent beyond them. If all sources are empty, restrict yourself to internal-consistency checks (items 3–6 and 9–11) and add a note: "no intent source available". If a visual source is marked `— not rendered`, you cannot verify against it: add a `notes[]` entry naming what stayed unverified (e.g. "Figma <url> not rendered — UI-fidelity unchecked") rather than ignoring it.
 
 Analyze (diff-scoped only):
 
@@ -156,6 +157,8 @@ Analyze (diff-scoped only):
 8. **Bugfix PRs: is recurrence prevented?** — when the intent sources describe a bug being fixed (a "fix:" title, an incident narrative), the first question is not "is the fix correct?" but "**does anything now prevent this class of bug from recurring?**" — a guard, an assertion, a lint/build check, a test. A fix that repairs the symptom while leaving the door open is a `warning` naming the missing guard (real miss on project A: a background worker silently broken for days — the review produced 3 tooling-perimeter warnings and never asked for the recurrence guard; the author added a build-output assertion script himself). Also verify the fix covers the *whole* symptom class, not the reported instance (a partial fix curing one hardcoded path).
 9. **Pre-existing data & migrations** — any migration or schema-default the diff ships must be checked against the rows that *already exist*: a new column defaulted `false` with no backfill silently excludes every pre-existing row from a job that filters on it (real miss on project B); a dropped column/fallback must be checked against the population that used it (who has `invoiceLine = null` today?). The diff shows the schema; the finding names the stranded population.
 10. **Third-party contract semantics** — when the correctness of the change rests on what a library or external API actually does (does the promise resolving mean the mail was *delivered*? does the batched endpoint return *all* requested items or just the first?), verify against the lib's docs (context7) and cite the passage — in BOTH directions: to flag a defect AND to justify a pass. "Mirrors the existing pattern" is not evidence (real misses: a library hook swallowing a send failure → success toast on every failure, project A; a batched lookup API answering only the first requested item → every city showed the first city's forecast, project B).
+
+11. **User-facing content** (always in `--content`, otherwise when the diff adds entries a player or user answers or reads: questions, answers, hints, explanations) — for each entry, try to give a second defensible answer and flag it with its argument; flag an answer leaked by another entry, a hint or an explanation; flag a fact that is wrong or outdated at the review date, citing the source checked; flag an entry that breaks the format rules the code or neighbouring entries establish (length, choice count, language). Severity: wrong or ambiguous answer = `warning`; leak or format break = `warning` when it changes the game, otherwise `nit`.
 
 Method for intent-aware roles: read the supplied sources first, build the requirement list, then walk the diff against it. For invariants (items 3–6), the establishing evidence is a sibling `file:line` (the enum definition, the other side of the contract, the duplicated rule) — open files outside the patch for this context when needed.
 
