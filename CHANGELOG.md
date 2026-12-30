@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.2](https://github.com/Antune-L/skillzer/compare/v1.5.1...v1.5.2) (2026-12-30)
+
+
+### Fixes
+
+* **skills:** athena shows its scope before agents and keeps the chat short, argus gains a content depth, hermes asks about pushing to main up front, quick-mockup checks over http at 1366 ([a9b8950](https://github.com/Antune-L/skillzer/commit/a9b89500c62c4ab17f479190cc23b32965af642e))
+* **skills:** hermes creates worktrees in .claude/worktrees, usable without approval and by Codex and Antigravity workers ([0e386a6](https://github.com/Antune-L/skillzer/commit/0e386a6afb85beeee579a5f0b23932cad6d0dbd9))
+
 ## [1.5.1](https://github.com/Antune-L/skillzer/compare/v1.5.0...v1.5.1) (2026-12-29)
 
 
