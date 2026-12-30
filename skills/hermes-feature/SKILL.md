@@ -41,3 +41,4 @@ When you delegate part of the work, give the worker the file paths, the named da
 ## Gotchas
 
 - **Never `git stash` inside a worktree**: the stash stack is shared with the main checkout, so a `pop` applies and drops one of the user's entries. To compare against a clean state, copy the file aside and `git checkout -- <file>`.
+- **A worktree under `.claude/worktrees/` can load the main checkout's configuration**: tools that walk up the folders for their config (lint, pre-commit) may also read the main checkout's file. When a check fails on a rule that the worktree's own configuration does not have, find which configuration file was loaded before touching the code, and report it. Never get past it by hiding or editing a configuration file, moving the worktree or using `--no-verify`.
