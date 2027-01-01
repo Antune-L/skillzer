@@ -49,8 +49,9 @@ option in the reply, one recommendation, and a clear way to answer.
 - **No app, or it cannot be imported:** write a standalone page, and say so. If an app exists,
   reproduce its layout, tokens and wording from the source.
 - Add no feature the user did not ask for. An idea worth having goes in the reply, not on screen.
-- Reuse the product's catalogue and data shapes. Invent people, messages and amounts; never copy
-  real user data or secrets into the file.
+- Reuse the product's catalogue and data shapes. Invent people, messages and amounts, but take the displayed
+  rules and scoring from the app's code and active settings. Never copy real user data or secrets
+  into the file.
 - Show the device, state and interaction the request is about, the reverse action (close, undo,
   leave) and a realistic volume, including the longest label and enough rows to fill the
   tallest screen checked.
@@ -74,7 +75,8 @@ Open each file with `playwright-cli` when available, at the sizes that matter fo
 delivered file still opens with a double-click; HTTP hides `file://`-only failures, so the file has
 no `type="module"` script and loads nothing with `fetch`). For a desktop screen, include 1366 × 768,
 1920 × 1080 and 2560 × 1440: nothing overflows or scrolls sideways at the smallest, and the added
-space at the larger ones shows more content or a larger main area, not wider gaps. Go through the main interaction and its reverse,
+space at the larger ones shows more content or a larger main area, not wider gaps. For a phone
+screen, check portrait (390 × 844) and landscape (844 × 390). Go through the main interaction and its reverse,
 look at the screenshots, and fix console errors, clipped text and anything that differs from the
 real screen without being the subject.
 
