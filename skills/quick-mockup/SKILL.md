@@ -71,6 +71,10 @@ written brief (data, screens, sizes, limits, output path), and tell them not to 
 ## 4. Check in a browser
 
 Open each file with `playwright-cli` when available, at the sizes that matter for the request.
+When the `heavy-check` skill is installed, open it through its `browserSlots.py` (the limit shared by
+every agent on the machine) and close each session as soon as its option is checked. Run the local
+server and the browser commands outside the agent sandbox, where that script always refuses and where
+the graphics card is hidden: a 3D option drawn by the processor cannot be judged.
 `playwright-cli` refuses `file://` pages: serve the folder on `127.0.0.1` for the check (the
 delivered file still opens with a double-click; HTTP hides `file://`-only failures, so the file has
 no `type="module"` script and loads nothing with `fetch`). For a desktop screen, include 1366 × 768,

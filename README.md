@@ -32,7 +32,7 @@ The root [`AGENTS.md`](./AGENTS.md) is a short guide to instructions shared acro
 | `audit-agents-skills` | Scores skills and agents against best practices. |
 | `coding-convention` | Applies naming, placement and React conventions. |
 | `daedalus-setup-worktree` | Makes a git worktree runnable in isolation, with its own ports. |
-| `heavy-check` | Runs typechecks, test suites and builds one at a time per machine. |
+| `heavy-check` | Runs typechecks, test suites and builds one at a time per machine, and limits the automated browsers open at once. |
 | `hephaestus-correct` | Turns a repeated agent mistake into a lint rule, type or architecture change. |
 | `hermes-feature` | Builds one feature with design before code, reuse first and a fixed finish order. |
 | `mnemosyne-recall` | Rebuilds context from past sessions and finds repeated corrections. |

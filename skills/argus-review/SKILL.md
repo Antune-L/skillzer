@@ -101,7 +101,7 @@ The parent never re-reads files or re-reviews code. Trust the structured replies
 
 ## For the workflows that fix the findings
 
-`hermes-feature` and `jalon` own the fixes and what follows. Two files here serve them, and a plain `argus` run opens neither: [`references/reproduction.md`](references/reproduction.md) (prove a defect before fixing it) and [`references/fix-review.md`](references/fix-review.md) (re-read the fixes, three reads at most).
+`hermes-feature` and `jalon` own the fixes and what follows. Three files here serve them, and a plain `argus` run opens none: [`references/reproduction.md`](references/reproduction.md) (prove a defect before fixing it) and [`references/fix-review.md`](references/fix-review.md) (re-read the fixes, three reads at most), [`references/browser-tests.md`](references/browser-tests.md) (brief of an agent that tests a screen).
 
 ## Verdict rules
 
