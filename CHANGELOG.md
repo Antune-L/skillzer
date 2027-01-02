@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.0](https://github.com/Antune-L/skillzer/compare/v1.5.2...v1.6.0) (2027-01-02)
+
+
+### New
+
+* **skills:** heavy-check limits the browsers open on the machine, hermes and jalon share one tester brief ([7b64dc4](https://github.com/Antune-L/skillzer/commit/7b64dc4d58eade98914388f3a9f328ea4094bc59))
+* **skills:** hermes gains a bazooka mode (Neon implements, Opus reviews, Astra reads last), silent wake-ups and phone orientation checks; quick-mockup takes rules and scoring from the code ([f331b67](https://github.com/Antune-L/skillzer/commit/f331b673e95297524f3f4c6cf6a87bc9aba80f33))
+
+
+### Fixes
+
+* **skills:** hermes creates and removes worktrees outside the Claude Code sandbox, installs with a writable cache and pushes without -u ([e2a5443](https://github.com/Antune-L/skillzer/commit/e2a5443e954756875d03bb6d4d5f3bd12b7fc4f5))
+
 ## [1.5.2](https://github.com/Antune-L/skillzer/compare/v1.5.1...v1.5.2) (2026-12-30)
 
 
